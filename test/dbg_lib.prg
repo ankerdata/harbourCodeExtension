@@ -1170,6 +1170,28 @@ static procedure AddModule(aInfo)
    #endif
 return
 
+/* Drops every aStack frame at eval stack level nLevel or deeper.
+
+   aStack cannot rely on HB_DBG_ENDPROC to pop frames. The VM sends ENDPROC
+   for a function left through a BREAK (BEGIN SEQUENCE / RECOVER, or an error
+   block that calls Break()) while the BREAK is still pending, and a pending
+   BREAK aborts __dbgEntry at its first opcode, so the pop never runs. Those
+   dead frames would then shadow live ones at the same level: every lookup
+   scans aStack from the start, so the stack, locals, statics and expressions
+   of a later call at that level would be taken from the dead function's
+   frame (wrong module, and its local names laid over the live values).
+
+   Levels in aStack only ever increase, and no frame at or above the level of
+   the function now running can still be live, so trimming by level keeps
+   aStack exact however frames were left. */
+static procedure DropFrames(aStack, nLevel)
+   LOCAL nLen := len(aStack)
+   do while nLen > 0 .and. aStack[nLen,HB_DBG_CS_LEVEL] >= nLevel
+      nLen--
+   enddo
+   aSize(aStack, nLen)
+return
+
 static procedure AddStaticModule(idx,name,frame)
    LOCAL t_oDebugInfo := __DEBUGITEM()
    local currModule := t_oDebugInfo['aStack'][len(t_oDebugInfo['aStack']),HB_DBG_CS_MODULE]
@@ -1572,6 +1594,7 @@ PROCEDURE __dbgEntry( nMode, uParam1, uParam2, uParam3 )
             t_oDebugInfo['bInitLines'] := .T.
          endif
          if lAdd
+            DropFrames(t_oDebugInfo['aStack'], tmp[HB_DBG_CS_LEVEL])
             aAdd(t_oDebugInfo['aStack'], tmp)
             if .not. empty(t_oDebugInfo['maxLevel']) .and. t_oDebugInfo['maxLevel']<0
                t_oDebugInfo['maxLevel']-=1
@@ -1620,7 +1643,7 @@ PROCEDURE __dbgEntry( nMode, uParam1, uParam2, uParam3 )
                t_oDebugInfo['maxLevel']:=nil
             endif
          endif
-         aSize(t_oDebugInfo['aStack'],len(t_oDebugInfo['aStack'])-1)
+         DropFrames(t_oDebugInfo['aStack'], __dbgProcLevel()-1)
          if t_oDebugInfo['bInitLines']
             // I don't like this hack, shoud be better if in case of HB_DBG_ENDPROC
             // uParam1 is the returned value, it allow to show it in watch too...
@@ -1670,6 +1693,8 @@ PROCEDURE __dbgEntry( nMode, uParam1, uParam2, uParam3 )
          #endif
          t_oDebugInfo['error'] := nil
          t_oDebugInfo['inError'] := .F.
+         // anything deeper than the line now running has returned
+         DropFrames(t_oDebugInfo['aStack'], __dbgProcLevel())
          t_oDebugInfo['aStack',len(t_oDebugInfo['aStack']),HB_DBG_CS_LINE] := uParam1
          CheckSocket()
          __dbgInvokeDebug(.F.)
