@@ -1,6 +1,12 @@
 # Change Log
 All notable changes to the "Harbour and xHarbour" extension will be documented in this file.
 
+# 1.5.4
+ - **Validation** an "unused" warning about an identifier that exists only in a preprocessor expansion is no longer shown. Commands defined with `#command` / `#xcommand` can expand to codeblocks whose parameters are not in the source, FiveWin's `ON INIT` and `ACTION` clauses being the common case (`{|Self| ... }`), and the compiler then reports `W0004 Codeblock parameter: 'SELF' declared but not used`. The validator looks for the identifier in the statement to underline it, found nothing, and fell back to marking the **whole line** — with the `Unnecessary` tag, so the line was greyed out as dead code, on lines that are perfectly fine and that the programmer has no way to change. An unused message whose identifier appears nowhere in the statement (the reported line plus the lines before it continued with `;`) is now dropped; every other message is unchanged, including unused messages for identifiers that are in the source.
+ - **Validation** for a codeblock parameter message (`W0004`) only a declaration inside the parameter list of a codeblock written in the source (`{|a, b| ... }`) counts as the identifier being in the source. A command can generate a codeblock whose parameter has the same name as a variable of the same statement: `DEFINE SEARCH oSearch ... ON ACTION <expr>` expanding to `{|nAction, hData, oSearch| <expr> }`. The warning is about the generated parameter, but a plain name search found the variable in `DEFINE SEARCH oSearch` and underlined it, greyed out as unused, while it is in use.
+ - **Validation** the matching of compiler messages to the source moved to `validationMatch.ts`, free of the `vscode` module so it can be unit tested. Behaviour is otherwise unchanged.
+ - **Tests** 15 tests: whole-word and case-insensitive matching, statements continued over several lines with `;`, stopping at the first line that does not continue, regular-expression characters in the identifier, which messages are dropped — only unused ones whose identifier is missing from the source — and codeblock parameter messages: a same-named variable of the statement is ignored, a parameter of a codeblock written in the source is kept, and other messages are not filtered.
+
 # 1.5.3
  - **Debugger** `dbg_lib.prg` compiles again with `-w3 -es2`. `AddModule()` declared a local it never used, and that warning (W0032) is a compile error under `-es2`. Closes #80.
 
