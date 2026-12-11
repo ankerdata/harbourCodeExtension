@@ -1132,7 +1132,6 @@ return cFileName
 
 //#define SAVEMODULES
 static procedure AddModule(aInfo)
-   LOCAL t_oDebugInfo := __DEBUGITEM()
    local i, idx
    #ifdef SAVEMODULES
       local j, tmp, cc,fFileModules
