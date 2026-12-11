@@ -3,6 +3,11 @@ import * as cp from "child_process";
 import * as path from "path";
 import * as readline from "readline";
 import { localize } from "./messageBundle";
+import {
+  findMessageSubject,
+  isUnusedWarning,
+  isUnusedWarningForGeneratedCode,
+} from "./validationMatch";
 
 let diagnosticCollection: vscode.DiagnosticCollection;
 
@@ -38,7 +43,6 @@ export function deactivate(): void {
 }
 
 const valRegEx = /^\r?(?:([^\(]*)\((\d+)\)\s+)?(Warning|Error)\s+([^\r\n]*)/;
-const lineContRegEx = /;(\s*(\/\/|&&|\/\*))?/;
 
 function validate(textDocument: vscode.TextDocument): void {
   if (textDocument.languageId !== "harbour") return;
@@ -90,46 +94,48 @@ function validate(textDocument: vscode.TextDocument): void {
       if (!(lineNr in doneSubjects)) doneSubjects[lineNr] = [];
       doneSubjects[lineNr].push(subject[0]);
     }
-    let line = textDocument.lineAt(lineNr);
-    if (!(r[1] in diagnostics)) diagnostics[r[1]] = [];
+    const line = textDocument.lineAt(lineNr);
+    const severity =
+      r[3] === "Warning"
+        ? vscode.DiagnosticSeverity.Warning
+        : vscode.DiagnosticSeverity.Error;
     let putAll = true;
     if (subject) {
-      let m: RegExpExecArray | null;
-      subject[0] = subject[0].substring(1, subject[0].length - 1);
-      const rr = new RegExp(
-        "\\b" +
-          subject[0].replace(/[\-\[\]\/\{\}\(\)\*\+\?\.\\\^\$\|]/g, "\\$&") +
-          "\\b",
-        "ig",
+      const identifier = subject[0].substring(1, subject[0].length - 1);
+      const occurrences = findMessageSubject(
+        (n) => textDocument.lineAt(n).text,
+        lineNr,
+        identifier,
+        r[4],
       );
-      let testLine = line;
-      do {
-        while ((m = rr.exec(testLine.text))) {
-          putAll = false;
-          const diag = new vscode.Diagnostic(
-            new vscode.Range(
-              lineNr,
-              m.index,
-              lineNr,
-              m.index + subject[0].length,
-            ),
-            r[4],
-            r[3] === "Warning"
-              ? vscode.DiagnosticSeverity.Warning
-              : vscode.DiagnosticSeverity.Error,
-          );
-          if (r[4].indexOf("not used") > 0) {
-            diag.tags = [vscode.DiagnosticTag.Unnecessary];
-          }
-          diagnostics[r[1]].push(diag);
+      // An unused identifier that only exists in a preprocessor expansion
+      // (e.g. the `Self` codeblock parameter of FiveWin's ON INIT) cannot be
+      // fixed in the source; without this it marked the whole line unused,
+      // or a same-named variable of the statement.
+      if (isUnusedWarningForGeneratedCode(r[4], occurrences.length)) return;
+      for (const occurrence of occurrences) {
+        putAll = false;
+        const diag = new vscode.Diagnostic(
+          new vscode.Range(
+            occurrence.line,
+            occurrence.start,
+            occurrence.line,
+            occurrence.end,
+          ),
+          r[4],
+          severity,
+        );
+        if (isUnusedWarning(r[4])) {
+          diag.tags = [vscode.DiagnosticTag.Unnecessary];
         }
-        if (lineNr === 0) break;
-        testLine = textDocument.lineAt(--lineNr);
-      } while (lineContRegEx.test(testLine.text));
+        if (!(r[1] in diagnostics)) diagnostics[r[1]] = [];
+        diagnostics[r[1]].push(diag);
+      }
     }
     if (putAll) {
+      if (!(r[1] in diagnostics)) diagnostics[r[1]] = [];
       diagnostics[r[1]].push(
-        new vscode.Diagnostic(line.range, r[4], r[3] === "Warning" ? 1 : 0),
+        new vscode.Diagnostic(line.range, r[4], severity),
       );
     }
   }
