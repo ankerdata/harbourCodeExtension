@@ -3,10 +3,15 @@ import * as cp from "child_process";
 import * as path from "path";
 import * as readline from "readline";
 import { localize } from "./messageBundle";
+import { compilerMessageCode, diagnosticDocPath } from "./diagnosticDocs";
 
 let diagnosticCollection: vscode.DiagnosticCollection;
 
+// Where the explanation pages are installed (`docs/diagnostics`).
+let extensionPath = "";
+
 export function activate(context: vscode.ExtensionContext): void {
+  extensionPath = context.extensionPath;
   diagnosticCollection = vscode.languages.createDiagnosticCollection("harbour");
   context.subscriptions.push(diagnosticCollection);
 
@@ -121,6 +126,7 @@ function validate(textDocument: vscode.TextDocument): void {
           if (r[4].indexOf("not used") > 0) {
             diag.tags = [vscode.DiagnosticTag.Unnecessary];
           }
+          addCodeAndExplanation(diag, r[4]);
           diagnostics[r[1]].push(diag);
         }
         if (lineNr === 0) break;
@@ -128,9 +134,13 @@ function validate(textDocument: vscode.TextDocument): void {
       } while (lineContRegEx.test(testLine.text));
     }
     if (putAll) {
-      diagnostics[r[1]].push(
-        new vscode.Diagnostic(line.range, r[4], r[3] === "Warning" ? 1 : 0),
+      const diag = new vscode.Diagnostic(
+        line.range,
+        r[4],
+        r[3] === "Warning" ? 1 : 0,
       );
+      addCodeAndExplanation(diag, r[4]);
+      diagnostics[r[1]].push(diag);
     }
   }
   const compilerExecutable = section.get<string>(
@@ -153,6 +163,40 @@ function validate(textDocument: vscode.TextDocument): void {
       }
     }
   });
+}
+
+/**
+ * Gives a compiler diagnostic its code (`W0001`) and, for a code with an
+ * explanation page (`diagnosticDocs.ts`), two ways to open that page, both
+ * plain file links so every view opens them:
+ * - the code itself links to the page (hover, Problems panel, View Problem);
+ * - a related-information entry, "W0001: what it means and how to fix it",
+ *   listed under the message in View Problem (Alt+F8) and the Problems panel.
+ * The quick fixes also key off the code.
+ */
+function addCodeAndExplanation(
+  diagnostic: vscode.Diagnostic,
+  message: string,
+): void {
+  const code = compilerMessageCode(message);
+  if (code === undefined) return;
+  const docPath = diagnosticDocPath(
+    extensionPath,
+    code,
+    vscode.env.language,
+  );
+  if (docPath === undefined) {
+    diagnostic.code = code;
+    return;
+  }
+  const page = vscode.Uri.file(docPath);
+  diagnostic.code = { value: code, target: page };
+  diagnostic.relatedInformation = [
+    new vscode.DiagnosticRelatedInformation(
+      new vscode.Location(page, new vscode.Position(0, 0)),
+      localize("harbour.diagnostic.explanation", code),
+    ),
+  ];
 }
 
 function removeValidation(textDocument: vscode.TextDocument): void {

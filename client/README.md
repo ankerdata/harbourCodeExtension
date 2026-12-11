@@ -35,6 +35,25 @@ This extension contributes the following settings:
 * `harbour.warningLevel`: sets the warning level for validation.
 * `harbour.decorator`: if true enables the feature of decoration of correspondents if/endif, for/next, while/endwhile, etc etc
 
+### Explanations and quick fixes for compiler messages
+Compiler messages found by validation show their code (`W0001`, `W0032`...) in the hover, in the Problems panel and in *View Problem* (`Alt+F8`). For the most common ones there is a page explaining what the message means, why it happens and how to fix it, with an example, in English and Brazilian Portuguese (following the VS Code display language). The page is shown **in the hover of the error or warning**, below the compiler's message, and also opens from:
+
+- the code, which is a link to the page;
+- the line *W0001: what it means and how to fix it* listed under the message in *View Problem* and in the Problems panel;
+- the *Explain* quick fix, which opens it already formatted (the links above open the Markdown source; `Ctrl+Shift+V` shows it formatted).
+
+The light bulb (`Ctrl+.`) on the underlined code offers:
+
+| Code | Quick fixes |
+| :-- | :-- |
+| `W0001`, `W0002` *Ambiguous reference* | Declare `MEMVAR name` in this routine, or for the whole file; write `M->name` |
+| `W0003` *Variable declared but not used* | Remove the variable from its `LOCAL` / `STATIC` declaration |
+| `W0032` *Variable is assigned but not used* | Remove the initial value (`LOCAL lFound := .F.` → `LOCAL lFound`) |
+| `F0029` *Can't open #include file* | Open the `harbour.extraIncludePaths` setting |
+| every code with a page | Explain |
+
+Pages are available for `W0001`, `W0002`, `W0003`, `W0004`, `W0032`, `W0033` and `F0029`.
+
 ## How to use the debugger<a name="DEBUG"></a>
 You can use the command "Harbour: Get debugger code" to get the source of the debbugger, save it to a file naming it as you like, for example dbg_lib-prg. You can include this file in your project or **BETTER** create a library with this file to link in your project.
 
