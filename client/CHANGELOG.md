@@ -1,6 +1,9 @@
 # Change Log
 All notable changes to the "Harbour and xHarbour" extension will be documented in this file.
 
+# 1.5.3
+ - **Debugger** `dbg_lib.prg` compiles again with `-w3 -es2`. `AddModule()` declared a local it never used, and that warning (W0032) is a compile error under `-es2`. Closes #80.
+
 # 1.5.2
  - **Debugger** no longer shows the wrong source file and wrong variable names after a function has been left through a BREAK (`BEGIN SEQUENCE` / `RECOVER`, or an error block that calls `Break()`). The VM does tell the debugger when such a function ends, but while the BREAK is still pending, which aborts `dbg_lib`'s PRG hook before it can pop the function's frame. The leftover frames then shadowed later calls at the same depth: the stack showed the right line in the dead function's PRG, and the Variables view put that function's local names (and count) over the live values, so some variables were missing. `dbg_lib` now trims its call stack by eval-stack level, so frames are dropped however the function was left. This was also present in the original extension. Closes #75.
  - **Tests** an end-to-end suite that builds a small multi-module Harbour program against `dbg_lib.prg`, drives it over the debug socket and checks the reported stack and locals. It needs a Harbour toolchain, so it runs only when `HB_DBG_TEST_HBMK2` names a command that runs `hbmk2`, and is skipped otherwise (including in CI).
