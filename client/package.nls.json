@@ -1,8 +1,8 @@
 {
   "harbour.validating": "Every time a file is opened or saved the executable is called to validate the code(Lint)",
-  "harbour.compilerExecutable": "complete path of the harbour executable",
+  "harbour.compilerExecutable": "Harbour compiler used to validate the files: a command name looked up on the PATH (`harbour`), or a path. A relative path is taken from the workspace folder, and `${workspaceFolder}` can be used.",
   "harbour.extraOptions": "other options to pass to harbour compiler",
-  "harbour.extraIncludePaths": "Extra include paths to use during the compilation (for include)",
+  "harbour.extraIncludePaths": "Extra include paths used during the compilation (`-I`). A relative path is taken from the workspace folder, and `${workspaceFolder}` can be used.",
   "harbour.warningLevel": "Warning level",
   "harbour.decorator": "Enables the decoration of correspondents if/endif, for/next, while/endwhile, etc etc",
   "harbour.workspaceDepth": "Depth of sub-folder of workspace where looking for sources",
