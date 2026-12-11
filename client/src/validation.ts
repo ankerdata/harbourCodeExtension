@@ -3,6 +3,7 @@ import * as cp from "child_process";
 import * as path from "path";
 import * as readline from "readline";
 import { localize } from "./messageBundle";
+import { identifierKey, isServerUnusedDiagnostic } from "./validationDedup";
 
 let diagnosticCollection: vscode.DiagnosticCollection;
 
@@ -146,6 +147,10 @@ function validate(textDocument: vscode.TextDocument): void {
   const reader = readline.createInterface({ input: child.stderr });
   reader.on("line", (d) => parseLine(d));
   child.on("exit", () => {
+    dropUnusedAlreadyReportedByServer(
+      textDocument,
+      diagnostics[textDocument.fileName],
+    );
     for (const file in diagnostics) {
       if (Object.prototype.hasOwnProperty.call(diagnostics, file)) {
         const infos = diagnostics[file];
@@ -153,6 +158,36 @@ function validate(textDocument: vscode.TextDocument): void {
       }
     }
   });
+}
+
+/**
+ * Removes, in place, the compiler's unused-variable warnings for identifiers
+ * the language server already reports on the same line (see
+ * `validationDedup.ts`), so the same problem is not listed twice.
+ */
+function dropUnusedAlreadyReportedByServer(
+  textDocument: vscode.TextDocument,
+  compilerDiagnostics: vscode.Diagnostic[] | undefined,
+): void {
+  if (!compilerDiagnostics || compilerDiagnostics.length === 0) return;
+  const reportedByServer = new Set(
+    vscode.languages
+      .getDiagnostics(textDocument.uri)
+      .filter((diag) => isServerUnusedDiagnostic(diag.code))
+      .map((diag) =>
+        identifierKey(diag.range.start.line, textDocument.getText(diag.range)),
+      ),
+  );
+  if (reportedByServer.size === 0) return;
+  for (let i = compilerDiagnostics.length - 1; i >= 0; i--) {
+    const diag = compilerDiagnostics[i];
+    if (!diag.tags?.includes(vscode.DiagnosticTag.Unnecessary)) continue;
+    const key = identifierKey(
+      diag.range.start.line,
+      textDocument.getText(diag.range),
+    );
+    if (reportedByServer.has(key)) compilerDiagnostics.splice(i, 1);
+  }
 }
 
 function removeValidation(textDocument: vscode.TextDocument): void {

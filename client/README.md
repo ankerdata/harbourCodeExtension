@@ -33,7 +33,27 @@ This extension contributes the following settings:
 * `harbour.extraIncludePaths`: add path where found the includes to avoid "file not found" error.
 * `harbour.extraOptions`: other options to pass to harbour compiler.
 * `harbour.warningLevel`: sets the warning level for validation.
+* `harbour.diagnostics.unusedVariables`: `off`, `hint` (default) or `warning`. Reports unused variables while you type, without compiling. See [Unused variables](#unused-variables).
 * `harbour.decorator`: if true enables the feature of decoration of correspondents if/endif, for/next, while/endwhile, etc etc
+
+### Unused variables
+While you type, the language server marks `LOCAL` and `STATIC` variables and routine parameters that are not used. The declaration is shown faded:
+
+| Message | When |
+| :-- | :-- |
+| *Local variable 'x' is declared but never used.* | `x` appears only in its declaration |
+| *Local variable 'x' is assigned but its value is never read.* | `x` only receives values (`x := ...`, or `LOCAL x := 0` and nothing else) |
+| *Parameter 'x' is declared but never used.* | the routine never mentions `x` |
+
+`harbour.diagnostics.unusedVariables` sets how they are shown: `hint` (default, faded with a hint, not listed in the Problems panel), `warning` (also listed in the Problems panel) or `off`.
+
+What is not reported, to avoid false alarms:
+- `PRIVATE`, `PUBLIC` and `MEMVAR` variables: another routine, or a macro, can use them.
+- A parameter that only receives values: it can be an output parameter passed by reference (`Foo( @x )`).
+- Compound assignments (`x += 1`, `x++`), `FOR x := ...` and `DEFAULT x := ...` count as reading `x`, since they use its value.
+- Parameters of a method declared inside `CLASS ... ENDCLASS`: the implementation (`METHOD Foo( x ) CLASS ...`) is checked instead.
+
+This check reads the source as written, so it does not see uses that exist only after the preprocessor. With `harbour.validating` on, the compiler checks again on save with its own warnings (`W0003`, `W0032`); a compiler warning for a variable already marked here is not repeated. The compiler also finds cases this check does not, such as a value overwritten before it is read.
 
 ## How to use the debugger<a name="DEBUG"></a>
 You can use the command "Harbour: Get debugger code" to get the source of the debbugger, save it to a file naming it as you like, for example dbg_lib-prg. You can include this file in your project or **BETTER** create a library with this file to link in your project.
