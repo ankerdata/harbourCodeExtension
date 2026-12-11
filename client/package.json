@@ -103,6 +103,17 @@
           "minimum": 0,
           "description": "%harbour.warningLevel%"
         },
+        "harbour.validation.ignoreWarnings": {
+          "type": "array",
+          "default": [],
+          "markdownDescription": "%harbour.validation.ignoreWarnings%",
+          "items": {
+            "type": "string",
+            "pattern": "^\\s*[A-Za-z][0-9]{4}\\s*$",
+            "patternErrorMessage": "%harbour.validation.ignoreWarnings.pattern%"
+          },
+          "uniqueItems": true
+        },
         "harbour.decorator": {
           "type": "boolean",
           "default": true,

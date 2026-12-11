@@ -4,6 +4,8 @@
   "harbour.extraOptions": "altre opzioni da passare al compilatore harbour",
   "harbour.extraIncludePaths": "Altre percorsi da includere durante la compilazione (per include)",
   "harbour.warningLevel": "livello degli avvisi",
+  "harbour.validation.ignoreWarnings": "Avvisi del compilatore che la validazione non mostra, per codice, ad es. `[\"W0001\"]` per nascondere *Ambiguous reference*. Il codice è la prima parola del messaggio nel pannello Problemi. Si possono nascondere solo gli avvisi; gli errori sono sempre mostrati. Per nascondere un avviso solo dalla lista dei Problemi, scrivere `!W0001` nel suo filtro.",
+  "harbour.validation.ignoreWarnings.pattern": "Un codice di avviso: una lettera seguita da quattro cifre, ad es. W0001",
   "harbour.decorator": "Abilita l'evidenziazione dei corrispettivi if/endif, for/next, while/endwhile, ecc ecc",
   "harbour.workspaceDepth": "Profondita delle sottocartelle del workspace dove cercare i sorgenti",
   "harbour.initialConfigurations": "Avvia il programma",

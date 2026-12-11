@@ -3,6 +3,7 @@ import * as cp from "child_process";
 import * as path from "path";
 import * as readline from "readline";
 import { localize } from "./messageBundle";
+import { ignoredWarningCodes, isIgnoredWarning } from "./validationFilter";
 
 let diagnosticCollection: vscode.DiagnosticCollection;
 
@@ -45,6 +46,9 @@ function validate(textDocument: vscode.TextDocument): void {
   const section = vscode.workspace.getConfiguration("harbour");
   if (!section.get<boolean>("validating")) return;
   const warningLevel = section.get<number>("warningLevel", 1);
+  const ignoredCodes = ignoredWarningCodes(
+    section.get<unknown>("validation.ignoreWarnings", []),
+  );
   const args: string[] = [
     "-s",
     "-q0",
@@ -72,6 +76,7 @@ function validate(textDocument: vscode.TextDocument): void {
   function parseLine(subLine: string): void {
     const r = valRegEx.exec(subLine);
     if (!r) return;
+    if (isIgnoredWarning(r[3], r[4], ignoredCodes)) return;
     if (!r[1]) r[1] = "";
     let lineNr = r[2] ? parseInt(r[2]) - 1 : 0;
     const subject = r[4].match(/'([^']+)'/g);
