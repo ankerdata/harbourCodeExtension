@@ -4,6 +4,8 @@
   "harbour.extraOptions": "other options to pass to harbour compiler",
   "harbour.extraIncludePaths": "Extra include paths to use during the compilation (for include)",
   "harbour.warningLevel": "Warning level",
+  "harbour.validation.ignoreWarnings": "Compiler warnings that validation does not show, by code, e.g. `[\"W0001\"]` to hide *Ambiguous reference*. The code is the first word of the message in the Problems panel. Only warnings can be hidden, errors are always shown. To hide a warning only from the Problems list, type `!W0001` in its filter instead.",
+  "harbour.validation.ignoreWarnings.pattern": "A warning code: a letter followed by four digits, e.g. W0001",
   "harbour.decorator": "Enables the decoration of correspondents if/endif, for/next, while/endwhile, etc etc",
   "harbour.workspaceDepth": "Depth of sub-folder of workspace where looking for sources",
   "harbour.initialConfigurations": "Launch Program",

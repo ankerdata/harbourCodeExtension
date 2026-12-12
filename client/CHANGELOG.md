@@ -1,6 +1,11 @@
 # Change Log
 All notable changes to the "Harbour and xHarbour" extension will be documented in this file.
 
+# 1.5.4
+ - **Validation** new `harbour.validation.ignoreWarnings` setting: a list of compiler warning codes (`["W0001"]`) that validation does not show. There was no way to hide one kind of warning: `harbour.warningLevel` selects warnings by level, and the noisiest one in legacy code, `W0001 Ambiguous reference`, is produced from level 1 up, so the only way to silence it was level 0, which silences every warning, including the useful unused-variable ones from level 2 and 3. The Problems panel filter (`!W0001`) only hides the list entry, not the squiggle in the editor. Codes are matched without regard to case; only warnings can be hidden, never errors, since a file with an error does not compile. The default is an empty list, so nothing changes for existing users.
+ - **Docs** the README explains how to hide a compiler warning, how that differs from `harbour.warningLevel` and from the Problems filter, and lists the most common warning codes with what they mean.
+ - **Tests** 10 tests for `validationFilter.ts`: reading the code from a message, normalising the setting (trimming, case, non-string and empty entries, a value that is not an array) and which messages are hidden — listed warnings only, never errors, nothing with an empty list.
+
 # 1.5.3
  - **Debugger** `dbg_lib.prg` compiles again with `-w3 -es2`. `AddModule()` declared a local it never used, and that warning (W0032) is a compile error under `-es2`. Closes #80.
 
