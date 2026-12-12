@@ -23,17 +23,35 @@ An introdution for harbour developers can be found in these articles:
 - [Harbour magazine - Visual Studio Code for Harbour](https://medium.com/harbour-magazine/visual-studio-code-for-harbour-e148f9c1861a) by José Luis Sánchez ([available in spanish too](https://medium.com/harbour-magazine/visual-studio-code-para-harbour-85b0646ff312))
 
 ## Requirements
-Sometime is necessary to set `harbour.compilerExecutable` with complete path.
+Validation runs the Harbour compiler, so `harbour.compilerExecutable` must point at it when it is not on the PATH.
 
 ## Extension Settings
 This extension contributes the following settings:
 
 * `harbour.validating`: enable/disable the validation every open and save of harbour files.
-* `harbour.compilerExecutable`: sometime is necessary to set the path of the harbour executable to make validation works.
-* `harbour.extraIncludePaths`: add path where found the includes to avoid "file not found" error.
+* `harbour.compilerExecutable`: the Harbour compiler used for validation. A bare command name (`harbour`, the default) is looked up on the PATH; otherwise give a path. A relative path is taken from the workspace folder, and `${workspaceFolder}` can be used.
+* `harbour.extraIncludePaths`: folders searched for `#include` files (`-I`), to avoid "Can't open #include file" errors. A relative path is taken from the workspace folder, and `${workspaceFolder}` can be used. The folder of the source file itself is always searched by the compiler.
 * `harbour.extraOptions`: other options to pass to harbour compiler.
 * `harbour.warningLevel`: sets the warning level for validation.
 * `harbour.decorator`: if true enables the feature of decoration of correspondents if/endif, for/next, while/endwhile, etc etc
+
+### Validation example
+A project whose sources live in subfolders, with the compiler and its headers next to the project folder:
+
+```jsonc
+// .vscode/settings.json
+{
+  "harbour.validating": true,
+  "harbour.compilerExecutable": "../harbour/bin/harbour.exe",
+  "harbour.extraIncludePaths": [
+    "include",
+    "${workspaceFolder}/../harbour/include"
+  ],
+  "harbour.warningLevel": 3
+}
+```
+
+Both include paths resolve the same way for `main.prg` at the top of the workspace and for `modules/sales/invoice.prg`. Messages about an include file are shown on that file.
 
 ## How to use the debugger<a name="DEBUG"></a>
 You can use the command "Harbour: Get debugger code" to get the source of the debbugger, save it to a file naming it as you like, for example dbg_lib-prg. You can include this file in your project or **BETTER** create a library with this file to link in your project.
