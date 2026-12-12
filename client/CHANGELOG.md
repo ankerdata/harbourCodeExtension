@@ -1,6 +1,17 @@
 # Change Log
 All notable changes to the "Harbour and xHarbour" extension will be documented in this file.
 
+# 1.5.4
+ - **Language server** new diagnostics for **unused variables while typing**, without compiling: `LOCAL` and `STATIC` variables and routine parameters that are declared but never used, and `LOCAL`/`STATIC` variables that are only ever assigned. Until now unused variables were only reported by the compiler-based validator, on save, and only with `harbour.validating` and `harbour.warningLevel` 2 or 3. The diagnostic sits on the declaration's name, tagged `Unnecessary` (faded), and is recomputed 300 ms after the last edit, for the edited document only.
+
+   The check is built on what the parser already collects for Find All References, Rename and Document Highlight: the declarations with their enclosing routine, and every occurrence of each name, with strings and comments already skipped. A routine-level symbol only counts occurrences inside its routine; a file-level `STATIC` counts the whole file except routines that declare their own variable with the same name. An occurrence is a write only when a plain `:=` follows it; compound assignments, `x++`, `FOR x := ...` and `DEFAULT x := ...` also read the value and count as uses. `LOCAL x := value` with no other use is reported as assigned but never read, matching the compiler's `W0032`.
+
+   Not reported, to avoid false alarms: `PRIVATE`, `PUBLIC` and `MEMVAR` (dynamically scoped, so another routine or a macro can use them); a parameter that is only assigned, since it can be an output parameter passed by reference (`Foo( @x )`), which is not visible from inside the routine; and the parameters of a method declaration inside `CLASS ... ENDCLASS`, which belong to the implementation further down. Checked against the compiler's `-w3` output on a sample of files from a large real-world xHarbour code base: every variable reported here was also reported by the compiler.
+ - **Settings** new `harbour.diagnostics.unusedVariables`: `off`, `hint` (default: faded, not listed in the Problems panel) or `warning`.
+ - **Validation** a compiler warning for an unused variable (`W0003`, `W0032`, ...) is not repeated when the language server already reports the same identifier on the same line. Warnings only the compiler can produce, such as an initial value overwritten before it is read, are kept.
+ - **Docs** README section *Unused variables*: the three messages, the setting, what is deliberately not reported and how the check relates to the compiler's warnings.
+ - **Tests** 23 language-server tests over a new `unused.prg` fixture (unused and never-read locals, parameters, file and routine statics, strings and comments, compound assignment, `FOR`, `FOR EACH`, `DEFAULT`, `@`, codeblocks, shadowing, class declarations, output parameters, `PRIVATE`/`PUBLIC`, the setting and the diagnostic format) and 5 client tests for the duplicate filter. Also smoke-tested end to end over stdio: `initialize`, the setting through `didChangeConfiguration`, `didOpen`, and the published diagnostics for `hint`, `warning` and `off`.
+
 # 1.5.3
  - **Debugger** `dbg_lib.prg` compiles again with `-w3 -es2`. `AddModule()` declared a local it never used, and that warning (W0032) is a compile error under `-es2`. Closes #80.
 

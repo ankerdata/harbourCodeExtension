@@ -2,7 +2,7 @@
   "name": "harbour-ankerdata",
   "displayName": "Harbour and xHarbour (Ankerdata)",
   "description": "Harbour and xHarbour languages support for visual studio code",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "publisher": "ankerdata",
   "icon": "harbourIcon.png",
   "main": "./dist/extension",
@@ -102,6 +102,21 @@
           "maximum": 3,
           "minimum": 0,
           "description": "%harbour.warningLevel%"
+        },
+        "harbour.diagnostics.unusedVariables": {
+          "type": "string",
+          "enum": [
+            "off",
+            "hint",
+            "warning"
+          ],
+          "enumDescriptions": [
+            "%harbour.diagnostics.unusedVariables.off%",
+            "%harbour.diagnostics.unusedVariables.hint%",
+            "%harbour.diagnostics.unusedVariables.warning%"
+          ],
+          "default": "hint",
+          "markdownDescription": "%harbour.diagnostics.unusedVariables%"
         },
         "harbour.decorator": {
           "type": "boolean",
