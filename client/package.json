@@ -152,7 +152,7 @@
             "use .not.",
             "use !"
           ],
-          "default": "use !"
+          "default": "ignore"
         },
         "harbour.formatter.replace.asterisk": {
           "type": "string",
@@ -163,7 +163,7 @@
             "use *",
             "use &&"
           ],
-          "default": "use //"
+          "default": "ignore"
         },
         "harbour.formatter.replace.amp": {
           "type": "string",
@@ -173,7 +173,47 @@
             "use //",
             "use &&"
           ],
-          "default": "use //"
+          "default": "ignore"
+        },
+        "harbour.formatter.case.commands": {
+          "type": "string",
+          "description": "%harbour.formatter.case.commands%",
+          "enum": [
+            "ignore",
+            "upperCase",
+            "lowerCase"
+          ],
+          "default": "ignore"
+        },
+        "harbour.formatter.case.directives": {
+          "type": "string",
+          "description": "%harbour.formatter.case.directives%",
+          "enum": [
+            "ignore",
+            "upperCase",
+            "lowerCase"
+          ],
+          "default": "ignore"
+        },
+        "harbour.formatter.spaces.parentheses": {
+          "type": "boolean",
+          "description": "%harbour.formatter.spaces.parentheses%",
+          "default": false
+        },
+        "harbour.formatter.spaces.assignment": {
+          "type": "boolean",
+          "description": "%harbour.formatter.spaces.assignment%",
+          "default": false
+        },
+        "harbour.formatter.spaces.comma": {
+          "type": "boolean",
+          "description": "%harbour.formatter.spaces.comma%",
+          "default": false
+        },
+        "harbour.formatter.blankLine.beforeReturn": {
+          "type": "boolean",
+          "description": "%harbour.formatter.blankLine.beforeReturn%",
+          "default": false
         }
       }
     },

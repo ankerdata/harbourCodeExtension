@@ -35,6 +35,75 @@ This extension contributes the following settings:
 * `harbour.warningLevel`: sets the warning level for validation.
 * `harbour.decorator`: if true enables the feature of decoration of correspondents if/endif, for/next, while/endwhile, etc etc
 
+## Formatting code
+
+The extension formats Harbour code without external tools:
+
+- **Format Document** (<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd>) formats the whole file.
+- **Format Selection** (<kbd>Ctrl</kbd>+<kbd>K</kbd> <kbd>Ctrl</kbd>+<kbd>F</kbd>) formats only the selected lines.
+- **Format on save** formats when the file is saved. With `"editor.formatOnSaveMode": "modifications"`
+  only the lines you changed are formatted, so old files do not turn into huge diffs.
+
+Every rule is a setting under `harbour.formatter`, and the command **Harbour: setup code style**
+opens a page to change them. Only indentation is on by default; the other rules are off until
+you turn them on.
+
+| Setting | What it does |
+| :------ | :----------- |
+| `harbour.formatter.indent.*` | Indentation of function bodies, `IF`, `FOR`, `DO CASE`, `TRY`... Lines that continue a statement (ending with `;`) keep their alignment. |
+| `harbour.formatter.case.commands` | `upperCase` or `lowerCase` for keywords (`IF`, `LOCAL`, `RETURN`), `.T.`, `.AND.`, `NIL` and the fixed words of the commands of your includes (`REDEFINE`, `DEFINE DIALOG`, `ID`, `OF`...). |
+| `harbour.formatter.case.directives` | `upperCase` or `lowerCase` for `#include`, `#define`... |
+| `harbour.formatter.spaces.parentheses` | `Foo(a)` becomes `Foo( a )`, in calls and declarations. `Foo()` and `(a + b)` do not change. |
+| `harbour.formatter.spaces.assignment` | `x:=1` becomes `x := 1` (also `+=`, `-=`...). |
+| `harbour.formatter.spaces.comma` | `Foo(a,b)` becomes `Foo(a, b)`. |
+| `harbour.formatter.blankLine.beforeReturn` | Adds a blank line before the `RETURN` that ends a function, procedure or method. |
+| `harbour.formatter.replace.*` | Swaps `.not.` and `!`, and the comment markers `*`, `//`, `&&`. |
+
+Strings, comments and `TEXT ... ENDTEXT` blocks are never changed.
+
+The command words come from the `#command` / `#xcommand` rules of the files the source includes
+(and from `std.ch`), searched in the source folder, the workspace and `harbour.extraIncludePaths`.
+A word is only changed where it is used as a command word: a variable or a function with the same
+name (`data := 1`, `oObj:end()`, `Block( x )`) keeps its case.
+
+Example of `.vscode/settings.json` for a team that writes keywords in upper case:
+
+```json
+{
+  "[harbour]": {
+    "editor.defaultFormatter": "ankerdata.harbour-ankerdata",
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "modifications"
+  },
+  "harbour.formatter.case.commands": "upperCase",
+  "harbour.formatter.spaces.parentheses": true,
+  "harbour.formatter.spaces.assignment": true,
+  "harbour.formatter.spaces.comma": true,
+  "harbour.formatter.blankLine.beforeReturn": true
+}
+```
+
+Before and after:
+
+```harbour
+function soma(nA,nB)
+local nTotal:=nA+nB
+if nTotal > 10 .and. lLimite
+nTotal:=10
+endif
+return nTotal
+```
+
+```harbour
+FUNCTION soma( nA, nB )
+    LOCAL nTotal := nA+nB
+    IF nTotal > 10 .AND. lLimite
+        nTotal := 10
+    ENDIF
+
+RETURN nTotal
+```
+
 ## How to use the debugger<a name="DEBUG"></a>
 You can use the command "Harbour: Get debugger code" to get the source of the debbugger, save it to a file naming it as you like, for example dbg_lib-prg. You can include this file in your project or **BETTER** create a library with this file to link in your project.
 

@@ -14,6 +14,9 @@ import {
 } from "./workspaceScan";
 import * as rename from "./rename";
 import * as highlight from "./highlight";
+import * as formatter from "./formatter";
+import { CommandWordsCache } from "./commandWords";
+import type { CommandWords } from "./formatter";
 
 interface FieldInfo {
   name: string;
@@ -75,7 +78,7 @@ let missing: Array<[string, string]> = [];
 let databases: Record<string, AggregatedDbInfo> = {};
 let canLocationLink: boolean = false;
 let lineFoldingOnly: boolean = true;
-let currStyleConfig: any;
+let currStyleConfig: formatter.FormatterConfig | undefined;
 
 const keywords = provider.keywords;
 
@@ -164,6 +167,7 @@ connection.onInitialize((params) => {
         full: true,
       },
       documentFormattingProvider: true,
+      documentRangeFormattingProvider: true,
     },
   };
 });
@@ -2176,318 +2180,63 @@ function getNextNotSpace(
   return p[0];
 }
 
+const commandWordsCache = new CommandWordsCache();
+
 /**
- * Removes comment block and empties strings
- * @note merge this with linePP
+ * Command words visible to a document: the fixed words of the `#command`
+ * rules of its includes (and of `std.ch`). Only read when the formatter
+ * changes their case or indents blocks of commands (MENU ... ENDMENU).
  */
-function getCleanline(
-  _line: string,
-  lineState: provider.lineState | undefined,
-  precLineState: provider.lineState | undefined,
-): string {
-  let line = _line;
-  let i = 0;
-  if (line.trim().length === 0) return "";
-  if (lineState && lineState.type !== 0) return "";
-  if (precLineState && precLineState.state === 1) {
-    const endComment = line.indexOf("*/");
-    if (endComment === -1) {
-      return "";
-    }
-    line = " ".repeat(endComment + 2) + line.substring(endComment + 2);
-    i = endComment + 2;
-  }
-  const precCont = !!(precLineState && precLineState.state === 2);
-  if (!precCont && line.trimStart().startsWith("#")) {
-    return "";
-  }
-  let justStart = !precCont;
-  let prevC = " ",
-    c = " ",
-    prevCNoSpace = "";
-  for (; i < line.length; i++) {
-    prevC = c;
-    prevCNoSpace = c === " " || c === "\t" ? prevCNoSpace : c;
-    c = line[i];
-    if (justStart) {
-      justStart = prevC === " " || prevC === "\t";
-    }
-    // check code
-    if (
-      justStart &&
-      (c === "n" || c === "N") &&
-      line.substring(i, i + 4).toLowerCase() === "note"
-    ) {
-      return "";
-    }
-    if (c === "*") {
-      if (justStart) {
-        // commented line: skip
-        return "";
-      }
-      if (prevC === "/") {
-        const endComment = line.indexOf("*/", i + 1);
-        if (endComment > 0) {
-          line =
-            line.substring(0, i - 1) +
-            " ".repeat(endComment - i + 3) +
-            line.substring(endComment + 2);
-          c = " ";
-          i = endComment;
-          continue;
-        } else {
-          line = line.substring(0, i - 1);
-          break;
-        }
-      }
-    }
-    if ((c === "/" && prevC === "/") || (c === "&" && prevC === "&")) {
-      break;
-    }
-    if (
-      c === '"' ||
-      c === "'" ||
-      (c === "[" &&
-        /[^a-zA-Z0-9_\[\]]/.test(prevCNoSpace) &&
-        !/^\s*#/.test(line))
-    ) {
-      let endString = line.indexOf(c === "[" ? "]" : c, i + 1);
-      if (c === '"' && prevC === "e") {
-        while (endString > 0 && line[endString - 1] === "\\") {
-          endString = line.indexOf('"', endString + 1);
-        }
-      }
-      if (endString < 0) {
-        line = line.substring(0, i - 1);
-        break;
-      }
-      line =
-        line.substring(0, i + 1) +
-        " ".repeat(endString - i - 1) +
-        line.substring(endString);
-      i = endString + 1;
-      c = " ";
-      continue;
+function documentCommandWords(
+  pThis: provider.Provider,
+  docUri: string,
+): CommandWords | undefined {
+  const caseCommands = currStyleConfig?.case?.commands ?? "ignore";
+  if (caseCommands === "ignore" && !currStyleConfig?.indent?.logical)
+    return undefined;
+  const uri = Uri.parse(docUri);
+  if (uri.scheme !== "file") return undefined;
+  const documentDir = path.dirname(uri.fsPath);
+  const roots = workspaceRoots
+    .map((r) => Uri.parse(r))
+    .filter((r) => r.scheme === "file")
+    .map((r) => r.fsPath);
+  const searchDirs: string[] = [...roots];
+  for (const dir of includeDirs ?? []) {
+    if (path.isAbsolute(dir)) searchDirs.push(dir);
+    else {
+      searchDirs.push(path.join(documentDir, dir));
+      for (const root of roots) searchDirs.push(path.join(root, dir));
     }
   }
-  return line;
+  const names = ["std.ch", ...pThis.includes];
+  return commandWordsCache.collect(names, documentDir, searchDirs);
 }
 
-connection.onDocumentFormatting((params) => {
-  const ret: server.TextEdit[] = [];
-  const doc = documents.get(params.textDocument.uri);
+function formatRequest(
+  uri: string,
+  options: server.FormattingOptions,
+  range?: server.Range,
+): server.TextEdit[] {
+  const doc = documents.get(uri);
   if (!doc) return [];
-  const docUri = canonicalUri(doc.uri);
-  let pThis: provider.Provider;
-  if (docUri in files) pThis = files[docUri];
-  else pThis = getDocumentProvider(doc);
-  const tabs: number[] = new Array(doc.lineCount);
-  tabs.fill(0);
-  for (let iSign = 0; iSign < pThis.funcList.length; iSign++) {
-    const info = pThis.funcList[iSign];
-    if (info.endLine !== undefined && info.startLine !== info.endLine) {
-      let doTab = false;
-      if (
-        currStyleConfig?.indent?.funcBody &&
-        [
-          "class",
-          "method",
-          "function",
-          "procedure",
-          "function*",
-          "procedure*",
-        ].indexOf(info.kind) >= 0
-      )
-        doTab = true;
-      if (doTab) {
-        for (let l = info.startLine + 1; l < info.endLine; ++l) {
-          tabs[l] += 1;
-        }
-        let doLast = false;
-        if (
-          (info.kind.startsWith("func") || info.kind.startsWith("proc")) &&
-          info.foundLike === "definition"
-        ) {
-          const line = doc.getText(
-            server.Range.create(info.endLine, 0, info.endLine, 1e8),
-          );
-          doLast = !line.trimStart().toLowerCase().startsWith("ret");
-        }
-        if (doLast) tabs[info.endLine] += 1;
-      }
-    }
-  }
-  for (let i = 0; i < pThis.groups.length; ++i) {
-    const group = pThis.groups[i];
-    let doTab = false;
-    let checkInside = false;
-    switch (group.type) {
-      case "if":
-      case "try":
-      case "sequence":
-        doTab = currStyleConfig?.indent?.logical;
-        checkInside = true;
-        break;
-      case "for":
-      case "while":
-        doTab = currStyleConfig?.indent?.cycle;
-        break;
-      case "case":
-        // simple "case" case,
-        doTab =
-          currStyleConfig?.indent?.switch && !currStyleConfig?.indent?.case;
-        break;
-    }
-    if (doTab) {
-      const startLine = group.positions[0].line + 1;
-      const endLine = group.positions[group.positions.length - 1].line;
-      for (let l = startLine; l < endLine; ++l) {
-        tabs[l] += 1;
-      }
-      if (checkInside) {
-        for (let p = 1; p < group.positions.length - 1; ++p) {
-          tabs[group.positions[p].line] -= 1;
-        }
-      }
-    }
-    if (
-      currStyleConfig?.indent?.switch &&
-      currStyleConfig?.indent?.case &&
-      group.type === "case"
-    ) {
-      // complex "case" case,
-      const startLine = group.positions[0].line + 1;
-      const endLine = group.positions[group.positions.length - 1].line;
-      for (let l = startLine; l < endLine; ++l) {
-        tabs[l] += 2;
-      }
-      for (let p = 1; p < group.positions.length; ++p) {
-        const text = group.positions[p].text;
-        if (
-          typeof text === "string"
-            ? text.startsWith("case")
-            : Array.isArray(text)
-              ? typeof text[0] === "string" && text[0].startsWith("case")
-              : false
-        )
-          tabs[group.positions[p].line] -= 1;
-      }
-    }
-  }
-  for (let i = 0; i < doc.lineCount; ++i) {
-    const state = pThis.lineStates[i];
-    const precState = i === 0 ? state : pThis.lineStates[i - 1];
-    if (state.type === 0 && precState.state !== 1) {
-      let t = tabs[i];
-      const precCont = precState.state === 2;
-      if (i > 0 && precCont) t++;
-      const line = doc.getText(server.Range.create(i, 0, i, 1e8));
-      let firstNoSpace = 0;
-      while (line[firstNoSpace] === " " || line[firstNoSpace] === "\t")
-        firstNoSpace++;
-      const line2 = getCleanline(line, state, precState);
-      if (currStyleConfig?.replace?.not !== "ignore") {
-        if (currStyleConfig?.replace?.not === "use .not.") {
-          let p = line2.lastIndexOf("!");
-          while (p > 0) {
-            const currRange = server.Range.create(i, p, i, p + 1);
-            ret.push(server.TextEdit.replace(currRange, ".not."));
-            p = line2.lastIndexOf("!", p - 1);
-          }
-        }
-        if (currStyleConfig?.replace?.not === "use !") {
-          let p = line2.lastIndexOf(".not.");
-          while (p > 0) {
-            const currRange = server.Range.create(i, p, i, p + 5);
-            ret.push(server.TextEdit.replace(currRange, "!"));
-            p = line2.lastIndexOf(".not.", p - 1);
-          }
-        }
-      }
-      let commentReplaced = false;
-      if (
-        precState.state === 0 &&
-        currStyleConfig?.replace?.asterisk !== "ignore"
-      ) {
-        if (/^\s*(\*|\/\/|&&|note)/i.test(line)) {
-          commentReplaced = true;
-          const firstChar = line.substring(firstNoSpace, firstNoSpace + 1);
-          let commentLen = 2;
-          if (firstChar === "*") commentLen = 1;
-          if (firstChar === "n") commentLen = 4;
-          if (firstChar === "N") commentLen = 4;
-          if (
-            currStyleConfig?.replace?.asterisk === "use //" &&
-            firstChar !== "/"
-          ) {
-            const currRange = server.Range.create(
-              i,
-              firstNoSpace,
-              i,
-              firstNoSpace + commentLen,
-            );
-            ret.push(server.TextEdit.replace(currRange, "//"));
-          }
-          if (
-            currStyleConfig?.replace?.asterisk === "use &&" &&
-            firstChar !== "&"
-          ) {
-            const currRange = server.Range.create(
-              i,
-              firstNoSpace,
-              i,
-              firstNoSpace + commentLen,
-            );
-            ret.push(server.TextEdit.replace(currRange, "&&"));
-          }
-          if (
-            currStyleConfig?.replace?.asterisk === "use *" &&
-            firstChar !== "*"
-          ) {
-            const currRange = server.Range.create(
-              i,
-              firstNoSpace,
-              i,
-              firstNoSpace + commentLen,
-            );
-            ret.push(server.TextEdit.replace(currRange, "*"));
-          }
-        }
-      }
-      if (!commentReplaced && currStyleConfig?.replace?.amp !== "ignore") {
-        if (currStyleConfig?.replace?.asterisk === "use //") {
-          const pAmp = line2.indexOf("&&");
-          if (pAmp > 0) {
-            const currRange = server.Range.create(i, pAmp, i, pAmp + 2);
-            ret.push(server.TextEdit.replace(currRange, "//"));
-          }
-        }
-        if (currStyleConfig?.replace?.asterisk === "use &&") {
-          const pAmp = line2.indexOf("//");
-          if (pAmp > 0) {
-            const currRange = server.Range.create(i, pAmp, i, pAmp + 2);
-            ret.push(server.TextEdit.replace(currRange, "&&"));
-          }
-        }
-      }
-      const unspaced = line.trimStart();
-      if (unspaced.length > 0) {
-        let space = "";
-        if (params.options.insertSpaces)
-          space = " ".repeat((params.options.tabSize as number) * t);
-        else space = "\t".repeat(t);
-        if (
-          !line.startsWith(space) ||
-          line[space.length] === " " ||
-          line[space.length] === "\t"
-        ) {
-          const currRange = server.Range.create(i, 0, i, firstNoSpace);
-          ret.push(server.TextEdit.replace(currRange, space));
-        }
-      }
-    }
-  }
-  return ret;
-});
+  const pThis = getDocumentProvider(doc, true);
+  return formatter.formatDocument(
+    doc.getText(),
+    pThis,
+    currStyleConfig ?? {},
+    { tabSize: options.tabSize, insertSpaces: options.insertSpaces },
+    documentCommandWords(pThis, canonicalUri(doc.uri)),
+    range,
+  );
+}
+
+connection.onDocumentFormatting((params) =>
+  formatRequest(params.textDocument.uri, params.options),
+);
+
+connection.onDocumentRangeFormatting((params) =>
+  formatRequest(params.textDocument.uri, params.options, params.range),
+);
 
 connection.listen();
