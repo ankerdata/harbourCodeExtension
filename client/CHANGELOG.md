@@ -1,6 +1,13 @@
 # Change Log
 All notable changes to the "Harbour and xHarbour" extension will be documented in this file.
 
+# 1.5.4
+ - **Completion** after `object:` only the members of the class of the object and of its parents are offered, when that class can be found; otherwise the members of every class are offered, as before. Until now every METHOD and DATA of every class in the workspace was offered after any `:`, which made the list long and mostly wrong.
+
+   The class is found from the assignment (`oBrw := TBrowse():New()`, `TBrowse()`), from `AS CLASS` in the declaration, from `Self` / `::` / `::Super` inside a method, from commands that create objects (`DEFINE DIALOG oDlg`: the `#xcommand` rules of the includes say which class they create), from the `RETURN` of a function (`oDs := CriaDataSet()`), and along chains (`oBrw:AddColumn():Header( 'x' ):`) using what each method gives back (`RETURN Self`, `CONSTRUCTOR`, `RETURN oCol` with a known class) and the class of each DATA (`AS CLASS`, `INIT TFoo():New()`, or `::oFoo := TFoo():New()` in a method). Parents come from `CLASS ... FROM` / `INHERIT`, with more than one parent allowed.
+ - **Completion** new setting `harbour.libraryPaths`: folders with the sources of libraries, such as FiveWin's `source`. They are read once in the background; their classes are used for the members above (a project class `FROM TBtnBmp` gets the FiveWin members), and their public functions and classes are offered by completion.
+ - **Tests** 13 tests over the class reader (parents, DATA lists and options, ACCESS, INLINE methods, CONSTRUCTOR, `RETURN Self`, multi-line statements, comments) and over the inference (assignments, `AS CLASS`, `Self`, `::`, `::Super`, chains, functions, commands, inherited members).
+
 # 1.5.3
  - **Debugger** `dbg_lib.prg` compiles again with `-w3 -es2`. `AddModule()` declared a local it never used, and that warning (W0032) is a compile error under `-es2`. Closes #80.
 
