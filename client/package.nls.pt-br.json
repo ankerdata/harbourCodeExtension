@@ -1,0 +1,10 @@
+{
+  "harbour.quickFix.memvarRoutine": "Declarar MEMVAR {0} nesta rotina",
+  "harbour.quickFix.memvarFile": "Declarar MEMVAR {0} para o arquivo todo",
+  "harbour.quickFix.memvarPrefix": "Escrever M->{0}",
+  "harbour.quickFix.removeVariable": "Remover a variável não utilizada '{0}'",
+  "harbour.quickFix.removeInitialValue": "Remover o valor inicial de '{0}'",
+  "harbour.quickFix.openIncludePaths": "Abrir a configuração dos caminhos de include",
+  "harbour.quickFix.explain": "Explicar {0}",
+  "harbour.diagnostic.explanation": "{0}: o que significa e como corrigir"
+}

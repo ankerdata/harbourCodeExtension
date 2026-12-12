@@ -10,6 +10,7 @@ import {
 } from "vscode-languageclient/node";
 
 import * as validation from "./validation";
+import * as codeActions from "./codeActions";
 import * as decorator from "./decorator";
 import * as docCreator from "./docCreator";
 import * as taskProvider from "./taskProvider";
@@ -54,6 +55,7 @@ export function activate(context: vscode.ExtensionContext): void {
     },
   });
   validation.activate(context);
+  codeActions.activate(context);
 
   const serverModuleDbg = context.asAbsolutePath(path.join("..", "server"));
   const serverModule = context.asAbsolutePath("server");
