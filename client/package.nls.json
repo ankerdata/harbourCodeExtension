@@ -3,6 +3,7 @@
   "harbour.compilerExecutable": "complete path of the harbour executable",
   "harbour.extraOptions": "other options to pass to harbour compiler",
   "harbour.extraIncludePaths": "Extra include paths to use during the compilation (for include)",
+  "harbour.libraryPaths": "Folders with the sources of libraries, whose classes and functions are used by completion, including the members of a class after `object:` (a class FROM TBtnBmp gets the FiveWin members). Absolute paths or relative to the workspace folder. Examples: `C:\\fwh\\source` (FiveWin installed in C:\\fwh), `..\\compiler\\fwh\\source` (FiveWin in a folder next to the project), `${workspaceFolder}\\libs\\mylib\\source`.",
   "harbour.warningLevel": "Warning level",
   "harbour.decorator": "Enables the decoration of correspondents if/endif, for/next, while/endwhile, etc etc",
   "harbour.workspaceDepth": "Depth of sub-folder of workspace where looking for sources",

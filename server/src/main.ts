@@ -14,6 +14,19 @@ import {
 } from "./workspaceScan";
 import * as rename from "./rename";
 import * as highlight from "./highlight";
+import {
+  ClassInfo,
+  ClassMember,
+  FunctionInfo,
+  logicalLines,
+  scanSource,
+} from "./classes";
+import {
+  CommandObjectsCache,
+  FileSourceCache,
+  LibraryIndex,
+} from "./sourceIndex";
+import * as typeInference from "./typeInference";
 
 interface FieldInfo {
   name: string;
@@ -197,7 +210,157 @@ connection.onDidChangeConfiguration((params) => {
   )
     workspaceDepth = params.settings.harbour.workspaceDepth;
   if (workspaceDepth !== oldDepth) parseWorkspace();
+  const libraryPaths: unknown = params.settings.harbour?.libraryPaths;
+  libraryIndex
+    .load(resolveFolders(Array.isArray(libraryPaths) ? libraryPaths : []))
+    .catch(() => undefined);
 });
+
+const libraryIndex = new LibraryIndex();
+const fileSourceCache = new FileSourceCache();
+const commandObjectsCache = new CommandObjectsCache();
+
+/** Folders of a setting: absolute, or relative to each workspace folder. */
+function resolveFolders(folders: string[]): string[] {
+  const roots = workspaceRoots
+    .map((r) => Uri.parse(r))
+    .filter((r) => r.scheme === "file")
+    .map((r) => r.fsPath);
+  const result: string[] = [];
+  for (const folder of folders) {
+    if (typeof folder !== "string" || folder.length === 0) continue;
+    const expanded = folder.replace(/\$\{workspaceFolder\}/g, roots[0] ?? "");
+    if (path.isAbsolute(expanded)) result.push(expanded);
+    else for (const root of roots) result.push(path.join(root, expanded));
+  }
+  return result;
+}
+
+/**
+ * Find classes and functions by name (lower case): first in the document,
+ * then in the workspace files, then in the library folders.
+ */
+function sourceLookups(
+  docText: string,
+  docUri: string,
+): {
+  classes: typeInference.ClassLookup;
+  functions: typeInference.FunctionLookup;
+} {
+  const scanned = scanSource(docText);
+  const own = new Map<string, ClassInfo>();
+  for (const c of scanned.classes) own.set(c.nameCmp, c);
+  const ownFunctions = new Map<string, FunctionInfo>();
+  for (const f of scanned.functions) ownFunctions.set(f.name.toLowerCase(), f);
+  const memo = new Map<string, ClassInfo | undefined>();
+  const functionMemo = new Map<string, FunctionInfo | undefined>();
+  const functions = (nameCmp: string) => {
+    if (ownFunctions.has(nameCmp)) return ownFunctions.get(nameCmp);
+    if (functionMemo.has(nameCmp)) return functionMemo.get(nameCmp);
+    let found: FunctionInfo | undefined;
+    for (const file in files) {
+      if (file === docUri) continue;
+      const info = files[file].funcList.find(
+        (i) => i.kind === "function" && i.nameCmp === nameCmp,
+      );
+      if (!info) continue;
+      const uri = Uri.parse(file);
+      if (uri.scheme !== "file") continue;
+      found = fileSourceCache
+        .get(uri.fsPath)
+        .functions.find((f) => !f.isStatic && f.name.toLowerCase() === nameCmp);
+      if (found) break;
+    }
+    found ??= libraryIndex.functions.get(nameCmp);
+    functionMemo.set(nameCmp, found);
+    return found;
+  };
+  const classes = (nameCmp: string) => {
+    if (own.has(nameCmp)) return own.get(nameCmp);
+    if (memo.has(nameCmp)) return memo.get(nameCmp);
+    let found: ClassInfo | undefined;
+    for (const file in files) {
+      if (file === docUri) continue;
+      const info = files[file].funcList.find(
+        (i) => i.kind === "class" && i.nameCmp === nameCmp,
+      );
+      if (!info) continue;
+      const uri = Uri.parse(file);
+      if (uri.scheme !== "file") continue;
+      found = fileSourceCache
+        .get(uri.fsPath)
+        .classes.find((c) => c.nameCmp === nameCmp);
+      if (found) break;
+    }
+    found ??= libraryIndex.classes.get(nameCmp);
+    memo.set(nameCmp, found);
+    return found;
+  };
+  return { classes, functions };
+}
+
+/** Folders where the includes of a document are searched. */
+function includeSearchDirs(documentDir: string): string[] {
+  const roots = workspaceRoots
+    .map((r) => Uri.parse(r))
+    .filter((r) => r.scheme === "file")
+    .map((r) => r.fsPath);
+  const dirs = [...roots];
+  for (const dir of includeDirs ?? []) {
+    if (path.isAbsolute(dir)) dirs.push(dir);
+    else {
+      dirs.push(path.join(documentDir, dir));
+      for (const root of roots) dirs.push(path.join(root, dir));
+    }
+  }
+  return dirs;
+}
+
+/**
+ * Members of the class of the object before the `:` at `colonPos`, or
+ * undefined when the class is not known.
+ */
+function classMembersAt(
+  doc: server_textdocument.TextDocument,
+  pp: provider.Provider | undefined,
+  lineNr: number,
+  line: string,
+  colonPos: number,
+):
+  | { members: ClassMember[]; lookup: typeInference.ClassLookup }
+  | undefined {
+  const full = typeInference.trailingExpression(line.substring(0, colonPos + 1));
+  const expression = full === "::" ? "::" : full.slice(0, -1);
+  if (expression.length === 0) return undefined;
+  const text = doc.getText();
+  const docLines = text.split(/\r?\n/);
+  const routine = typeInference.enclosingRoutine(docLines, lineNr);
+  const lines = logicalLines(docLines.slice(routine.start, lineNr).join("\n")).map(
+    (l) => l.text,
+  );
+  const lookups = sourceLookups(text, canonicalUri(doc.uri));
+  const lookup = lookups.classes;
+  let commandObjects: typeInference.CommandObjects | undefined;
+  const uri = Uri.parse(doc.uri);
+  if (uri.scheme === "file" && pp) {
+    const dir = path.dirname(uri.fsPath);
+    commandObjects = commandObjectsCache.collect(
+      pp.includes,
+      dir,
+      includeSearchDirs(dir),
+    );
+  }
+  const cls = typeInference.inferExpression(expression, {
+    lines,
+    selfClass: routine.selfClass,
+    lookup,
+    commandObjects,
+    functions: lookups.functions,
+  });
+  const info = cls ? lookup(cls) : undefined;
+  if (!info) return undefined;
+  return { members: typeInference.allMembers(info, lookup), lookup };
+}
 
 interface DirEntry {
   name: string;
@@ -1284,6 +1447,23 @@ connection.onCompletion((param, cancelled) => {
     return c;
   }
   if (prevLetter !== "->" && prevLetter !== ":") prevLetter = undefined;
+  if (prevLetter === ":") {
+    // only the members of the class of the object, when it is known
+    const known = classMembersAt(doc, pp, param.position.line, line, pos);
+    if (known) {
+      for (const member of known.members) {
+        const c = CheckAdd(
+          member.name,
+          member.kind === "method"
+            ? server.CompletionItemKind.Method
+            : server.CompletionItemKind.Field,
+          "AAA",
+        );
+        if (c) c.detail = known.lookup(member.className)?.name ?? member.className;
+      }
+      return server.CompletionList.create(completions, false);
+    }
+  }
   if (!prevLetter) {
     for (const dbName in databases) {
       CheckAdd(
@@ -1418,6 +1598,15 @@ connection.onCompletion((param, cancelled) => {
       if (c) c.documentation = docs[i].documentation;
       if (cancelled.isCancellationRequested)
         return server.CompletionList.create(completions, true);
+    }
+    for (const f of libraryIndex.functions.values()) {
+      const c = CheckAdd(f.name, server.CompletionItemKind.Function, "AB");
+      if (c) c.detail = f.name + f.params;
+      if (cancelled.isCancellationRequested)
+        return server.CompletionList.create(completions, true);
+    }
+    for (const cls of libraryIndex.classes.values()) {
+      CheckAdd(cls.name, server.CompletionItemKind.Class, "AB");
     }
     for (let i = 1; i < keywords.length; i++) {
       CheckAdd(keywords[i], server.CompletionItemKind.Keyword, "AAA");

@@ -3,6 +3,7 @@
   "harbour.compilerExecutable": "El camino completo hacia el ejecutable Harbour",
   "harbour.extraOptions": "Otras opciones para pasar al compilador de Harbour",
   "harbour.extraIncludePaths": "Otras rutas para incluir durante la compilación (para incluir)",
+  "harbour.libraryPaths": "Carpetas con los fuentes de bibliotecas, cuyas clases y funciones se usan en el autocompletado, incluidos los miembros de una clase después de `objeto:` (una clase FROM TBtnBmp recibe los miembros de FiveWin). Rutas absolutas o relativas a la carpeta del workspace. Ejemplos: `C:\\fwh\\source` (FiveWin instalado en C:\\fwh), `..\\compiler\\fwh\\source` (FiveWin en una carpeta junto al proyecto), `${workspaceFolder}\\libs\\milib\\source`.",
   "harbour.warningLevel": "Nivel de alertas",
   "harbour.decorator": "Active el resaltado de los correspondientes if / endif, for / next, while / endwhile, etc. etc",
   "harbour.workspaceDepth": "Profundidad de la subcarpeta del espacio de trabajo donde se buscan código fuente",

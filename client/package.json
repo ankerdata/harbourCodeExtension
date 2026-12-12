@@ -96,6 +96,14 @@
             "default": ""
           }
         },
+        "harbour.libraryPaths": {
+          "type": "array",
+          "markdownDescription": "%harbour.libraryPaths%",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
         "harbour.warningLevel": {
           "type": "number",
           "default": 1,

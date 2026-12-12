@@ -33,7 +33,38 @@ This extension contributes the following settings:
 * `harbour.extraIncludePaths`: add path where found the includes to avoid "file not found" error.
 * `harbour.extraOptions`: other options to pass to harbour compiler.
 * `harbour.warningLevel`: sets the warning level for validation.
+* `harbour.libraryPaths`: folders with the sources of libraries (FiveWin, for example), whose classes and functions are offered by completion. See [Completion of class members](#completion-of-class-members).
 * `harbour.decorator`: if true enables the feature of decoration of correspondents if/endif, for/next, while/endwhile, etc etc
+
+## Completion of class members
+
+After `object:` the completion offers the members (METHOD, DATA, ACCESS) of the class of that
+object and of its parent classes (`CLASS TMyButton FROM TBtnBmp`). When the class cannot be found,
+it offers the members of every known class, as before.
+
+The class of the object is found from:
+
+| Code | Class found |
+| :--- | :---------- |
+| `oBrw := TCSBrowse():New( oDlg )` or `oBrw := TCSBrowse()` | `TCSBrowse` |
+| `LOCAL oFont AS CLASS TFont` | `TFont` |
+| `::` and `Self` inside a METHOD; `::Super` | the class of the method; its parent |
+| `DEFINE DIALOG oDlg ...` | the class the command creates (`TDialog`), read from the `#xcommand` rules of the includes |
+| `oDs := CriaDataSet()` | the class of the object the function gives back with `RETURN` |
+| `oBrw:AddColumn():Header( 'x' ):` | the class each method gives back: `RETURN Self`, a `CONSTRUCTOR`, or a `RETURN oCol` whose class is known |
+| `oBrw:oFont:` | the class of the DATA: `AS CLASS TFont`, `INIT TFont():New()` or `::oFont := TFont():New()` in a method |
+
+Classes are looked up in the current file, in the workspace files and in the folders of
+`harbour.libraryPaths`. For FiveWin, point it to its sources:
+
+```json
+{
+  "harbour.libraryPaths": ["C:\\fwh\\source"]
+}
+```
+
+Relative paths start at the workspace folder (`"..\\compiler\\fwh\\source"`). The library folders are
+read once in the background; their public functions and classes are offered by completion too.
 
 ## How to use the debugger<a name="DEBUG"></a>
 You can use the command "Harbour: Get debugger code" to get the source of the debbugger, save it to a file naming it as you like, for example dbg_lib-prg. You can include this file in your project or **BETTER** create a library with this file to link in your project.

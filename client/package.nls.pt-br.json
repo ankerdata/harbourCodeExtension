@@ -1,0 +1,3 @@
+{
+  "harbour.libraryPaths": "Pastas com os fontes de bibliotecas, cujas classes e funções entram no autocompletar, inclusive os membros de uma classe depois de `objeto:` (uma classe FROM TBtnBmp recebe os membros do FiveWin). Caminhos absolutos ou relativos à pasta do workspace. Exemplos: `C:\\fwh\\source` (FiveWin instalado em C:\\fwh), `..\\compiler\\fwh\\source` (FiveWin numa pasta ao lado do projeto), `${workspaceFolder}\\libs\\minhalib\\source`."
+}
