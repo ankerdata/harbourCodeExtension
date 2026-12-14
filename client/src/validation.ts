@@ -3,7 +3,14 @@ import * as cp from "child_process";
 import * as path from "path";
 import * as readline from "readline";
 import { localize } from "./messageBundle";
-import { compilerMessageCode, diagnosticDocPath } from "./diagnosticDocs";
+import { compilerMessageCode, diagnosticDocPath, explanationLanguage } from "./diagnosticDocs";
+
+/** Language of the explanation pages: the setting, or the VS Code display language. */
+const pageLanguage = (): string =>
+  explanationLanguage(
+    vscode.workspace.getConfiguration("harbour").get("diagnostics.explanationLanguage"),
+    vscode.env.language,
+  );
 
 let diagnosticCollection: vscode.DiagnosticCollection;
 
@@ -183,7 +190,7 @@ function addCodeAndExplanation(
   const docPath = diagnosticDocPath(
     extensionPath,
     code,
-    vscode.env.language,
+    pageLanguage(),
   );
   if (docPath === undefined) {
     diagnostic.code = code;

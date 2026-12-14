@@ -4,9 +4,14 @@ import * as vscode from "vscode";
 import { localize } from "./messageBundle";
 import {
   diagnosticDocPath,
+  explanationLanguage,
+  EXPLANATION_LANGUAGES,
+  languageSwitcher,
+  SET_EXPLANATION_LANGUAGE_COMMAND,
   EXPLAIN_COMMAND,
   DOCUMENTED_CODES,
   explanationForHover,
+  withActualMessage,
 } from "./diagnosticDocs";
 import {
   fileMemvarInsertion,
@@ -14,6 +19,13 @@ import {
   removeInitialValue,
   routineMemvarInsertion,
 } from "./quickFixEdits";
+
+/** Language of the explanation pages: the setting, or the VS Code display language. */
+const pageLanguage = (): string =>
+  explanationLanguage(
+    vscode.workspace.getConfiguration("harbour").get("diagnostics.explanationLanguage"),
+    vscode.env.language,
+  );
 
 /**
  * Quick fixes (the light bulb, Ctrl+.) for compiler diagnostics, the
@@ -43,6 +55,7 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.commands.registerCommand(EXPLAIN_COMMAND, (code: string) =>
       explain(context, code),
     ),
+    vscode.commands.registerCommand(SET_EXPLANATION_LANGUAGE_COMMAND, setExplanationLanguage),
     vscode.languages.registerCodeActionsProvider(
       "harbour",
       new CompilerDiagnosticActions(),
@@ -55,6 +68,30 @@ export function activate(context: vscode.ExtensionContext): void {
   );
 }
 
+/**
+ * The language links of the hover: keeps the language in the setting (for
+ * every workspace) and shows the hover again at the same place, so the
+ * explanation changes on the spot. The cursor goes to that place, since VS
+ * Code shows a hover at the cursor.
+ */
+async function setExplanationLanguage(
+  language: string,
+  uri?: string,
+  line?: number,
+  character?: number,
+): Promise<void> {
+  if (!EXPLANATION_LANGUAGES.includes(language)) return;
+  await vscode.workspace
+    .getConfiguration("harbour")
+    .update("diagnostics.explanationLanguage", language, vscode.ConfigurationTarget.Global);
+  const editor = vscode.window.activeTextEditor;
+  if (!editor || uri === undefined || line === undefined || character === undefined) return;
+  if (editor.document.uri.toString() !== uri) return;
+  const position = new vscode.Position(line, character);
+  editor.selection = new vscode.Selection(position, position);
+  await vscode.commands.executeCommand("editor.action.showHover");
+}
+
 async function explain(
   context: vscode.ExtensionContext,
   code: string,
@@ -62,7 +99,7 @@ async function explain(
   const docPath = diagnosticDocPath(
     context.extensionPath,
     code,
-    vscode.env.language,
+    pageLanguage(),
   );
   if (!docPath) return;
   const uri = vscode.Uri.file(docPath);
@@ -244,7 +281,11 @@ class CompilerDiagnosticHover implements vscode.HoverProvider {
       if (!diagnostic.range.contains(position)) continue;
       const code = codeOf(diagnostic)?.toUpperCase();
       if (!code || !DOCUMENTED_CODES.has(code) || shown.has(code)) continue;
-      const page = this.page(code);
+      const page = this.page(code, diagnostic.message, {
+        uri: document.uri.toString(),
+        line: position.line,
+        character: position.character,
+      });
       if (!page) continue;
       shown.add(code);
       contents.push(page);
@@ -253,11 +294,15 @@ class CompilerDiagnosticHover implements vscode.HoverProvider {
     return contents.length > 0 ? new vscode.Hover(contents, range) : undefined;
   }
 
-  private page(code: string): vscode.MarkdownString | undefined {
+  private page(
+    code: string,
+    message: string,
+    place: { uri: string; line: number; character: number },
+  ): vscode.MarkdownString | undefined {
     const docPath = diagnosticDocPath(
       this.context.extensionPath,
       code,
-      vscode.env.language,
+      pageLanguage(),
     );
     if (!docPath) return undefined;
     let text = this.pages.get(docPath);
@@ -269,7 +314,13 @@ class CompilerDiagnosticHover implements vscode.HoverProvider {
       }
       this.pages.set(docPath, text);
     }
-    const markdown = new vscode.MarkdownString(text);
+    // the message of this diagnostic in place of the example at the top of the page
+    const language = pageLanguage();
+    const markdown = new vscode.MarkdownString(
+      languageSwitcher(language, place) + "\n\n" + withActualMessage(text, message, language),
+    );
+    // only the language links run a command
+    markdown.isTrusted = { enabledCommands: [SET_EXPLANATION_LANGUAGE_COMMAND] };
     // Relative links between pages (`[W0002](W0002.md)`) resolve from the page's folder.
     markdown.baseUri = vscode.Uri.file(path.dirname(docPath) + path.sep);
     return markdown;

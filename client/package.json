@@ -96,6 +96,21 @@
             "default": ""
           }
         },
+        "harbour.diagnostics.explanationLanguage": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "en",
+            "pt-br"
+          ],
+          "enumDescriptions": [
+            "%harbour.diagnostics.explanationLanguage.auto%",
+            "%harbour.diagnostics.explanationLanguage.en%",
+            "%harbour.diagnostics.explanationLanguage.pt-br%"
+          ],
+          "default": "auto",
+          "markdownDescription": "%harbour.diagnostics.explanationLanguage%"
+        },
         "harbour.warningLevel": {
           "type": "number",
           "default": 1,

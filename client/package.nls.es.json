@@ -77,5 +77,9 @@
   "harbour.formatter.enum.value.upperCase": "TODO MAYÚSCULAS",
   "harbour.formatter.enum.value.lowerCase": "todo minúsculas",
   "harbour.formatter.enum.value.title": "Capital primero",
-  "harbour.formatter.enum.value.asDefine": "como definición"
+  "harbour.formatter.enum.value.asDefine": "como definición",
+  "harbour.diagnostics.explanationLanguage": "Idioma de las páginas que explican los mensajes del compilador (en el hover, *Explain* y el enlace del código). `auto` sigue el idioma de VS Code.",
+  "harbour.diagnostics.explanationLanguage.auto": "El idioma de VS Code (portugués → portugués de Brasil, otros → inglés).",
+  "harbour.diagnostics.explanationLanguage.en": "Inglés.",
+  "harbour.diagnostics.explanationLanguage.pt-br": "Portugués de Brasil."
 }

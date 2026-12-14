@@ -36,7 +36,7 @@ This extension contributes the following settings:
 * `harbour.decorator`: if true enables the feature of decoration of correspondents if/endif, for/next, while/endwhile, etc etc
 
 ### Explanations and quick fixes for compiler messages
-Compiler messages found by validation show their code (`W0001`, `W0032`...) in the hover, in the Problems panel and in *View Problem* (`Alt+F8`). For the most common ones there is a page explaining what the message means, why it happens and how to fix it, with an example, in English and Brazilian Portuguese (following the VS Code display language). The page is shown **in the hover of the error or warning**, below the compiler's message, and also opens from:
+Compiler messages found by validation show their code (`W0001`, `W0032`...) in the hover, in the Problems panel and in *View Problem* (`Alt+F8`). For the most common ones there is a page explaining what the message means, why it happens and how to fix it, with an example, in English and Brazilian Portuguese (following the VS Code display language, or the one chosen in `harbour.diagnostics.explanationLanguage`: `auto`, `en`, `pt-br`; each page also links to the other language at the bottom, and the hover has a **Language: English | Português** line at the top that switches it on the spot and keeps the choice in the setting). The page is shown **in the hover of the error or warning**, below the compiler's message (the example message at the top of the page is replaced by the message of that warning, so the names shown are the ones of your code; the cases below it are examples), and also opens from:
 
 - the code, which is a link to the page;
 - the line *W0001: what it means and how to fix it* listed under the message in *View Problem* and in the Problems panel;

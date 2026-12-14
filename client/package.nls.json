@@ -82,5 +82,9 @@
   "harbour.formatter.enum.value.upperCase": "UPPER CASE",
   "harbour.formatter.enum.value.lowerCase": "lower case",
   "harbour.formatter.enum.value.title": "Title",
-  "harbour.formatter.enum.value.asDefine": "as definition"
+  "harbour.formatter.enum.value.asDefine": "as definition",
+  "harbour.diagnostics.explanationLanguage": "Language of the pages that explain compiler messages (in the hover, *Explain* and the link of the code). `auto` follows the display language of VS Code.",
+  "harbour.diagnostics.explanationLanguage.auto": "The display language of VS Code (Portuguese → Brazilian Portuguese, others → English).",
+  "harbour.diagnostics.explanationLanguage.en": "English.",
+  "harbour.diagnostics.explanationLanguage.pt-br": "Brazilian Portuguese."
 }
