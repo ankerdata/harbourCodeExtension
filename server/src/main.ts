@@ -14,6 +14,7 @@ import {
 } from "./workspaceScan";
 import * as rename from "./rename";
 import * as highlight from "./highlight";
+import * as unused from "./unused";
 
 interface FieldInfo {
   name: string;
@@ -76,6 +77,9 @@ let databases: Record<string, AggregatedDbInfo> = {};
 let canLocationLink: boolean = false;
 let lineFoldingOnly: boolean = true;
 let currStyleConfig: any;
+// harbour.diagnostics.unusedVariables: off | hint | warning
+let unusedVariablesSetting: unused.UnusedVariablesSetting =
+  unused.DEFAULT_UNUSED_VARIABLES_SETTING;
 
 const keywords = provider.keywords;
 
@@ -186,6 +190,15 @@ connection.onDidChangeConfiguration((params) => {
     wordBasedSuggestions = params.settings.editor.wordBasedSuggestions;
   if (params.settings.harbour && params.settings.harbour.formatter)
     currStyleConfig = params.settings.harbour.formatter;
+  if (params.settings.harbour) {
+    const newUnusedSetting = unused.parseUnusedVariablesSetting(
+      params.settings.harbour.diagnostics?.unusedVariables,
+    );
+    if (newUnusedSetting !== unusedVariablesSetting) {
+      unusedVariablesSetting = newUnusedSetting;
+      for (const doc of documents.all()) scheduleUnusedDiagnostics(doc);
+    }
+  }
   const oldDepth = workspaceDepth;
   if (params.settings.harbour && params.settings.harbour.extraIncludePaths) {
     includeDirs = params.settings.harbour.extraIncludePaths;
@@ -1136,7 +1149,54 @@ documents.onDidChangeContent((e) => {
       p.doGroups = doGroups;
     });
     UpdateFile(pp);
+    if (ext === ".prg") scheduleUnusedDiagnostics(e.document);
   }
+});
+
+// Unused-variable diagnostics are recomputed a moment after the last edit,
+// for the edited document only, so typing does not trigger one run per key.
+const UNUSED_DIAGNOSTICS_DELAY_MS = 300;
+const pendingUnusedDiagnostics = new Map<string, ReturnType<typeof setTimeout>>();
+
+function scheduleUnusedDiagnostics(
+  doc: server_textdocument.TextDocument,
+): void {
+  if (path.extname(Uri.parse(doc.uri).fsPath).toLowerCase() !== ".prg") return;
+  const pending = pendingUnusedDiagnostics.get(doc.uri);
+  if (pending !== undefined) clearTimeout(pending);
+  pendingUnusedDiagnostics.set(
+    doc.uri,
+    setTimeout(() => {
+      pendingUnusedDiagnostics.delete(doc.uri);
+      publishUnusedDiagnostics(doc.uri);
+    }, UNUSED_DIAGNOSTICS_DELAY_MS),
+  );
+}
+
+function publishUnusedDiagnostics(uri: string): void {
+  const doc = documents.get(uri);
+  if (!doc) return;
+  let diagnostics: unused.UnusedDiagnostic[] = [];
+  if (unusedVariablesSetting !== "off") {
+    const pp = parseDocument(doc);
+    const lineText = (line: number): string =>
+      doc.getText(server.Range.create(line, 0, line, 1e8));
+    diagnostics = unused.unusedVariableDiagnostics(
+      unused.findUnusedVariables(pp, lineText),
+      unusedVariablesSetting,
+    );
+  }
+  connection.sendDiagnostics({
+    uri,
+    diagnostics: diagnostics as server.Diagnostic[],
+  });
+}
+
+documents.onDidClose((e) => {
+  const pending = pendingUnusedDiagnostics.get(e.document.uri);
+  if (pending !== undefined) clearTimeout(pending);
+  pendingUnusedDiagnostics.delete(e.document.uri);
+  connection.sendDiagnostics({ uri: e.document.uri, diagnostics: [] });
 });
 
 function parseDocument(
