@@ -20,6 +20,12 @@ hero:
       link: /es/contributing/
 
 features:
+  - title: Diseñador de pantallas
+    details: Dibuja los diálogos de los archivos .rc con el ratón, con guías y medidas; el diseñador escribe el .rc y el código que abre la pantalla.
+    link: /es/guide/screen-designer/
+  - title: Autocompletado de miembros de clase
+    details: "Después de objeto: solo los miembros de su clase y de sus clases padre, y las cláusulas de los comandos de tus includes."
+    link: /es/guide/completion
   - title: Colores y snippets
     details: Resaltado de sintaxis para archivos .prg y .ch, y snippets de los bloques habituales (IF, FOR, DO CASE, TRY...).
     link: /es/guide/editing

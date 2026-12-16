@@ -9,6 +9,7 @@ const branch = process.env.DOCS_BRANCH || "master";
 /** Labels of the menus in each language. */
 type Labels = {
   guide: string;
+  designer: string;
   reference: string;
   contributing: string;
   changelog: string;
@@ -18,10 +19,19 @@ type Labels = {
 const labels: Record<string, Labels> = {
   en: {
     guide: "Guide",
+    designer: "Screen designer",
     reference: "Reference",
     contributing: "Contributing",
     changelog: "Changelog",
     pages: {
+      "guide/unused-code": "Unused code while you type",
+      "guide/compiler-messages": "Explanations of compiler messages",
+      "guide/completion": "Completion of class members",
+      "guide/screen-designer/": "Overview and first screen",
+      "guide/screen-designer/drawing": "Drawing the screen",
+      "guide/screen-designer/properties": "Properties, tabs and components",
+      "guide/screen-designer/code": "The code of the screen",
+      "guide/screen-designer/libraries": "Your own components",
       "guide/getting-started": "Getting started",
       "guide/concepts": "Words to know",
       "guide/editing": "Writing code",
@@ -41,10 +51,19 @@ const labels: Record<string, Labels> = {
   },
   "pt-br": {
     guide: "Guia",
+    designer: "Editor de telas",
     reference: "Referência",
     contributing: "Contribuir",
     changelog: "Histórico de mudanças",
     pages: {
+      "guide/unused-code": "Código não usado enquanto você digita",
+      "guide/compiler-messages": "Explicação das mensagens do compilador",
+      "guide/completion": "Autocompletar membros de classe",
+      "guide/screen-designer/": "Visão geral e primeira tela",
+      "guide/screen-designer/drawing": "Desenhando a tela",
+      "guide/screen-designer/properties": "Propriedades, abas e componentes",
+      "guide/screen-designer/code": "O código da tela",
+      "guide/screen-designer/libraries": "Seus próprios componentes",
       "guide/getting-started": "Primeiros passos",
       "guide/concepts": "Palavras para conhecer",
       "guide/editing": "Escrevendo código",
@@ -64,10 +83,19 @@ const labels: Record<string, Labels> = {
   },
   es: {
     guide: "Guía",
+    designer: "Diseñador de pantallas",
     reference: "Referencia",
     contributing: "Contribuir",
     changelog: "Historial de cambios",
     pages: {
+      "guide/unused-code": "Código sin usar mientras escribes",
+      "guide/compiler-messages": "Explicación de los mensajes del compilador",
+      "guide/completion": "Autocompletado de miembros de clase",
+      "guide/screen-designer/": "Visión general y primera pantalla",
+      "guide/screen-designer/drawing": "Dibujando la pantalla",
+      "guide/screen-designer/properties": "Propiedades, pestañas y componentes",
+      "guide/screen-designer/code": "El código de la pantalla",
+      "guide/screen-designer/libraries": "Tus propios componentes",
       "guide/getting-started": "Primeros pasos",
       "guide/concepts": "Palabras que conocer",
       "guide/editing": "Escribiendo código",
@@ -87,10 +115,19 @@ const labels: Record<string, Labels> = {
   },
   it: {
     guide: "Guida",
+    designer: "Designer di schermate",
     reference: "Riferimento",
     contributing: "Contribuire",
     changelog: "Registro delle modifiche",
     pages: {
+      "guide/unused-code": "Codice non usato mentre scrivi",
+      "guide/compiler-messages": "Spiegazione dei messaggi del compilatore",
+      "guide/completion": "Completamento dei membri di classe",
+      "guide/screen-designer/": "Panoramica e prima schermata",
+      "guide/screen-designer/drawing": "Disegnare la schermata",
+      "guide/screen-designer/properties": "Proprietà, schede e componenti",
+      "guide/screen-designer/code": "Il codice della schermata",
+      "guide/screen-designer/libraries": "I tuoi componenti",
       "guide/getting-started": "Primi passi",
       "guide/concepts": "Parole da conoscere",
       "guide/editing": "Scrivere il codice",
@@ -114,16 +151,26 @@ const labels: Record<string, Labels> = {
  * Pages of each section, in the order of the menu. A branch that adds a
  * feature adds its page here and in every language folder.
  */
-const sections: Record<"guide" | "reference" | "contributing", string[]> = {
+const sections: Record<"guide" | "designer" | "reference" | "contributing", string[]> = {
   guide: [
     "guide/getting-started",
     "guide/concepts",
     "guide/editing",
+    "guide/completion",
     "guide/validation",
+    "guide/unused-code",
+    "guide/compiler-messages",
     "guide/navigation",
     "guide/formatting",
     "guide/debugger",
     "guide/tasks",
+  ],
+  designer: [
+    "guide/screen-designer/",
+    "guide/screen-designer/drawing",
+    "guide/screen-designer/properties",
+    "guide/screen-designer/code",
+    "guide/screen-designer/libraries",
   ],
   reference: ["reference/settings", "reference/commands"],
   contributing: [
@@ -142,6 +189,7 @@ function themeOf(lang: string, prefix: string): DefaultTheme.Config {
     sections[section].map((page) => ({ text: l.pages[page], link: prefix + page }));
   const sidebar: DefaultTheme.SidebarItem[] = [
     { text: l.guide, items: items("guide") },
+    { text: l.designer, items: items("designer") },
     { text: l.reference, items: items("reference") },
     { text: l.contributing, items: items("contributing") },
     { text: l.changelog, link: prefix + "changelog" },
@@ -149,6 +197,7 @@ function themeOf(lang: string, prefix: string): DefaultTheme.Config {
   return {
     nav: [
       { text: l.guide, link: prefix + "guide/getting-started" },
+      { text: l.designer, link: prefix + "guide/screen-designer/" },
       { text: l.reference, link: prefix + "reference/settings" },
       { text: l.contributing, link: prefix + "contributing/" },
       { text: l.changelog, link: prefix + "changelog" },

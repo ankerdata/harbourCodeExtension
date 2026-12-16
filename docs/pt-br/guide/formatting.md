@@ -2,29 +2,92 @@
 
 ## Por quê
 
-Código lido por muita gente fica mais fácil de acompanhar quando todos indentam do mesmo jeito. O
-formatador faz isso por você, seguindo as regras do seu time.
+Código lido por muita gente fica mais fácil de acompanhar quando todos escrevem do mesmo jeito: a mesma
+indentação, palavras-chave na mesma caixa, os mesmos espaços. O formatador faz isso por você, seguindo
+as regras do seu time, sem ferramentas externas.
 
-## Formatar um arquivo
+## Formate o código
 
-- **Formatar Documento**: <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> (ou botão direito → *Formatar Documento*).
-- Para formatar sempre que salvar, ligue a configuração do VS Code `editor.formatOnSave` para os
-  arquivos Harbour.
+| Para | Faça |
+| :--- | :--- |
+| Formatar o arquivo inteiro | **Formatar Documento**: <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd> |
+| Formatar só as linhas selecionadas | **Formatar Seleção**: <kbd>Ctrl</kbd>+<kbd>K</kbd> <kbd>Ctrl</kbd>+<kbd>F</kbd> |
+| Formatar ao salvar | Ligue `editor.formatOnSave` para os arquivos Harbour |
+| Formatar ao salvar só as linhas que você mudou | Ponha também `editor.formatOnSaveMode` em `modifications` |
 
-## Escolha o estilo
+::: tip Arquivos antigos
+Formatar um arquivo antigo inteiro ao salvar transforma a mudança de uma linha num diff enorme que
+ninguém consegue revisar. Com `modifications`, só as linhas que você mudou são formatadas; o VS Code
+acha essas linhas pelo Git, então o arquivo precisa estar num repositório Git.
+:::
 
-Rode **Harbour: setup code style** (Paleta de Comandos, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>):
-uma página mostra as opções ao lado de um exemplo que muda conforme você escolhe. As escolhas são
-gravadas nas configurações abaixo.
+## Configure passo a passo
 
-| Configuração | Padrão | O que faz |
-| :----------- | :----- | :-------- |
-| `harbour.formatter.indent.funcBody` | `true` | Indenta o corpo de funções e procedures |
-| `harbour.formatter.indent.variables` | `true` | Indenta `LOCAL`, `PRIVATE`... dentro da função |
-| `harbour.formatter.indent.logical` | `true` | Indenta dentro do `IF` |
-| `harbour.formatter.indent.cycle` | `true` | Indenta dentro do `FOR` e do `WHILE` |
-| `harbour.formatter.indent.switch` | `true` | Indenta dentro do `SWITCH` e do `DO CASE` |
-| `harbour.formatter.indent.case` | `true` | Indenta o corpo de cada `CASE` |
-| `harbour.formatter.replace.not` | `use !` | `.NOT.` vira `!` (`use !`), o contrário (`use .not.`), ou fica como está (`ignore`) |
-| `harbour.formatter.replace.asterisk` | `use //` | Uma linha de comentário começando com `*` vira `//`, `*` ou `&&`, ou fica como está |
-| `harbour.formatter.replace.amp` | `use //` | Um comentário com `&&` vira `//`, ou fica como está |
+1. Abra um `.prg` e tecle <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd>. Se o VS Code perguntar qual
+   formatador usar, escolha esta extensão.
+2. Escolha as regras: rode **Harbour: setup code style** (Paleta de Comandos) e ligue as que o seu time
+   usa, ou escreva-as no `.vscode/settings.json`. Só a indentação vem ligada.
+3. Ligue **Format On Save** e ponha **Format On Save Mode** em `modifications`.
+4. Mude uma linha de um arquivo antigo e salve: só essa linha deve mudar.
+
+```json
+{
+  "[harbour]": {
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "modifications"
+  },
+  "harbour.formatter.case.commands": "upperCase",
+  "harbour.formatter.spaces.parentheses": true,
+  "harbour.formatter.spaces.assignment": true,
+  "harbour.formatter.spaces.comma": true,
+  "harbour.formatter.blankLine.beforeReturn": true
+}
+```
+
+## As regras
+
+| Configuração | O que faz |
+| :----------- | :-------- |
+| `harbour.formatter.indent.*` | Indentação do corpo das funções, `IF`, `FOR`, `DO CASE`, `TRY`... Linhas que continuam um comando (terminando com `;`) mantêm o alinhamento. |
+| `harbour.formatter.case.commands` | `upperCase` ou `lowerCase` para palavras-chave (`IF`, `LOCAL`, `RETURN`), `.T.`, `.AND.`, `NIL` e as palavras dos comandos dos seus includes (`REDEFINE`, `DEFINE DIALOG`, `ID`, `OF`...). |
+| `harbour.formatter.case.directives` | `upperCase` ou `lowerCase` para `#include`, `#define`... |
+| `harbour.formatter.spaces.parentheses` | `Foo(a)` vira `Foo( a )`, em chamadas e declarações. `Foo()` e `(a + b)` não mudam. |
+| `harbour.formatter.spaces.assignment` | `x:=1` vira `x := 1` (também `+=`, `-=`...). |
+| `harbour.formatter.spaces.comma` | `Foo(a,b)` vira `Foo(a, b)`. |
+| `harbour.formatter.blankLine.beforeReturn` | Uma linha em branco antes do `RETURN` que termina uma função. |
+| `harbour.formatter.replace.*` | Troca `.not.` e `!`, e os marcadores de comentário `*`, `//`, `&&`. |
+
+Textos, comentários e blocos `TEXT ... ENDTEXT` nunca mudam. As palavras dos comandos vêm das regras
+`#command` / `#xcommand` dos includes do arquivo; uma variável ou função com o mesmo nome de uma palavra
+de comando (`data := 1`, `oObj:end()`) mantém a caixa.
+
+**Antes**
+
+```harbour
+function soma(nA,nB)
+local nTotal:=nA+nB
+if nTotal > 10 .and. lLimite
+nTotal:=10
+endif
+return nTotal
+```
+
+**Depois**
+
+```harbour
+FUNCTION soma( nA, nB )
+    LOCAL nTotal := nA+nB
+    IF nTotal > 10 .AND. lLimite
+        nTotal := 10
+    ENDIF
+
+RETURN nTotal
+```
+
+## Quando a formatação não acontece
+
+| Problema | O que conferir |
+| :------- | :------------- |
+| Nada muda ao salvar | `editor.formatOnSave` está ligado para `[harbour]`, e esta extensão é o formatador padrão (`editor.defaultFormatter`). |
+| O arquivo inteiro muda ao salvar | `editor.formatOnSaveMode` está em `file`; use `modifications` (precisa de Git). |
+| Uma palavra de comando não muda de caixa | O `.ch` com o `#xcommand` dela não é achado: confira o `#include` do arquivo e o `harbour.extraIncludePaths`. |

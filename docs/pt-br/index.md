@@ -20,6 +20,12 @@ hero:
       link: /pt-br/contributing/
 
 features:
+  - title: Editor de telas
+    details: Desenhe os diálogos dos arquivos .rc com o mouse, com guias e medidas; o editor escreve o .rc e o código que abre a tela.
+    link: /pt-br/guide/screen-designer/
+  - title: Autocompletar membros de classe
+    details: "Depois de objeto: só os membros da classe dele e das classes pai, e as cláusulas dos comandos dos seus includes."
+    link: /pt-br/guide/completion
   - title: Cores e snippets
     details: Realce de sintaxe para arquivos .prg e .ch, e snippets dos blocos mais usados (IF, FOR, DO CASE, TRY...).
     link: /pt-br/guide/editing
