@@ -1,6 +1,15 @@
 # Change Log
 All notable changes to the "Harbour and xHarbour" extension will be documented in this file.
 
+# 1.5.4
+ - **Validation** `${workspaceFolder}` in `harbour.extraIncludePaths` now means the workspace folder. It was replaced with the folder of the file being validated, so `${workspaceFolder}\include` pointed at a different directory for every source in a subfolder, and the includes were not found (`F0029 Can't open #include file`).
+ - **Validation** relative paths in `harbour.extraIncludePaths` and `harbour.compilerExecutable` are now taken from the workspace folder, the base VS Code uses for its own settings. They were resolved from the folder of the file being validated (the compiler's working directory), so a setting such as `..\compiler\bin\harbour.exe` only worked for sources at the top of the workspace. A bare command name (`harbour`) is still looked up on the PATH, and absolute paths behave as before. `${workspaceFolder}` is also accepted in `harbour.compilerExecutable` now.
+
+   Behaviour change for relative include paths: one written relative to each source file's own folder now resolves from the workspace folder instead. The compiler still searches the source file's folder for `#include "file.ch"` by itself, so the common case of an include next to the source keeps working.
+ - **Validation** messages about an include file are reported on that file. The compiler names a file the way it reached it, so an include found through a relative `-I` came back as `..\inc\file.ch`; the validator passed that name straight to `Uri.file()`, which does not point at the file, and looked the line number up in the document being validated. When the include's line was past the end of that document, `lineAt()` threw inside the output reader and the remaining messages of that run were lost. The name is now resolved from the compiler's working directory, the message goes to the include file on its own line, and messages for the document itself are kept within its line count.
+ - **Docs** the README describes how `harbour.compilerExecutable` and `harbour.extraIncludePaths` are resolved, with a validation example for a project with sources in subfolders.
+ - **Tests** 14 tests for the new path helpers in `validationPaths.ts` (`${workspaceFolder}` expansion, relative and absolute paths, the PATH lookup of a bare command, the file names the compiler reports and case-insensitive comparison on Windows), run with both `path.win32` and `path.posix` so either platform is covered from any machine.
+
 # 1.5.3
  - **Debugger** `dbg_lib.prg` compiles again with `-w3 -es2`. `AddModule()` declared a local it never used, and that warning (W0032) is a compile error under `-es2`. Closes #80.
 

@@ -1,8 +1,8 @@
 {
   "harbour.validating": "Cada vez que se abre o se salva un archivo, se ejecuta Harbour para validar el código",
-  "harbour.compilerExecutable": "El camino completo hacia el ejecutable Harbour",
+  "harbour.compilerExecutable": "Compilador Harbour usado para validar los archivos: un nombre de comando buscado en el PATH (`harbour`), o una ruta. Una ruta relativa parte de la carpeta del workspace, y se puede usar `${workspaceFolder}`.",
   "harbour.extraOptions": "Otras opciones para pasar al compilador de Harbour",
-  "harbour.extraIncludePaths": "Otras rutas para incluir durante la compilación (para incluir)",
+  "harbour.extraIncludePaths": "Otras rutas para incluir durante la compilación (`-I`). Una ruta relativa parte de la carpeta del workspace, y se puede usar `${workspaceFolder}`.",
   "harbour.warningLevel": "Nivel de alertas",
   "harbour.decorator": "Active el resaltado de los correspondientes if / endif, for / next, while / endwhile, etc. etc",
   "harbour.workspaceDepth": "Profundidad de la subcarpeta del espacio de trabajo donde se buscan código fuente",
