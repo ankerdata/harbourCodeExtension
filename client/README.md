@@ -34,6 +34,7 @@ This extension contributes the following settings:
 * `harbour.extraOptions`: other options to pass to harbour compiler.
 * `harbour.warningLevel`: sets the warning level for validation.
 * `harbour.diagnostics.unusedVariables`: `off`, `hint` (default) or `warning`. Reports unused variables while you type, without compiling. See [Unused variables](#unused-variables).
+* `harbour.diagnostics.unusedFunctions`: `off`, `hint` (default) or `warning`. Reports `STATIC FUNCTION` / `STATIC PROCEDURE` routines that are never called. See [Unused static routines](#unused-static-routines).
 * `harbour.decorator`: if true enables the feature of decoration of correspondents if/endif, for/next, while/endwhile, etc etc
 
 ### Unused variables
@@ -54,6 +55,61 @@ What is not reported, to avoid false alarms:
 - Parameters of a method declared inside `CLASS ... ENDCLASS`: the implementation (`METHOD Foo( x ) CLASS ...`) is checked instead.
 
 This check reads the source as written, so it does not see uses that exist only after the preprocessor. With `harbour.validating` on, the compiler checks again on save with its own warnings (`W0003`, `W0032`); a compiler warning for a variable already marked here is not repeated. The compiler also finds cases this check does not, such as a value overwritten before it is read.
+
+### Unused static routines
+A `STATIC FUNCTION` or `STATIC PROCEDURE` can only be called from its own file, so the language server can tell, while you type, when it is never called. Its name is shown faded, with *Static function 'x' is never called.* The compiler gives no warning for this.
+
+`harbour.diagnostics.unusedFunctions` sets how they are shown, with the same values as for variables: `hint` (default), `warning` or `off`.
+
+Any mention of the name outside strings and comments counts as a use: a call (`Foo()`), `@Foo()`, a codeblock (`{|| Foo() }`) or a command (`SET KEY K_F2 TO Foo`). A method call (`oObj:Foo()`) does not, and neither does a call from inside the routine itself. Routines that are not `STATIC` can be called from other files and are not checked.
+
+Example: `Valida()` below is shown faded, because the only call is inside a comment and `Recalcula()` only calls itself.
+
+```harbour
+FUNCTION Main()
+   // ? Valida()
+RETURN NIL
+
+STATIC FUNCTION Valida()      // faded: never called
+RETURN .T.
+
+STATIC PROCEDURE Recalcula( n ) // faded: only calls itself
+   IF n > 0
+      Recalcula( n - 1 )
+   ENDIF
+RETURN
+```
+
+### Set up the unused checks
+
+Both checks are on by default, as hints. To change them:
+
+1. Open the settings: <kbd>Ctrl</kbd>+<kbd>,</kbd>, and choose **User** (all your projects) or **Workspace** (this project only).
+2. Search for `harbour.diagnostics`.
+3. Choose, for **Unused Variables** and **Unused Functions**:
+   - `hint`: the name is faded and a hint shows when the mouse is over it (not listed in the Problems panel);
+   - `warning`: also listed in the Problems panel (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>), useful to review a whole file;
+   - `off`: not reported.
+
+The same in `.vscode/settings.json`:
+
+```json
+{
+  "harbour.diagnostics.unusedVariables": "warning",
+  "harbour.diagnostics.unusedFunctions": "warning"
+}
+```
+
+The checks run for the `.prg` files that are open, a moment after you stop typing; nothing needs to be compiled or saved.
+
+### Questions about the unused checks
+
+| Question | Answer |
+| :------- | :----- |
+| A routine is faded but it is used | Check that the call is not inside a comment (`//`, `/* ... */`, `*` at the start of the line) or a string. A call built at run time (`&( "Foo()" )`) is not seen, but Harbour cannot call a `STATIC` routine that way either. |
+| A routine is used only by code that was commented out | It is reported: remove it, or keep it and ignore the hint. |
+| Nothing is faded | The file must be in the open folder (workspace) and have the `.prg` extension; check that the settings are not `off`. |
+| Can I remove the routine at once? | Not by a quick fix: check first that it is not kept on purpose (code for later, a routine called by a `#include`d file). |
 
 ## How to use the debugger<a name="DEBUG"></a>
 You can use the command "Harbour: Get debugger code" to get the source of the debbugger, save it to a file naming it as you like, for example dbg_lib-prg. You can include this file in your project or **BETTER** create a library with this file to link in your project.

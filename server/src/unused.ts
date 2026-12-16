@@ -234,3 +234,102 @@ export function unusedVariableDiagnostics(
     };
   });
 }
+
+// Unused STATIC FUNCTION / STATIC PROCEDURE.
+//
+// A STATIC routine can only be called from its own file (not from another
+// file, nor through a macro), so every call is visible to the parser. A
+// routine is reported when its name does not appear anywhere else in the
+// file, outside strings and comments: not called, not passed as `@Foo()`, not
+// named in a command (`SET KEY ... TO Foo`). Calls from the routine itself
+// (recursion) do not count, since nothing else ever reaches it.
+
+export interface UnusedFunction {
+  name: string;
+  /** `function` or `procedure` */
+  kind: "function" | "procedure";
+  /** zero-based position of the name in the declaration */
+  line: number;
+  col: number;
+}
+
+/** Occurrence types that can be a use of a routine: a call, or its bare name. */
+const ROUTINE_USE_TYPES = new Set(["function", "variable"]);
+
+/**
+ * Column of the routine name in its declaration line (the parser keeps the
+ * start of the line): the first whole word equal to the name after the
+ * `STATIC FUNCTION` keywords.
+ */
+function nameColumn(lineText: string, nameCmp: string, fallback: number): number {
+  const re = /[A-Za-z_][A-Za-z0-9_]*/g;
+  let word: RegExpExecArray | null;
+  let index = 0;
+  while ((word = re.exec(lineText))) {
+    // the first two words are STATIC and FUNCTION / PROCEDURE
+    if (index++ >= 2 && word[0].toLowerCase() === nameCmp) return word.index;
+  }
+  return fallback;
+}
+
+/**
+ * Finds the STATIC FUNCTION and STATIC PROCEDURE declarations of a parsed
+ * file that are never called.
+ *
+ * @param provider The parsed file.
+ * @param getLine Returns the text of a zero-based line of the same file.
+ */
+export function findUnusedStaticFunctions(
+  provider: Provider,
+  getLine: (line: number) => string,
+): UnusedFunction[] {
+  const found: UnusedFunction[] = [];
+  for (const routine of provider.funcList) {
+    if (routine.foundLike !== "definition") continue;
+    // the parser marks STATIC routines with a trailing *
+    if (routine.kind !== "function*" && routine.kind !== "procedure*") continue;
+    const uses = (provider.references[routine.nameCmp] ?? []).filter(
+      (ref) =>
+        // the declaration itself and recursive calls are inside the routine
+        ROUTINE_USE_TYPES.has(ref.type) && !isInside(ref.line, routine),
+    );
+    if (uses.length > 0) continue;
+    found.push({
+      name: routine.name,
+      kind: routine.kind === "procedure*" ? "procedure" : "function",
+      line: routine.startLine,
+      col: nameColumn(getLine(routine.startLine), routine.nameCmp, routine.startCol),
+    });
+  }
+  return found;
+}
+
+/** Default of `harbour.diagnostics.unusedFunctions` (same values as for variables). */
+export const DEFAULT_UNUSED_FUNCTIONS_SETTING: UnusedVariablesSetting = "hint";
+
+/** Diagnostic code of an unused STATIC routine. */
+export const UNUSED_FUNCTION_CODE = "unused-static-function";
+
+/**
+ * Turns the unused STATIC routines of a file into LSP diagnostics on the
+ * name of each declaration, tagged Unnecessary (rendered faded). Returns no
+ * diagnostics when the setting is `off`.
+ */
+export function unusedFunctionDiagnostics(
+  routines: UnusedFunction[],
+  setting: UnusedVariablesSetting,
+): UnusedDiagnostic[] {
+  if (setting === "off") return [];
+  const severity = setting === "warning" ? SEVERITY_WARNING : SEVERITY_HINT;
+  return routines.map((routine) => ({
+    range: {
+      start: { line: routine.line, character: routine.col },
+      end: { line: routine.line, character: routine.col + routine.name.length },
+    },
+    severity,
+    code: UNUSED_FUNCTION_CODE,
+    source: "harbour",
+    message: `Static ${routine.kind} '${routine.name}' is never called.`,
+    tags: [TAG_UNNECESSARY],
+  }));
+}

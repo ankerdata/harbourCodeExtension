@@ -80,6 +80,9 @@ let currStyleConfig: any;
 // harbour.diagnostics.unusedVariables: off | hint | warning
 let unusedVariablesSetting: unused.UnusedVariablesSetting =
   unused.DEFAULT_UNUSED_VARIABLES_SETTING;
+// harbour.diagnostics.unusedFunctions: off | hint | warning
+let unusedFunctionsSetting: unused.UnusedVariablesSetting =
+  unused.DEFAULT_UNUSED_FUNCTIONS_SETTING;
 
 const keywords = provider.keywords;
 
@@ -194,8 +197,15 @@ connection.onDidChangeConfiguration((params) => {
     const newUnusedSetting = unused.parseUnusedVariablesSetting(
       params.settings.harbour.diagnostics?.unusedVariables,
     );
-    if (newUnusedSetting !== unusedVariablesSetting) {
+    const newFunctionsSetting = unused.parseUnusedVariablesSetting(
+      params.settings.harbour.diagnostics?.unusedFunctions,
+    );
+    if (
+      newUnusedSetting !== unusedVariablesSetting ||
+      newFunctionsSetting !== unusedFunctionsSetting
+    ) {
       unusedVariablesSetting = newUnusedSetting;
+      unusedFunctionsSetting = newFunctionsSetting;
       for (const doc of documents.all()) scheduleUnusedDiagnostics(doc);
     }
   }
@@ -1177,14 +1187,20 @@ function publishUnusedDiagnostics(uri: string): void {
   const doc = documents.get(uri);
   if (!doc) return;
   let diagnostics: unused.UnusedDiagnostic[] = [];
-  if (unusedVariablesSetting !== "off") {
+  if (unusedVariablesSetting !== "off" || unusedFunctionsSetting !== "off") {
     const pp = parseDocument(doc);
     const lineText = (line: number): string =>
       doc.getText(server.Range.create(line, 0, line, 1e8));
-    diagnostics = unused.unusedVariableDiagnostics(
-      unused.findUnusedVariables(pp, lineText),
-      unusedVariablesSetting,
-    );
+    diagnostics = [
+      ...unused.unusedVariableDiagnostics(
+        unused.findUnusedVariables(pp, lineText),
+        unusedVariablesSetting,
+      ),
+      ...unused.unusedFunctionDiagnostics(
+        unused.findUnusedStaticFunctions(pp, lineText),
+        unusedFunctionsSetting,
+      ),
+    ];
   }
   connection.sendDiagnostics({
     uri,

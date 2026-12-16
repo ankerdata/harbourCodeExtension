@@ -1128,9 +1128,12 @@ export class Provider {
     const wordRegEx = /\b([a-z_][a-z0-9_]*)\s*([^a-z0-9_]*)/gi;
     let match: RegExpExecArray | null;
     let dbName: string | undefined;
-    if (/^\s*#/.test(this.currLine)) {
-      // don't parse pre proc
-      if (this.currLine.indexOf("=>") < 0) return;
+    // the logical line read so far (this line and the ones it continues);
+    // this.currLine still holds the previous statement at this point
+    const logicalLine = this.clArray.join("\r\n");
+    if (/^\s*#/.test(logicalLine)) {
+      // don't parse pre proc, except the result of a rule (after =>)
+      if (logicalLine.indexOf("=>") < 0) return;
       const arrow = line.indexOf("=>");
       if (arrow >= 0) {
         line = " ".repeat(arrow + 2) + line.substr(arrow + 2);
