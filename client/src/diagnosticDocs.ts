@@ -87,6 +87,8 @@ const MESSAGE_LABELS: Record<string, { example: string; actual: string }> = {
  */
 export function withActualMessage(markdown: string, message: string, language: string): string {
   const labels = MESSAGE_LABELS[docsLanguage(language)] ?? MESSAGE_LABELS.en;
+  // a checkout on Windows (core.autocrlf) gives the pages CRLF line endings
+  markdown = markdown.replace(/\r\n/g, "\n");
   const start = markdown.indexOf(labels.example + "\n\n```\n");
   if (start < 0) return markdown;
   const blockStart = start + labels.example.length + 2;
