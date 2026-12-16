@@ -20,6 +20,12 @@ hero:
       link: /it/contributing/
 
 features:
+  - title: Designer di schermate
+    details: Disegna i dialoghi dei file .rc con il mouse, con guide e misure; il designer scrive il .rc e il codice che apre la schermata.
+    link: /it/guide/screen-designer/
+  - title: Completamento dei membri di classe
+    details: "Dopo oggetto: solo i membri della sua classe e delle classi padre, e le clausole dei comandi dei tuoi include."
+    link: /it/guide/completion
   - title: Colori e snippet
     details: Evidenziazione della sintassi per i file .prg e .ch, e snippet dei blocchi più usati (IF, FOR, DO CASE, TRY...).
     link: /it/guide/editing

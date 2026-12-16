@@ -20,6 +20,12 @@ hero:
       link: /contributing/
 
 features:
+  - title: Screen designer
+    details: Draw the dialogs of .rc files with the mouse, with guides and measurements; the designer writes the .rc and the code that opens the screen.
+    link: /guide/screen-designer/
+  - title: Completion of class members
+    details: "After object: only the members of its class and of its parents, and the clauses of the commands of your includes."
+    link: /guide/completion
   - title: Colors and snippets
     details: Syntax highlighting for .prg and .ch files, and snippets for the usual blocks (IF, FOR, DO CASE, TRY...).
     link: /guide/editing
