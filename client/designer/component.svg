@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <title>Component</title>
+  <path d="M16 3 4 9v14l12 6 12-6V9z" fill="#4f8fd6" stroke="#1f5c9e" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M4 9l12 6 12-6M16 15v14" fill="none" stroke="#1f5c9e" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M16 15 28 9v14l-12 6z" fill="#3b78bf"/>
+  <path d="M16 15 28 9v14l-12 6z M4 9l12 6v14L4 23z" fill="none" stroke="#1f5c9e" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>
