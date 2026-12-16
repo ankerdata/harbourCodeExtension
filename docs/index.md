@@ -1,0 +1,41 @@
+---
+layout: home
+
+hero:
+  name: Harbour for VS Code
+  text: Write, check, find and debug Harbour code
+  tagline: Support for the Harbour and xHarbour languages in Visual Studio Code. This site teaches you to use it, configure it and help build it.
+  image:
+    src: /harbourIcon.png
+    alt: Harbour
+  actions:
+    - theme: brand
+      text: Getting started
+      link: /guide/getting-started
+    - theme: alt
+      text: Settings
+      link: /reference/settings
+    - theme: alt
+      text: Contribute
+      link: /contributing/
+
+features:
+  - title: Colors and snippets
+    details: Syntax highlighting for .prg and .ch files, and snippets for the usual blocks (IF, FOR, DO CASE, TRY...).
+    link: /guide/editing
+  - title: Errors while you work
+    details: Every time a file is opened or saved, the Harbour compiler checks it and the problems show in the editor.
+    link: /guide/validation
+  - title: Find your way
+    details: Go to the definition of a function, find where it is used, rename it everywhere, list the symbols of a file or of the project.
+    link: /guide/navigation
+  - title: Tidy code
+    details: Format a document with the indentation and the style of your team.
+    link: /guide/formatting
+  - title: Debugger
+    details: Run your program step by step, with breakpoints and the values of the variables.
+    link: /guide/debugger
+  - title: Compile from VS Code
+    details: Tasks that call harbour or hbmk2, with the errors in the Problems panel.
+    link: /guide/tasks
+---

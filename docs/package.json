@@ -1,0 +1,14 @@
+{
+  "name": "harbour-code-extension-docs",
+  "private": true,
+  "description": "Documentation site of the Harbour and xHarbour extension for VS Code, built with VitePress.",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}

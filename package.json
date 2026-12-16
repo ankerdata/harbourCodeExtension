@@ -16,6 +16,10 @@
     "build:dev": "node scripts/build.js --dev",
     "build:server": "node scripts/build.js --server-only",
     "build:client": "node scripts/build.js --client-only",
-    "package": "cd client && npx --yes @vscode/vsce package --out ../harbour-extension.vsix"
+    "package": "cd client && npx --yes @vscode/vsce package --out ../harbour-extension.vsix",
+    "docs:install": "npm --prefix docs install",
+    "docs:dev": "npm --prefix docs run dev",
+    "docs:build": "npm --prefix docs run build",
+    "docs:preview": "npm --prefix docs run preview"
   }
 }

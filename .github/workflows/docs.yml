@@ -1,0 +1,68 @@
+name: Documentation site
+
+# Builds the site in docs/ (VitePress) and publishes it on GitHub Pages.
+#
+# It publishes from the branch named by the repository variable
+# DOCS_SOURCE_BRANCH (Settings > Secrets and variables > Actions > Variables),
+# or from master when the variable is not set. A fork that tests many changes
+# together can set it to its integration branch (for example "staging").
+#
+# GitHub Pages must use "GitHub Actions" as its source
+# (Settings > Pages > Build and deployment > Source).
+
+on:
+  push:
+    paths:
+      - "docs/**"
+      - "client/CHANGELOG.md"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref_name == (vars.DOCS_SOURCE_BRANCH || 'master')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (whole history, for the "last updated" date of each page)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '20'
+
+      - name: Install VitePress
+        run: npm --prefix docs install
+
+      - name: Build the site
+        run: npm --prefix docs run build
+        env:
+          DOCS_BASE: /${{ github.event.repository.name }}/
+          DOCS_BRANCH: ${{ github.ref_name }}
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/.vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish on GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
