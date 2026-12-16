@@ -10,6 +10,7 @@ this guide is the place to look when something has to be configured.
 - [Editing each kind of setting](#editing-each-kind-of-setting)
 - [A settings.json for a project](#a-settingsjson-for-a-project)
 - [Validation (the compiler)](#validation-the-compiler)
+- [Diagnostics while you type](#diagnostics-while-you-type)
 - [Completion and navigation](#completion-and-navigation)
 - [Formatter](#formatter)
 - [Screen designer](#screen-designer)
@@ -38,7 +39,7 @@ Each setting can be kept in more than one level. The lowest one wins:
 > **User** settings belong to that profile. A setting changed in another profile does not apply.
 
 The extension reads the settings again as soon as they change: there is no need to reload VS
-Code.
+Code. Validation runs again on the open files when one of its settings changes.
 
 ## Editing each kind of setting
 
@@ -54,7 +55,8 @@ Two mistakes are common:
 
 - **A whole list in one item.** In a list of texts, each **Add Item** is one value. Typing
   `["include", "C:\\fwh\\include"]` in a single item makes one value with that whole text. Add
-  `include`, then add `C:\fwh\include`.
+  `include`, then add `C:\fwh\include`. (`harbour.validation.ignoreWarnings`
+  accepts this mistake and reads every code, but the other lists do not.)
 - **Backslashes in settings.json.** A Windows path needs `\\` in JSON: `"C:\\fwh\\include"`. In
   the Settings editor type the path normally (`C:\fwh\include`): the editor doubles them.
 
@@ -70,6 +72,7 @@ change the folders:
   "harbour.compilerExecutable": "C:\\xharbour\\bin\\harbour.exe",
   "harbour.extraIncludePaths": ["include", "C:\\fwh\\include"],
   "harbour.warningLevel": 3,
+  "harbour.validation.ignoreWarnings": ["W0001"],
 
   // completion: the classes of FiveWin
   "harbour.libraryPaths": ["C:\\fwh\\source"],
@@ -92,6 +95,32 @@ and warnings in the **Problems** panel and underlined in the code.
 | `harbour.extraIncludePaths` | none | Folders of the `#include` files (the `-I` of the compiler). Without them, the compiler stops at the first include it cannot find (`Can't open #include file`) |
 | `harbour.extraOptions` | empty | Other options of the compiler, separated by spaces: `-DDEBUG -ko` |
 | `harbour.warningLevel` | `1` | Level of warnings (`-w`): `0` none, `1` the basic ones, `2` and `3` also unused variables |
+| `harbour.validation.ignoreWarnings` | `[]` | Warnings that are not shown, by code: `["W0001", "W0032"]` |
+
+**Paths of the include folders.** A relative path (`include`) and `${workspaceFolder}` are taken
+from the folder of the workspace that holds the file.
+
+**Hiding one kind of warning.** Every message of the compiler starts with a code: in
+`W0001  Ambiguous reference: 'cTitle'` the code is `W0001`. To stop seeing it:
+
+1. Open the Settings editor and search for `ignoreWarnings`.
+2. Click **Add Item**, type `W0001` and press **OK**. Repeat for each code (`W0032`...).
+3. The open files are validated again and the warning disappears.
+
+Only warnings can be hidden; errors always show, since a file with an error does not compile.
+`harbour.warningLevel` does not replace this: it chooses by level, and `W0001` comes from level 1
+up. To hide a warning only from the Problems list (keeping it underlined), type `!W0001` in the
+filter of the Problems panel instead.
+
+## Diagnostics while you type
+
+These checks do not need the compiler: they run on the text, as you type.
+
+| Setting | Default | What it does |
+| :------ | :------ | :----------- |
+| `harbour.diagnostics.unusedVariables` | `hint` | `LOCAL` and `STATIC` variables and parameters never used, or only assigned. `hint` shows them faded; `warning` also lists them in Problems; `off` turns it off |
+| `harbour.diagnostics.unusedFunctions` | `hint` | `STATIC FUNCTION` / `STATIC PROCEDURE` never called in their file. Same values |
+| `harbour.diagnostics.explanationLanguage` | `auto` | Language of the pages that explain a compiler message (hover and **Explain**): `auto` (the language of VS Code), `en` or `pt-br` |
 
 ## Completion and navigation
 
@@ -103,7 +132,9 @@ and warnings in the **Problems** panel and underlined in the code.
 
 ## Formatter
 
-The formatter runs with **Format Document** (`Shift+Alt+F`).
+The formatter runs with **Format Document** (`Shift+Alt+F`), on a selection
+(**Format Selection**) and on save (`editor.formatOnSave`; with `editor.formatOnSaveMode` set to
+`modifications`, only the lines changed).
 
 | Setting | Default | What it does |
 | :------ | :------ | :----------- |
@@ -116,6 +147,12 @@ The formatter runs with **Format Document** (`Shift+Alt+F`).
 | `harbour.formatter.replace.not` | `use !` | `.NOT.` and `!`: `use !`, `use .not.` or `ignore` (leave as written) |
 | `harbour.formatter.replace.asterisk` | `use //` | Line comments (`*`, `//`, `&&` at the start of a line): `use //`, `use *`, `use &&` or `ignore` |
 | `harbour.formatter.replace.amp` | `use //` | Comments after code (`&&` or `//`): `use //`, `use &&` or `ignore` |
+| `harbour.formatter.case.commands` | `ignore` | Case of the keywords and of the words of the commands of the included files (`REDEFINE`, `DEFINE DIALOG`): `upperCase`, `lowerCase` or `ignore` |
+| `harbour.formatter.case.directives` | `ignore` | Case of `#include`, `#define`... |
+| `harbour.formatter.spaces.parentheses` | `false` | Space inside the parentheses of calls: `Foo( x )` |
+| `harbour.formatter.spaces.assignment` | `false` | Spaces around `:=`, `+=`... |
+| `harbour.formatter.spaces.comma` | `false` | Space after a comma |
+| `harbour.formatter.blankLine.beforeReturn` | `false` | A blank line before the `RETURN` that ends a routine |
 
 ## Screen designer
 
