@@ -1,6 +1,7 @@
 import * as fs from "fs";
 import * as path from "path";
 import { ClassInfo, FunctionInfo, scanSource } from "./classes";
+import { CommandRule, parseCommandRules } from "./commandClauses";
 import { CommandObjects, parseCommandObjects } from "./typeInference";
 
 interface CachedFile<T> {
@@ -112,15 +113,19 @@ function listSources(folder: string): string[] {
   return result;
 }
 
+interface IncludeEntry {
+  objects: CommandObjects;
+  rules: CommandRule[];
+  includes: string[];
+}
+
 /**
- * Commands that create objects, from the `#xcommand` rules of the includes
- * of a document (following nested includes).
+ * What the `#xcommand` rules of the includes of a document say (following
+ * nested includes): the commands that create objects, and the clauses of
+ * each command.
  */
 export class CommandObjectsCache {
-  private files = new Map<
-    string,
-    CachedFile<{ objects: CommandObjects; includes: string[] }>
-  >();
+  private files = new Map<string, CachedFile<IncludeEntry>>();
 
   collect(
     names: string[],
@@ -128,6 +133,22 @@ export class CommandObjectsCache {
     searchDirs: string[],
   ): CommandObjects {
     const result: CommandObjects = new Map();
+    for (const entry of this.walk(names, documentDir, searchDirs))
+      for (const [k, v] of entry.objects) if (!result.has(k)) result.set(k, v);
+    return result;
+  }
+
+  /** The command rules of the includes, with their clauses. */
+  collectRules(
+    names: string[],
+    documentDir: string,
+    searchDirs: string[],
+  ): CommandRule[] {
+    return this.walk(names, documentDir, searchDirs).flatMap((entry) => entry.rules);
+  }
+
+  private walk(names: string[], documentDir: string, searchDirs: string[]): IncludeEntry[] {
+    const entries: IncludeEntry[] = [];
     const visited = new Set<string>();
     const pending = names.map((name) => ({ name, dir: documentDir }));
     while (pending.length > 0) {
@@ -137,16 +158,14 @@ export class CommandObjectsCache {
       visited.add(file);
       const entry = this.read(file);
       if (!entry) continue;
-      for (const [k, v] of entry.objects) if (!result.has(k)) result.set(k, v);
+      entries.push(entry);
       for (const inc of entry.includes)
         pending.push({ name: inc, dir: path.dirname(file) });
     }
-    return result;
+    return entries;
   }
 
-  private read(
-    file: string,
-  ): { objects: CommandObjects; includes: string[] } | undefined {
+  private read(file: string): IncludeEntry | undefined {
     const m = mtime(file);
     if (m === undefined) return undefined;
     const cached = this.files.get(file);
@@ -159,7 +178,7 @@ export class CommandObjectsCache {
       const inc = /^\s*#\s*include\s+["<]([^">]+)[">]/i.exec(line);
       if (inc) includes.push(inc[1].trim());
     }
-    const value = { objects, includes };
+    const value = { objects, rules: parseCommandRules(text), includes };
     this.files.set(file, { mtimeMs: m, value });
     return value;
   }

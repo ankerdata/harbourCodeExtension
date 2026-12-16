@@ -27,6 +27,7 @@ import {
   LibraryIndex,
 } from "./sourceIndex";
 import * as typeInference from "./typeInference";
+import * as commandClauses from "./commandClauses";
 
 interface FieldInfo {
   name: string;
@@ -1462,6 +1463,30 @@ connection.onCompletion((param, cancelled) => {
         if (c) c.detail = known.lookup(member.className)?.name ?? member.className;
       }
       return server.CompletionList.create(completions, false);
+    }
+  }
+  if (!prevLetter && pp) {
+    // inside a command of the includes (REDEFINE CSGET ...): its optional
+    // clauses first, without the ones already written
+    const uri = Uri.parse(doc.uri);
+    const statement =
+      uri.scheme === "file"
+        ? commandClauses.statementBefore(
+            doc.getText().split(/\r?\n/),
+            param.position.line,
+            param.position.character,
+          )
+        : undefined;
+    if (statement) {
+      const dir = path.dirname(uri.fsPath);
+      const rules = commandObjectsCache.collectRules(pp.includes, dir, includeSearchDirs(dir));
+      for (const { rule, clause } of commandClauses.clausesFor(rules, statement)) {
+        const c = CheckAdd(clause.label, server.CompletionItemKind.Keyword, "0");
+        if (!c) continue;
+        c.insertText = clause.snippet;
+        c.insertTextFormat = server.InsertTextFormat.Snippet;
+        c.detail = rule;
+      }
     }
   }
   if (!prevLetter) {
