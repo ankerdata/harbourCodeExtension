@@ -1351,8 +1351,14 @@ const group_keywords: Array<Array<string | RegExp>> = [
     /end\s*(?:switch|case)?\b/,
   ],
   ["while", /(?:do\s*)?while\b/, "loop", "exit", /end(?:\b|\s*do\b)/],
-  ["try", "try", "catch", /end(?:\s*do)?\b/],
-  ["sequence", /begin\s+sequence\b/, "recover", /end(?:\s*sequence)?\b/],
+  ["try", "try", "catch", "finally", /end(?:\s*do)?\b/],
+  [
+    "sequence",
+    /begin\s+sequence\b/,
+    "recover",
+    "always",
+    /end(?:\s*sequence)?\b/,
+  ],
   ["dump", /#pragma\s+begindump\b/, /#pragma\s+enddump/],
 ];
 //it can be mixed with other groups
@@ -1369,6 +1375,38 @@ function removeStrings(kwGroups: Array<Array<string | RegExp>>): void {
 }
 removeStrings(group_keywords);
 //removeStrings(preproc_keywords);
+
+/**
+ * True when a statement that starts with `if` is the inline function
+ * `IF( condition, valueIfTrue, valueIfFalse )` and not an IF block: the
+ * parenthesis right after `if` closes at the end of the statement and has a
+ * comma at its first level.
+ * @param checkString statement, already trimmed at start and in lowercase
+ */
+export function isInlineIf(checkString: string): boolean {
+  const m = /^if\s*\(/.exec(checkString);
+  if (!m) return false;
+  let depth = 0;
+  let hasComma = false;
+  for (let i = m[0].length - 1; i < checkString.length; i++) {
+    const c = checkString[i];
+    if (c === '"' || c === "'") {
+      const end = checkString.indexOf(c, i + 1);
+      if (end < 0) return false;
+      i = end;
+      continue;
+    }
+    if (c === "(" || c === "[" || c === "{") depth++;
+    else if (c === ")" || c === "]" || c === "}") {
+      depth--;
+      if (depth === 0) {
+        const rest = checkString.substring(i + 1).trim();
+        return hasComma && (rest === "" || /^(\/\/|&&)/.test(rest));
+      }
+    } else if (c === "," && depth === 1) hasComma = true;
+  }
+  return false;
+}
 
 /**
  * @param dest destination array of found groups
@@ -1392,6 +1430,7 @@ function GroupManagement(
   for (let i = 0; i < keywords.length; i++) {
     let m: RegExpMatchArray | null;
     if ((m = checkString.match(keywords[i][1])) && m.index === 0) {
+      if (keywords[i][0] === "if" && isInlineIf(checkString)) return;
       currGroup = new Group(keywords[i][0] as string);
       // put it on pending
       destStack.push(currGroup);
