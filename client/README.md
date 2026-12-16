@@ -50,6 +50,8 @@ To stop validation from showing a warning, add its code to `harbour.validation.i
 ```
 
 - Codes are not case-sensitive, and the setting can be per workspace (`.vscode/settings.json`) or per user.
+- In the Settings editor (`Ctrl+,`, search for `ignoreWarnings`), click **Add Item** once per code: `W0001`, then `W0032`. A whole list typed into one item (`["W0001", "W0032"]` or `W0001, W0032`) also works, since every code found in an item is taken.
+- The open files are validated again as soon as the setting changes; there is no need to save or reopen them.
 - Only warnings can be hidden. Errors are always shown, since a file with an error does not compile.
 - `harbour.warningLevel` decides which warnings the compiler produces, by level; it cannot pick one warning. `W0001`, for instance, is produced from level 1 up, so lowering the level does not remove it, while level 0 removes every warning.
 - To hide a warning only from the Problems list, keeping it underlined in the editor, type `!W0001` in the Problems panel filter instead.

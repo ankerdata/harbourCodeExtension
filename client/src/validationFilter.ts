@@ -17,19 +17,31 @@ export function messageCode(message: string): string | undefined {
   return match ? match[1].toUpperCase() : undefined;
 }
 
+/** Every code inside a setting entry: `W0001`, `w0032`... */
+const SETTING_CODES = /\b[A-Za-z]\d{4}\b/g;
+
 /**
  * Normalises the `harbour.validation.ignoreWarnings` setting into a set of
- * upper-case codes. Entries are trimmed and compared without regard to case,
- * so `"w0001"` and `" W0001 "` both hide `W0001`. Anything that is not a
- * string, or is empty, is skipped.
+ * upper-case codes, compared without regard to case: `"w0001"` and
+ * `" W0001 "` both hide `W0001`.
+ *
+ * Each entry should hold one code, but every code found in an entry is
+ * taken, so a list typed into a single item of the Settings editor
+ * (`["W0001", "W0032"]` or `W0001, W0032`) still works. A plain string
+ * instead of an array is read the same way. Anything else is skipped.
  */
 export function ignoredWarningCodes(setting: unknown): Set<string> {
   const codes = new Set<string>();
-  if (!Array.isArray(setting)) return codes;
-  for (const entry of setting) {
+  const entries = Array.isArray(setting)
+    ? setting
+    : typeof setting === "string"
+      ? [setting]
+      : [];
+  for (const entry of entries) {
     if (typeof entry !== "string") continue;
-    const code = entry.trim().toUpperCase();
-    if (code.length > 0) codes.add(code);
+    for (const code of entry.match(SETTING_CODES) ?? []) {
+      codes.add(code.toUpperCase());
+    }
   }
   return codes;
 }

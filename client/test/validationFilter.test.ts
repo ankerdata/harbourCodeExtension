@@ -38,9 +38,29 @@ describe("ignoredWarningCodes", () => {
     ]);
   });
 
-  it("treats a value that is not an array as no codes", () => {
-    expect(ignoredWarningCodes("W0001").size).toBe(0);
+  it("takes every code of an entry that holds a whole list", () => {
+    expect([...ignoredWarningCodes(['["W0001", "W0032"]'])]).toEqual([
+      "W0001",
+      "W0032",
+    ]);
+    expect([...ignoredWarningCodes(["W0001, w0032;W0004"])]).toEqual([
+      "W0001",
+      "W0032",
+      "W0004",
+    ]);
+  });
+
+  it("reads a plain string instead of an array", () => {
+    expect([...ignoredWarningCodes("W0001 W0032")]).toEqual(["W0001", "W0032"]);
+  });
+
+  it("ignores text that is not a code", () => {
+    expect([...ignoredWarningCodes(["W00011", "all", "0001"])]).toEqual([]);
+  });
+
+  it("treats other values as no codes", () => {
     expect(ignoredWarningCodes(undefined).size).toBe(0);
+    expect(ignoredWarningCodes(42).size).toBe(0);
   });
 });
 

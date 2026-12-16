@@ -26,12 +26,48 @@ export function activate(context: vscode.ExtensionContext): void {
     undefined,
     context.subscriptions,
   );
+  // A changed setting (hidden warnings, warning level, include paths...) is
+  // applied to the open files at once, not only on their next save.
+  vscode.workspace.onDidChangeConfiguration(
+    revalidateOnSettingChange,
+    undefined,
+    context.subscriptions,
+  );
   if (
     vscode.window.activeTextEditor &&
     vscode.window.activeTextEditor.document
   ) {
     validate(vscode.window.activeTextEditor.document);
   }
+}
+
+/** Settings that change what validation reports. */
+const VALIDATION_SETTINGS = [
+  "harbour.validating",
+  "harbour.warningLevel",
+  "harbour.validation",
+  "harbour.extraIncludePaths",
+  "harbour.extraOptions",
+];
+
+/**
+ * Validates the open Harbour files again when a validation setting changes.
+ * Turning `harbour.validating` off clears what was reported.
+ */
+function revalidateOnSettingChange(
+  event: vscode.ConfigurationChangeEvent,
+): void {
+  if (
+    !VALIDATION_SETTINGS.some((setting) => event.affectsConfiguration(setting))
+  )
+    return;
+  if (
+    !vscode.workspace.getConfiguration("harbour").get<boolean>("validating")
+  ) {
+    diagnosticCollection.clear();
+    return;
+  }
+  for (const document of vscode.workspace.textDocuments) validate(document);
 }
 
 export function deactivate(): void {
