@@ -99,6 +99,11 @@ describe("withActualMessage", () => {
     expect(withActualMessage(page, "a ``` b", "en")).toContain("```\na \'\'\' b\n```");
   });
 
+  it("replaces the example also in a page with CRLF line endings (checkout on Windows)", () => {
+    const text = fs.readFileSync(diagnosticDocPath(clientRoot, "W0001", "en") as string, "utf8").replace(/\r?\n/g, "\r\n");
+    expect(withActualMessage(text, "MY MESSAGE", "en")).toContain("```\nMY MESSAGE\n```");
+  });
+
   it("every page has the example block the hover replaces", () => {
     for (const code of DOCUMENTED_CODES)
       for (const language of ["en", "pt-br"]) {
