@@ -48,6 +48,19 @@ Every rule is a setting under `harbour.formatter`, and the command **Harbour: se
 opens a page to change them. Only indentation is on by default; the other rules are off until
 you turn them on.
 
+### Set it up step by step
+
+1. Open a `.prg` and press <kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd>. If VS Code asks which
+   formatter to use, choose **Harbour and xHarbour (Ankerdata)**.
+2. Choose the rules: run **Harbour: setup code style** (Command Palette,
+   <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) and turn on the ones your team uses, or write them
+   in `.vscode/settings.json` (example below). Settings of the workspace are shared with the team
+   through the repository.
+3. To format when saving, turn on **Format On Save** for Harbour files. To format only the lines
+   you changed, also set **Format On Save Mode** to `modifications`; VS Code finds the changed lines
+   through Git, so the file must be in a Git repository.
+4. Try it: change a line of an old file and save. Only that line should change.
+
 | Setting | What it does |
 | :------ | :----------- |
 | `harbour.formatter.indent.*` | Indentation of function bodies, `IF`, `FOR`, `DO CASE`, `TRY`... Lines that continue a statement (ending with `;`) keep their alignment. |
@@ -103,6 +116,16 @@ FUNCTION soma( nA, nB )
 
 RETURN nTotal
 ```
+
+### When the formatting does not happen
+
+| Problem | What to check |
+| :------ | :------------ |
+| Nothing changes on save | `editor.formatOnSave` is on for `[harbour]`, and `editor.defaultFormatter` is `ankerdata.harbour-ankerdata` (another extension may be the default). |
+| The whole file changes on save | `editor.formatOnSaveMode` is `file`; use `modifications` (needs Git). |
+| A command word keeps its case | The `.ch` with the `#xcommand` is not found: check the `#include` of the file and `harbour.extraIncludePaths`. |
+| A variable named like a command changed case | Report it with the line: only command words should change. |
+| I want to format an old file at once | Open it and run **Format Document** (<kbd>Shift</kbd>+<kbd>Alt</kbd>+<kbd>F</kbd>). |
 
 ## How to use the debugger<a name="DEBUG"></a>
 You can use the command "Harbour: Get debugger code" to get the source of the debbugger, save it to a file naming it as you like, for example dbg_lib-prg. You can include this file in your project or **BETTER** create a library with this file to link in your project.
