@@ -1,6 +1,9 @@
 # Change Log
 All notable changes to the "Harbour and xHarbour" extension will be documented in this file.
 
+# 1.5.4
+ - **Icon** new icon: the sailboat of the Harbour logo with cleaner shapes on a rounded dark blue tile, so it stays visible on dark and light themes, with a small VS Code badge in the corner. Also provided at 256x256 for sharp display on high-density screens.
+
 # 1.5.3
  - **Debugger** `dbg_lib.prg` compiles again with `-w3 -es2`. `AddModule()` declared a local it never used, and that warning (W0032) is a compile error under `-es2`. Closes #80.
 
