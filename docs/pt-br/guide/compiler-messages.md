@@ -21,9 +21,13 @@ como corrigir, com um exemplo. E a lâmpada oferece a correção.
 
 Há páginas para `W0001`, `W0002`, `W0003`, `W0004`, `W0032`, `W0033` e `F0029`.
 
+[![Mouse sobre um nome sublinhado: abaixo da mensagem W0001 vem a explicação dela, com a linha Language para trocar entre inglês e português](/images/compiler-message-hover.png)](/images/compiler-message-hover.png)
+
 ## Correções rápidas
 
 Ponha o cursor no sublinhado e tecle <kbd>Ctrl</kbd>+<kbd>.</kbd> (ou clique na lâmpada):
+
+[![Ctrl+. no aviso abre as correções rápidas: declarar MEMVAR na rotina ou no arquivo, escrever M->nome, ou explicar o W0001](/images/compiler-message-quick-fix.png)](/images/compiler-message-quick-fix.png)
 
 | Código | Correções oferecidas |
 | :----- | :------------------- |

@@ -61,6 +61,8 @@ not change.
 When the screen changes, save and generate again: only the part the designer wrote is replaced (see
 [The code of the screen](./code)).
 
+[![Right-click on a folder of the Explorer with the item Harbour: New screen (.rc) marked](/images/designer-new-screen-menu.png)](/images/designer-new-screen-menu.png)
+
 ## Open an existing screen
 
 Right-click a `.rc` file and choose **Harbour: Open in screen designer**, or open the `.rc` and click
@@ -69,7 +71,12 @@ both show the same file, so you can switch between them. Undo (<kbd>Ctrl</kbd>+<
 save work as in the text editor. A `.rc` with more than one dialog shows a list of the dialogs in the
 toolbar.
 
+[![Right-click on a .rc file with the item Harbour: Open in screen designer marked](/images/designer-open-existing-menu.png)](/images/designer-open-existing-menu.png)
+
 ## The parts of the designer
+
+
+[![The screen designer with its parts marked: Toolbar, Dialog, Components, Properties and Non-visual components](/images/designer-parts.png)](/images/designer-parts.png)
 
 | Part | What it is for |
 | :--- | :------------- |

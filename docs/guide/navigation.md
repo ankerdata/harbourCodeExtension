@@ -14,6 +14,8 @@ sources of the workspace and answers these questions directly.
 | Highlight every use of a name in the file | Place the cursor on it: reads and writes are marked |
 | See the declaration and the parameters | Hover the name; inside `( )` of a call the parameters are shown |
 
+[![Shift+F12 on a function opens the references in place, with the list of files on the right](/images/navigation-references.png)](/images/navigation-references.png)
+
 ## Rename
 
 Rename (<kbd>F2</kbd>) knows the scope of each name:
@@ -23,6 +25,8 @@ Rename (<kbd>F2</kbd>) knows the scope of each name:
 - a public function, a class, a method or a `DATA` in every file of the workspace.
 
 Before applying, VS Code can show a preview of every change (<kbd>Shift</kbd>+<kbd>Enter</kbd>).
+
+[![F2 on the name of a function opens the box to type the new name](/images/navigation-rename.png)](/images/navigation-rename.png)
 
 ## Which files are read
 

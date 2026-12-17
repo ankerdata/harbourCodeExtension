@@ -41,6 +41,10 @@ Get the debugger code again (step 1) every time the extension is updated: the pr
 must speak the same version.
 :::
 
+[![Command Palette with the command Harbour: Get debugger code](/images/debugger-get-code.png)](/images/debugger-get-code.png)
+
+[![Run and Debug view with the link create a launch.json file marked, and a breakpoint (red dot) in the margin of a line](/images/debugger-launch-and-breakpoint.png)](/images/debugger-launch-and-breakpoint.png)
+
 ## While the program is stopped
 
 | Key | Does |

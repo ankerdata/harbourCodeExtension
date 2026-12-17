@@ -26,6 +26,8 @@ A **task** lets VS Code compile your code for you, and the errors of the compile
 
 3. Run it with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>.
 
+[![Tasks: Configure Task lists the Harbour and HBMK2 tasks of the extension](/images/tasks-configure.png)](/images/tasks-configure.png)
+
 ## The two kinds of task
 
 **`Harbour`** calls the Harbour compiler on one file.

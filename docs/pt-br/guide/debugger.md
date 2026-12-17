@@ -40,6 +40,10 @@ Pegue o código do depurador de novo (passo 1) a cada atualização da extensão
 precisam falar a mesma versão.
 :::
 
+[![Paleta de comandos com o comando Harbour: Get debugger code](/images/debugger-get-code.png)](/images/debugger-get-code.png)
+
+[![Visão Run and Debug com o link create a launch.json file marcado, e um ponto de parada (bolinha vermelha) na margem de uma linha](/images/debugger-launch-and-breakpoint.png)](/images/debugger-launch-and-breakpoint.png)
+
 ## Com o programa parado
 
 | Tecla | Faz |

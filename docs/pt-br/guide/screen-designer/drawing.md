@@ -117,6 +117,8 @@ fora de um campo (<kbd>Esc</kbd> sai de um campo).
 campos, a mesma margem em todos os lados. Contar pontos da grade para isso é lento, e é fácil esquecer o
 rótulo de um campo.
 
+[![Enquanto um campo é arrastado, linhas laranja mostram a distância até as bordas do diálogo e até os outros controles](/images/designer-measurements.png)](/images/designer-measurements.png)
+
 **O quê.** Linhas laranja com um número mostram a distância do controle selecionado até o que está mais
 perto de cada lado: outro controle na mesma linha ou coluna, a borda de dentro de uma caixa de grupo, ou a
 borda da janela. Quando duas distâncias são iguais, ficam rosa com `=`: o campo está centralizado, ou três
@@ -156,3 +158,5 @@ A ordem em que <kbd>Tab</kbd> e <kbd>Enter</kbd> passam pelos campos é a ordem 
 - ou clique nos controles da tela na ordem que você quer (o primeiro clicado vira o 1).
 
 <kbd>Esc</kbd> ou <kbd>T</kbd> termina. Numa tela com abas, abra a aba antes: cada página tem a sua ordem.
+
+[![No modo de ordem de tabulação cada controle mostra o seu número, e o painel Tab order lista todos nessa ordem](/images/designer-tab-order.png)](/images/designer-tab-order.png)

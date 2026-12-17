@@ -21,9 +21,13 @@ correggerlo, con un esempio. E la lampadina offre la correzione.
 
 Ci sono pagine per `W0001`, `W0002`, `W0003`, `W0004`, `W0032`, `W0033` e `F0029`.
 
+[![Mouse su un nome sottolineato: sotto il messaggio W0001 compare la spiegazione, con la riga Language per passare da inglese a portoghese](/images/compiler-message-hover.png)](/images/compiler-message-hover.png)
+
 ## Correzioni rapide
 
 Metti il cursore sulla sottolineatura e premi <kbd>Ctrl</kbd>+<kbd>.</kbd> (o fai clic sulla lampadina):
+
+[![Ctrl+. sull'avviso apre le correzioni rapide: dichiarare MEMVAR nella routine o nel file, scrivere M->nome o spiegare W0001](/images/compiler-message-quick-fix.png)](/images/compiler-message-quick-fix.png)
 
 | Codice | Correzioni offerte |
 | :----- | :----------------- |

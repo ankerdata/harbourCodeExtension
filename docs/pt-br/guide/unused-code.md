@@ -18,6 +18,8 @@ passar o mouse:
 | *Local variable 'x' is assigned but its value is never read.* | `x` só recebe valores (`x := ...`) |
 | *Parameter 'x' is declared but never used.* | A rotina nunca menciona `x` |
 
+[![Um LOCAL nunca usado fica esmaecido; o mouse sobre ele mostra a mensagem](/images/unused-variable.png)](/images/unused-variable.png)
+
 O que **não** é avisado, para evitar alarme falso:
 
 - Variáveis `PRIVATE`, `PUBLIC` e `MEMVAR`: outra rotina, ou uma macro, pode usá-las.
@@ -49,6 +51,8 @@ STATIC PROCEDURE Recalcula( n ) // apagada: só chama a si mesma
    ENDIF
 RETURN
 ```
+
+[![Uma STATIC FUNCTION nunca chamada fica esmaecida, com a mensagem Static function is never called](/images/unused-static-function.png)](/images/unused-static-function.png)
 
 ## Configure
 

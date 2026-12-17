@@ -21,9 +21,13 @@ how to fix it, with an example. And the light bulb offers the fix.
 
 Pages exist for `W0001`, `W0002`, `W0003`, `W0004`, `W0032`, `W0033` and `F0029`.
 
+[![Mouse over an underlined name: below the message W0001 comes its explanation, with the Language line to switch between English and Portuguese](/images/compiler-message-hover.png)](/images/compiler-message-hover.png)
+
 ## Quick fixes
 
 Put the cursor on the underline and press <kbd>Ctrl</kbd>+<kbd>.</kbd> (or click the light bulb):
+
+[![Ctrl+. on the warning opens the quick fixes: declare MEMVAR in the routine or in the file, write M->name, or explain W0001](/images/compiler-message-quick-fix.png)](/images/compiler-message-quick-fix.png)
 
 | Code | Fixes offered |
 | :--- | :------------ |

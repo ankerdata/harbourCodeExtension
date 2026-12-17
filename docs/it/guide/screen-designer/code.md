@@ -9,6 +9,10 @@ problemi prima che il programma giri.
 `DEFINE DIALOG ... RESOURCE "NOME"`, la creazione dei componenti senza finestra e i `REDEFINE` dei controlli
 nell'ordine di tabulazione.
 
+[![Il pulsante Generate / update the .prg nella barra degli strumenti dell'editor, ingrandito](/images/designer-generate-prg.png)](/images/designer-generate-prg.png)
+
+[![Il .prg generato: tra // designer:begin e // designer:end, le variabili, il DEFINE del dataset e del dialogo e un REDEFINE per controllo](/images/designer-prg-code.png)](/images/designer-prg-code.png)
+
 - **Quale `.prg`**: quello collegato al dialogo (salvato nel `.rc` come `// designer-prg: tela_cadastro.prg`).
   Senza collegamento, il designer cerca il `.prg` che ha `RESOURCE "NOME"` (e chiede se ce n'è più di uno),
   o chiede dove crearne uno nuovo.

@@ -25,6 +25,8 @@ oFont:
 After the `:` the list opens (or press <kbd>Ctrl</kbd>+<kbd>Space</kbd>) with the members of `TFont`
 only. Classes written in your project work without any setup.
 
+[![After oInvoice: the list has only the methods and data of the class TInvoice](/images/completion-members.png)](/images/completion-members.png)
+
 ## Classes of a library (FiveWin, for example)
 
 The sources of a library are usually outside your project folder. Tell the extension where they are:
@@ -68,6 +70,8 @@ With the cursor inside a command, press <kbd>Ctrl</kbd>+<kbd>Space</kbd>:
 
 They come from the `.ch` files your `.prg` includes, so they work with your own commands too. A new
 clause in a `.ch` appears as soon as the `.ch` is saved.
+
+[![Inside the command DEFINE INVOICE, Ctrl+Space lists its clauses first: CURRENCY, CUSTOMER, DATE, PAID](/images/completion-clauses.png)](/images/completion-clauses.png)
 
 ## When the list still shows every member
 

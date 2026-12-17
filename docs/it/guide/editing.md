@@ -7,6 +7,8 @@ righe del preprocessore. Funziona appena il file è aperto; non c'è niente da c
 non compaiono, controlla il linguaggio nell'angolo in basso a destra della finestra: fai clic e scegli
 **Harbour**.
 
+[![VS Code con un .prg aperto; il linguaggio del file, Harbour, è evidenziato nell'angolo in basso a destra della finestra e ingrandito](/images/editing-language-mode.png)](/images/editing-language-mode.png)
+
 ## Snippet
 
 Uno snippet scrive un blocco intero per te. Scrivi il suo prefisso e sceglilo nell'elenco (o premi
@@ -22,6 +24,8 @@ Uno snippet scrive un blocco intero per te. Scrivi il suo prefisso e sceglilo ne
 | `switch` | `SWITCH ... ENDSWITCH` |
 | `try` | `TRY ... CATCH ... END` |
 
+[![Scrivendo "for", l'elenco mostra gli snippet FOR e FOR EACH](/images/editing-snippet.png)](/images/editing-snippet.png)
+
 ## Completamento
 
 Mentre scrivi, un elenco suggerisce le funzioni, le variabili, le classi e le parole chiave adatte.
@@ -34,3 +38,5 @@ Con `harbour.decorator` attivo (il predefinito), mettere il cursore su un `IF` e
 il suo `ENDIF` e le altre parole dello stesso blocco, e lo stesso per `FOR`/`NEXT`, `DO WHILE`/`ENDDO`,
 `DO CASE`/`ENDCASE` e gli altri. I blocchi si possono anche comprimere con le frecce accanto ai numeri
 di riga.
+
+[![Con il cursore su IF, le parole IF, ELSE ed ENDIF dello stesso blocco sono evidenziate](/images/editing-matching-blocks.png)](/images/editing-matching-blocks.png)

@@ -14,6 +14,8 @@ texts (`Static`: SAY) and push buttons (`Button`). It is written in the style of
 alignment of the class. Below them are the **REDEFINE
 clauses** of the component. Under the name of each clause the panel says what it accepts:
 
+[![A field selected in the dialog and its clauses DATASET and FIELD filled in the Properties panel](/images/designer-properties.png)](/images/designer-properties.png)
+
 | Shown | How to fill it | Example typed | Written in the `.prg` |
 | :---- | :------------- | :------------ | :-------------------- |
 | *text* | Type the text **without quotes** | `schema.tabela_cadastro` | `TABLE 'schema.tabela_cadastro'` |
@@ -52,6 +54,8 @@ The values are kept in the `.rc`, in a comment after the control
 
 Folders are the `FOLDEREX` of FiveWin and any component of your libraries whose Windows class is
 `TFolderEx` / `TFolder`.
+
+[![A folder with two tabs in the dialog and the Tabs section of the Properties panel](/images/designer-folder-tabs.png)](/images/designer-folder-tabs.png)
 
 1. Drag the folder to the dialog. It comes with two tabs.
 2. With the folder selected, the properties panel has a **Tabs** section:
@@ -109,6 +113,8 @@ Components without a window (a `EXDATASET`, a search window) go to the **tray** 
    library has `clauseSuggestions`, that field suggests the components of the tray, and another
    clause can suggest their columns (`FIELD` suggests the `KEY` and `FIELDS` of the chosen
    dataset); see [Reference: the library file](./libraries#reference-the-library-file).
+
+[![A dataset selected in the tray under the dialog, with its clauses TABLE and KEY in the Properties panel](/images/designer-tray-dataset.png)](/images/designer-tray-dataset.png)
 
 The code declares it with the other `LOCAL` lines and creates it right after them, before the
 `DEFINE DIALOG` (so the dialog and its controls can use it):

@@ -24,6 +24,8 @@ alto, scegli **Install from VSIX...** e seleziona il file.
 <DownloadVsix />
 :::
 
+[![Vista Estensioni con il menu ... aperto e la voce Install from VSIX... evidenziata](/images/install-from-vsix.png)](/images/install-from-vsix.png)
+
 ## 2. Apri il tuo progetto
 
 Usa **File → Apri cartella...** e scegli la cartella del progetto, non un singolo file. Molte funzioni
@@ -51,6 +53,8 @@ cartella). Vedi [Controllare il codice](./validation).
 2. Salva (<kbd>Ctrl</kbd>+<kbd>S</kbd>).
 3. La riga viene sottolineata in rosso e il pannello **Problemi** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>)
    mostra il messaggio del compilatore.
+
+[![Una riga con un errore viene sottolineata in rosso e il pannello Problems mostra il messaggio del compilatore](/images/problems-error.png)](/images/problems-error.png)
 
 ## Prossimi passi
 

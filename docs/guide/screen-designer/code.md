@@ -10,6 +10,10 @@ warns about problems before the program runs.
 the controls in tab order (and the functions of the non-visual components created in a function of
 their own, at the end of the file).
 
+[![The button Generate / update the .prg in the toolbar of the designer, shown enlarged](/images/designer-generate-prg.png)](/images/designer-generate-prg.png)
+
+[![The generated .prg: between // designer:begin and // designer:end, the variables, the DEFINE of the dataset and of the dialog, and one REDEFINE per control](/images/designer-prg-code.png)](/images/designer-prg-code.png)
+
 - **Which `.prg`**: the one linked to the dialog (kept in the `.rc` as
   `// designer-prg: tela_cadastro.prg`). Without a link, the designer looks for the `.prg` that has
   `RESOURCE "NAME"` (and asks when there is more than one), or asks where to create a new one.

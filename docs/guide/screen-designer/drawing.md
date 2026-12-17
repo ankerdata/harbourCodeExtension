@@ -127,6 +127,8 @@ measures to the inner edge of the box. With these numbers you can leave the same
 fields of a screen without counting grid dots, and see when a field is too close to another or to
 the border.
 
+[![While a field is dragged, orange lines show its distance to the edges of the dialog and to the other controls](/images/designer-measurements.png)](/images/designer-measurements.png)
+
 - **The label counts.** The label a component draws next to its control (the `LABEL` of a
   `EXGET`, see [Labels drawn with the control](./properties#labels-drawn-with-the-control)) is part of the
   control for the measurements, so a field is not put against the label of the next one.
@@ -183,4 +185,6 @@ third tab). Then:
 
 <kbd>Esc</kbd> or <kbd>T</kbd> ends. In a screen with tabs, open the tab first: each page has its
 own order.
+
+[![In tab order mode each control shows its number, and the Tab order panel lists them in that order](/images/designer-tab-order.png)](/images/designer-tab-order.png)
 

@@ -19,6 +19,8 @@ welcome. This page explains the path from an idea to a merged pull request.
    issue (`Closes #80`).
 7. The CI runs the type checks and the tests on Linux, Windows and macOS. A maintainer reviews it.
 
+[![The path of a change: issue, fork, branch, change with tests, documentation, pull request, CI and review, merged](/images/contributing-path-en.svg)](/images/contributing-path-en.svg)
+
 ## Rules of the project
 
 - **English** in code, comments, commit messages, pull requests, README and CHANGELOG. Texts shown to

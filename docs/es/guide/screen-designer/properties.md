@@ -12,6 +12,8 @@ centro, derecha) es para controles con texto: campos (`Edit`: GET, MEMO y compon
 `SS_CENTER`, `BS_LEFT`; un `LTEXT` pasa a `CTEXT` / `RTEXT`), de donde la lee el `REDEFINE`, así que
 funciona con los componentes de cualquier biblioteca. *(predeterminada)* deja la alineación de la clase.
 
+[![Un campo seleccionado en el diálogo y sus cláusulas DATASET y FIELD rellenadas en el panel Properties](/images/designer-properties.png)](/images/designer-properties.png)
+
 Debajo están las **cláusulas del REDEFINE** del componente. Bajo el nombre de cada cláusula el panel dice
 qué acepta:
 
@@ -52,6 +54,8 @@ Los valores se guardan en el `.rc`, en un comentario después del control
 Las carpetas son el `FOLDEREX` de FiveWin y cualquier componente de tus bibliotecas cuya clase de ventana
 sea `TFolderEx` / `TFolder`.
 
+[![Una carpeta con dos pestañas en el diálogo y la sección Tabs del panel Properties](/images/designer-folder-tabs.png)](/images/designer-folder-tabs.png)
+
 1. Arrastra la carpeta al diálogo. Viene con dos pestañas.
 2. Con la carpeta seleccionada, el panel tiene una sección **Tabs**:
    - escribe en una pestaña para cambiar su texto (`&` marca la letra del atajo, <kbd>Alt</kbd>+letra);
@@ -87,6 +91,8 @@ Los componentes sin ventana (un `EXDATASET`, una ventana de búsqueda) van a la 
 2. Haz clic en él en la bandeja y rellena su nombre (`oDsCadastro`) y sus cláusulas (`TABLE`, `KEY`, `FIELDS`...).
 3. En los controles, escribe su nombre en la cláusula que lo recibe (`DATASET`). Con `clauseSuggestions`,
    ese campo sugiere los componentes de la bandeja, y otra cláusula puede sugerir sus columnas.
+
+[![Un dataset seleccionado en la bandeja debajo del diálogo, con sus cláusulas TABLE y KEY en el panel Properties](/images/designer-tray-dataset.png)](/images/designer-tray-dataset.png)
 
 El código lo declara con las demás líneas `LOCAL` y lo crea justo después, antes del `DEFINE DIALOG`:
 

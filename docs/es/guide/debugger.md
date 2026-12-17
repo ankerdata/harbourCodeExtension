@@ -41,6 +41,10 @@ Vuelve a obtener el código del depurador (paso 1) cada vez que se actualice la 
 y VS Code deben hablar la misma versión.
 :::
 
+[![Paleta de comandos con el comando Harbour: Get debugger code](/images/debugger-get-code.png)](/images/debugger-get-code.png)
+
+[![Vista Run and Debug con el enlace create a launch.json file marcado, y un punto de interrupción (punto rojo) en el margen de una línea](/images/debugger-launch-and-breakpoint.png)](/images/debugger-launch-and-breakpoint.png)
+
 ## Con el programa detenido
 
 | Tecla | Hace |

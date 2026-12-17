@@ -17,6 +17,8 @@ guardarlo, y muestra los errores y avisos directamente en las líneas.
    archivo.
 4. Cuando cambias una configuración de la validación, los archivos abiertos se revisan de nuevo al momento.
 
+[![Una advertencia del compilador subrayada en amarillo en el editor, y las mismas advertencias en el panel Problems](/images/validation-warnings.png)](/images/validation-warnings.png)
+
 ## Configúralo
 
 | Configuración | Qué poner |
@@ -27,6 +29,8 @@ guardarlo, y muestra los errores y avisos directamente en las líneas.
 | `harbour.warningLevel` | De `0` (sin avisos) a `3` (todos los avisos); predeterminado `1`. Los niveles `2` y `3` avisan de variables declaradas y nunca usadas. |
 | `harbour.extraOptions` | Otras opciones para el compilador, separadas por espacios (`-DDEBUG -ge1`). |
 | `harbour.validation.ignoreWarnings` | Avisos que no se muestran, por código: `["W0001"]`. Ver abajo. |
+
+[![Editor de configuración en la pestaña Workspace, buscando harbour.compilerExecutable, con el ajuste marcado](/images/validation-settings.png)](/images/validation-settings.png)
 
 Un proyecto con los fuentes en subcarpetas y el compilador junto a la carpeta del proyecto:
 

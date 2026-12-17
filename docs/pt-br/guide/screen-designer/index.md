@@ -61,6 +61,8 @@ muda.
 Quando a tela mudar, salve e gere de novo: só a parte que o editor escreveu é trocada (veja
 [O código da tela](./code)).
 
+[![Clique com o botão direito numa pasta do Explorer, com o item Harbour: New screen (.rc) marcado](/images/designer-new-screen-menu.png)](/images/designer-new-screen-menu.png)
+
 ## Abrir uma tela que já existe
 
 Clique com o botão direito num `.rc` e escolha **Harbour: Open in screen designer**, ou abra o `.rc` e
@@ -68,7 +70,12 @@ clique no botão do editor no canto superior direito. O editor de texto continua
 dois mostram o mesmo arquivo, então dá para alternar. Desfazer (<kbd>Ctrl</kbd>+<kbd>Z</kbd>), refazer e
 salvar funcionam como no editor de texto. Um `.rc` com mais de um diálogo mostra a lista deles na barra.
 
+[![Clique com o botão direito num arquivo .rc, com o item Harbour: Open in screen designer marcado](/images/designer-open-existing-menu.png)](/images/designer-open-existing-menu.png)
+
 ## As partes do editor
+
+
+[![O editor de telas com as partes marcadas: barra de ferramentas (Toolbar), diálogo (Dialog), Components, Properties e componentes não visuais](/images/designer-parts.png)](/images/designer-parts.png)
 
 | Parte | Para que serve |
 | :---- | :------------- |

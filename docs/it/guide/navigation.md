@@ -14,6 +14,8 @@ sorgenti del workspace e risponde direttamente a queste domande.
 | Evidenziare tutti gli usi di un nome nel file | Metti il cursore sul nome: letture e scritture vengono segnate |
 | Vedere la dichiarazione e i parametri | Passa il mouse sul nome; dentro le `( )` di una chiamata vengono mostrati i parametri |
 
+[![Shift+F12 su una funzione apre i riferimenti nell'editor, con l'elenco dei file a destra](/images/navigation-references.png)](/images/navigation-references.png)
+
 ## Rinominare
 
 Rinominare (<kbd>F2</kbd>) conosce l'ambito di ogni nome:
@@ -23,6 +25,8 @@ Rinominare (<kbd>F2</kbd>) conosce l'ambito di ogni nome:
 - una funzione pubblica, una classe, un metodo o una `DATA`, in tutti i file del workspace.
 
 Prima di applicare, VS Code può mostrare un'anteprima di ogni modifica (<kbd>Shift</kbd>+<kbd>Invio</kbd>).
+
+[![F2 sul nome di una funzione apre il riquadro per scrivere il nuovo nome](/images/navigation-rename.png)](/images/navigation-rename.png)
 
 ## Quali file vengono letti
 

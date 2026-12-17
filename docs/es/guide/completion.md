@@ -25,6 +25,8 @@ oFont:
 Después de `:` se abre la lista (o pulsa <kbd>Ctrl</kbd>+<kbd>Espacio</kbd>) solo con los miembros de
 `TFont`. Las clases escritas en tu proyecto funcionan sin configurar nada.
 
+[![Después de oInvoice: la lista tiene solo los métodos y datos de la clase TInvoice](/images/completion-members.png)](/images/completion-members.png)
+
 ## Clases de una biblioteca (FiveWin, por ejemplo)
 
 Los fuentes de una biblioteca suelen estar fuera de la carpeta del proyecto. Indica a la extensión dónde están:
@@ -68,6 +70,8 @@ Con el cursor dentro de un comando, pulsa <kbd>Ctrl</kbd>+<kbd>Espacio</kbd>:
 
 Vienen de los `.ch` que incluye tu `.prg`, así que funcionan también con tus propios comandos. Una
 cláusula nueva en un `.ch` aparece en cuanto se guarda el `.ch`.
+
+[![Dentro del comando DEFINE INVOICE, Ctrl+Espacio lista primero sus cláusulas: CURRENCY, CUSTOMER, DATE, PAID](/images/completion-clauses.png)](/images/completion-clauses.png)
 
 ## Cuando la lista sigue mostrando todos los miembros
 

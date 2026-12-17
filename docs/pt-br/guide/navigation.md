@@ -14,6 +14,8 @@ fontes do workspace e responde a essas perguntas direto.
 | Destacar todos os usos de um nome no arquivo | Ponha o cursor nele: leituras e gravações são marcadas |
 | Ver a declaração e os parâmetros | Passe o mouse sobre o nome; dentro dos `( )` de uma chamada aparecem os parâmetros |
 
+[![Shift+F12 numa função abre as referências no próprio editor, com a lista de arquivos à direita](/images/navigation-references.png)](/images/navigation-references.png)
+
 ## Renomear
 
 Renomear (<kbd>F2</kbd>) conhece o alcance de cada nome:
@@ -23,6 +25,8 @@ Renomear (<kbd>F2</kbd>) conhece o alcance de cada nome:
 - uma função pública, uma classe, um método ou uma `DATA`, em todos os arquivos do workspace.
 
 Antes de aplicar, o VS Code pode mostrar uma prévia de cada mudança (<kbd>Shift</kbd>+<kbd>Enter</kbd>).
+
+[![F2 no nome de uma função abre a caixa para digitar o novo nome](/images/navigation-rename.png)](/images/navigation-rename.png)
 
 ## Quais arquivos são lidos
 

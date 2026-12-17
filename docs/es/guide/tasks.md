@@ -26,6 +26,8 @@ Una **tarea** hace que VS Code compile tu código, y los errores del compilador 
 
 3. Ejecútala con <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>.
 
+[![Tasks: Configure Task lista las tareas Harbour y HBMK2 de la extensión](/images/tasks-configure.png)](/images/tasks-configure.png)
+
 ## Los dos tipos de tarea
 
 **`Harbour`** llama al compilador Harbour sobre un archivo.

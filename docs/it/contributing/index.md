@@ -19,6 +19,8 @@ benvenute. Questa pagina spiega il percorso da un'idea a una pull request accett
    issue (`Closes #80`).
 7. La CI esegue il controllo dei tipi e i test su Linux, Windows e macOS. Un maintainer la revisiona.
 
+[![Il percorso di una modifica: issue, fork, branch, modifica con test, documentazione, pull request, CI e revisione, accettata](/images/contributing-path-it.svg)](/images/contributing-path-it.svg)
+
 ## Regole del progetto
 
 - **Inglese** nel codice, nei commenti, nei messaggi di commit, nelle pull request, nel README e nel
