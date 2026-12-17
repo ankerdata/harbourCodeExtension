@@ -22,6 +22,8 @@ A test version comes as a `.vsix` file. In the **Extensions** view, open the **.
 and choose **Install from VSIX...**, then pick the file.
 :::
 
+[![Extensions view with the ... menu open and the item Install from VSIX... marked](/images/install-from-vsix.png)](/images/install-from-vsix.png)
+
 ## 2. Open your project
 
 Use **File → Open Folder...** and choose the folder of your project, not a single file. Many features
@@ -49,6 +51,8 @@ folder). See [Checking the code](./validation).
 2. Save (<kbd>Ctrl</kbd>+<kbd>S</kbd>).
 3. The line gets a red underline, and the **Problems** panel (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>)
    shows the message of the compiler.
+
+[![A line with a mistake gets a red underline, and the Problems panel shows the message of the compiler](/images/problems-error.png)](/images/problems-error.png)
 
 ## Next steps
 

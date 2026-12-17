@@ -7,6 +7,8 @@ comentários e linhas do pré-processador. Funciona assim que o arquivo abre; n�
 Se as cores não aparecem, confira a linguagem no canto inferior direito da janela: clique nela e
 escolha **Harbour**.
 
+[![VS Code com um .prg aberto; a linguagem do arquivo, Harbour, está marcada no canto inferior direito da janela e ampliada](/images/editing-language-mode.png)](/images/editing-language-mode.png)
+
 ## Snippets
 
 Um snippet escreve um bloco inteiro para você. Digite o prefixo e escolha na lista (ou tecle
@@ -22,6 +24,8 @@ Um snippet escreve um bloco inteiro para você. Digite o prefixo e escolha na li
 | `switch` | `SWITCH ... ENDSWITCH` |
 | `try` | `TRY ... CATCH ... END` |
 
+[![Ao digitar "for", a lista mostra os snippets FOR e FOR EACH](/images/editing-snippet.png)](/images/editing-snippet.png)
+
 ## Autocompletar
 
 Enquanto você digita, uma lista sugere as funções, variáveis, classes e palavras-chave que cabem
@@ -34,3 +38,5 @@ Com `harbour.decorator` ligado (o padrão), pôr o cursor num `IF` destaca o `EL
 outras palavras do mesmo bloco, e o mesmo vale para `FOR`/`NEXT`, `DO WHILE`/`ENDDO`,
 `DO CASE`/`ENDCASE` e os outros. Os blocos também podem ser recolhidos pelas setas ao lado dos
 números das linhas.
+
+[![Com o cursor no IF, as palavras IF, ELSE e ENDIF do mesmo bloco ficam destacadas](/images/editing-matching-blocks.png)](/images/editing-matching-blocks.png)

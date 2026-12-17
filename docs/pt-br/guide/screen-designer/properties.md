@@ -12,6 +12,8 @@ direita) é para controles com texto: campos (`Edit`: GET, MEMO e componentes so
 `SS_CENTER`, `BS_LEFT`; um `LTEXT` vira `CTEXT` / `RTEXT`), de onde o `REDEFINE` o lê, então funciona
 com os componentes de qualquer biblioteca. *(padrão)* deixa o alinhamento da classe.
 
+[![Um campo selecionado no diálogo e as cláusulas DATASET e FIELD dele preenchidas no painel Properties](/images/designer-properties.png)](/images/designer-properties.png)
+
 Abaixo vêm as **cláusulas do REDEFINE** do componente. Embaixo do nome de cada cláusula o painel diz o
 que ela aceita:
 
@@ -51,6 +53,8 @@ que o compilador de recursos ignora.
 
 As pastas são o `FOLDEREX` do FiveWin e qualquer componente das suas bibliotecas cuja classe de janela
 seja `TFolderEx` / `TFolder`.
+
+[![Uma pasta com duas abas no diálogo e a seção Tabs do painel Properties](/images/designer-folder-tabs.png)](/images/designer-folder-tabs.png)
 
 1. Arraste a pasta para o diálogo. Ela vem com duas abas.
 2. Com a pasta selecionada, o painel tem uma seção **Tabs**:
@@ -95,6 +99,8 @@ Componentes sem janela (um `CSDATASET`, uma janela de pesquisa) vão para a **ba
 3. Nos controles, digite o nome dele na cláusula que o recebe (`DATASET`, por exemplo). Quando a
    biblioteca tem `clauseSuggestions`, esse campo sugere os componentes da bandeja, e outra cláusula pode
    sugerir as colunas deles (`FIELD` sugere a `KEY` e os `FIELDS` do dataset escolhido).
+
+[![Um dataset selecionado na bandeja embaixo do diálogo, com as cláusulas TABLE e KEY no painel Properties](/images/designer-tray-dataset.png)](/images/designer-tray-dataset.png)
 
 O código o declara com as outras linhas `LOCAL` e o cria logo depois delas, antes do `DEFINE DIALOG`:
 

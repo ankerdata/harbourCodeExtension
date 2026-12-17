@@ -118,6 +118,8 @@ fuera de un campo (<kbd>Esc</kbd> sale de un campo).
 los campos, el mismo margen en todos los lados. Contar puntos de la cuadrícula para eso es lento, y es
 fácil olvidar la etiqueta de un campo.
 
+[![Mientras se arrastra un campo, líneas naranjas muestran su distancia a los bordes del diálogo y a los otros controles](/images/designer-measurements.png)](/images/designer-measurements.png)
+
 **Qué.** Líneas naranjas con un número muestran la distancia del control seleccionado hasta lo más cercano
 de cada lado: otro control en la misma fila o columna, el borde interior de un cuadro de grupo, o el borde
 de la ventana. Cuando dos distancias son iguales, se ponen rosas con `=`: el campo está centrado, o tres
@@ -158,3 +160,5 @@ Para cambiarlo, haz clic en **Tab order** (<kbd>T</kbd>): cada control muestra s
 
 <kbd>Esc</kbd> o <kbd>T</kbd> termina. En una pantalla con pestañas, abre la pestaña antes: cada página
 tiene su propio orden.
+
+[![En el modo de orden de tabulación cada control muestra su número, y el panel Tab order los lista en ese orden](/images/designer-tab-order.png)](/images/designer-tab-order.png)

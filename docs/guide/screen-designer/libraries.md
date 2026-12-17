@@ -27,6 +27,8 @@ designers refresh when a `.ch` or the library changes). The JSON keeps only what
 hand (labels, sizes, descriptions...). Running the command again over the same file keeps your
 changes.
 
+[![Command Palette with the command Harbour: Generate designer library from .ch](/images/designer-library-command.png)](/images/designer-library-command.png)
+
 ## What is read from the .ch
 
 | In the `.ch` | In the designer |

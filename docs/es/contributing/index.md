@@ -20,6 +20,8 @@ bienvenidas. Esta página explica el camino de una idea hasta un pull request ac
 7. El CI ejecuta la comprobación de tipos y las pruebas en Linux, Windows y macOS. Un mantenedor lo
    revisa.
 
+[![El camino de un cambio: issue, fork, rama, cambio con pruebas, documentación, pull request, CI y revisión, aceptado](/images/contributing-path-es.svg)](/images/contributing-path-es.svg)
+
 ## Reglas del proyecto
 
 - **Inglés** en el código, los comentarios, los mensajes de commit, los pull requests, el README y el

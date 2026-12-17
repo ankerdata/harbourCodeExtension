@@ -18,6 +18,8 @@ del mouse:
 | *Local variable 'x' is assigned but its value is never read.* | `x` riceve solo valori (`x := ...`) |
 | *Parameter 'x' is declared but never used.* | La routine non nomina mai `x` |
 
+[![Un LOCAL mai usato appare sbiadito; il mouse sopra mostra il messaggio](/images/unused-variable.png)](/images/unused-variable.png)
+
 Cosa **non** viene segnalato, per evitare falsi allarmi:
 
 - Variabili `PRIVATE`, `PUBLIC` e `MEMVAR`: un'altra routine, o una macro, può usarle.
@@ -49,6 +51,8 @@ STATIC PROCEDURE Ricalcola( n ) // sbiadita: chiama solo se stessa
    ENDIF
 RETURN
 ```
+
+[![Una STATIC FUNCTION mai chiamata appare sbiadita, con il messaggio Static function is never called](/images/unused-static-function.png)](/images/unused-static-function.png)
 
 ## Configuralo
 

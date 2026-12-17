@@ -16,6 +16,8 @@ quando lo salvi, e mostra errori e avvisi direttamente sulle righe.
    variabile mai usata appare sbiadita. Un messaggio su un file di include viene mostrato su quel file.
 4. Quando cambi un'impostazione della validazione, i file aperti vengono ricontrollati subito.
 
+[![Un avviso del compilatore sottolineato in giallo nell'editor e gli stessi avvisi nel pannello Problems](/images/validation-warnings.png)](/images/validation-warnings.png)
+
 ## Configuralo
 
 | Impostazione | Cosa mettere |
@@ -26,6 +28,8 @@ quando lo salvi, e mostra errori e avvisi direttamente sulle righe.
 | `harbour.warningLevel` | Da `0` (nessun avviso) a `3` (tutti gli avvisi); predefinito `1`. I livelli `2` e `3` avvisano delle variabili dichiarate e mai usate. |
 | `harbour.extraOptions` | Altre opzioni per il compilatore, separate da spazi (`-DDEBUG -ge1`). |
 | `harbour.validation.ignoreWarnings` | Avvisi che non vengono mostrati, per codice: `["W0001"]`. Vedi sotto. |
+
+[![Editor delle impostazioni nella scheda Workspace, cercando harbour.compilerExecutable, con l'impostazione evidenziata](/images/validation-settings.png)](/images/validation-settings.png)
 
 Un progetto con i sorgenti in sottocartelle e il compilatore accanto alla cartella del progetto:
 

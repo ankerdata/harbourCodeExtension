@@ -19,6 +19,8 @@ bem-vindos. Esta página explica o caminho de uma ideia até um pull request ace
    (`Closes #80`).
 7. O CI roda a checagem de tipos e os testes no Linux, Windows e macOS. Um mantenedor revisa.
 
+[![O caminho de uma mudança: issue, fork, branch, mudança com testes, documentação, pull request, CI e revisão, aceito](/images/contributing-path-pt-br.svg)](/images/contributing-path-pt-br.svg)
+
 ## Regras do projeto
 
 - **Inglês** no código, nos comentários, nas mensagens de commit, nos pull requests, no README e no

@@ -12,6 +12,8 @@ essi), testi (`Static`: SAY) e pulsanti (`Button`). Viene scritto nello stile de
 (`ES_RIGHT`, `SS_CENTER`, `BS_LEFT`; un `LTEXT` diventa `CTEXT` / `RTEXT`), da dove il `REDEFINE` lo legge,
 quindi funziona con i componenti di qualsiasi libreria. *(predefinito)* lascia l'allineamento della classe.
 
+[![Un campo selezionato nel dialogo e le sue clausole DATASET e FIELD compilate nel pannello Properties](/images/designer-properties.png)](/images/designer-properties.png)
+
 Sotto ci sono le **clausole del REDEFINE** del componente. Sotto il nome di ogni clausola il pannello dice
 cosa accetta:
 
@@ -51,6 +53,8 @@ che il compilatore di risorse ignora.
 Le cartelle sono il `FOLDEREX` di FiveWin e qualsiasi componente delle tue librerie la cui classe di
 finestra sia `TFolderEx` / `TFolder`.
 
+[![Un folder con due schede nel dialogo e la sezione Tabs del pannello Properties](/images/designer-folder-tabs.png)](/images/designer-folder-tabs.png)
+
 1. Trascina la cartella nel dialogo. Arriva con due schede.
 2. Con la cartella selezionata, il pannello ha una sezione **Tabs**:
    - scrivi in una scheda per cambiarne il testo (`&` segna la lettera della scorciatoia, <kbd>Alt</kbd>+lettera);
@@ -86,6 +90,8 @@ I componenti senza finestra (un `CSDATASET`, una finestra di ricerca) vanno nel 
 2. Fai clic su di esso nel vassoio e compila il nome (`oDsCliente`) e le clausole (`TABLE`, `KEY`, `FIELDS`...).
 3. Nei controlli, scrivi il suo nome nella clausola che lo riceve (`DATASET`). Con `clauseSuggestions`, quel
    campo suggerisce i componenti del vassoio, e un'altra clausola può suggerirne le colonne.
+
+[![Un dataset selezionato nel vassoio sotto il dialogo, con le sue clausole TABLE e KEY nel pannello Properties](/images/designer-tray-dataset.png)](/images/designer-tray-dataset.png)
 
 Il codice lo dichiara con le altre righe `LOCAL` e lo crea subito dopo, prima del `DEFINE DIALOG`:
 

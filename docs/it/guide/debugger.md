@@ -41,6 +41,10 @@ Prendi di nuovo il codice del debugger (passo 1) a ogni aggiornamento dell'esten
 VS Code devono parlare la stessa versione.
 :::
 
+[![Riquadro comandi con il comando Harbour: Get debugger code](/images/debugger-get-code.png)](/images/debugger-get-code.png)
+
+[![Vista Run and Debug con il link create a launch.json file evidenziato e un punto di interruzione (pallino rosso) nel margine di una riga](/images/debugger-launch-and-breakpoint.png)](/images/debugger-launch-and-breakpoint.png)
+
 ## Con il programma fermo
 
 | Tasto | Fa |

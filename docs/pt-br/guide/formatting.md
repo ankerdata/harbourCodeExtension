@@ -30,6 +30,8 @@ acha essas linhas pelo Git, então o arquivo precisa estar num repositório Git.
 3. Ligue **Format On Save** e ponha **Format On Save Mode** em `modifications`.
 4. Mude uma linha de um arquivo antigo e salve: só essa linha deve mudar.
 
+[![Paleta de comandos com o comando Harbour: setup code style](/images/formatting-setup-code-style.png)](/images/formatting-setup-code-style.png)
+
 ```json
 {
   "[harbour]": {

@@ -118,6 +118,8 @@ cursore fuori da un campo (<kbd>Esc</kbd> esce da un campo).
 campi, lo stesso margine su ogni lato. Contare i punti della griglia per farlo è lento, ed è facile
 dimenticare l'etichetta di un campo.
 
+[![Mentre un campo viene trascinato, linee arancioni mostrano la distanza dai bordi del dialogo e dagli altri controlli](/images/designer-measurements.png)](/images/designer-measurements.png)
+
 **Cosa.** Linee arancioni con un numero mostrano la distanza del controllo selezionato da ciò che è più
 vicino su ogni lato: un altro controllo nella stessa riga o colonna, il bordo interno di un riquadro di
 gruppo, o il bordo della finestra. Quando due distanze sono uguali, diventano rosa con `=`: il campo è
@@ -158,3 +160,5 @@ prende il posto di **Componenti**. Poi:
 
 <kbd>Esc</kbd> o <kbd>T</kbd> termina. In una schermata con schede, apri prima la scheda: ogni pagina ha il
 suo ordine.
+
+[![Nella modalità ordine di tabulazione ogni controllo mostra il suo numero e il pannello Tab order li elenca in quell'ordine](/images/designer-tab-order.png)](/images/designer-tab-order.png)

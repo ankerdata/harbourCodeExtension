@@ -22,6 +22,8 @@ Uma versão de teste vem num arquivo `.vsix`. Na visão **Extensões**, abra o m
 escolha **Install from VSIX...** e selecione o arquivo.
 :::
 
+[![Visão Extensões com o menu ... aberto e o item Install from VSIX... marcado](/images/install-from-vsix.png)](/images/install-from-vsix.png)
+
 ## 2. Abra o seu projeto
 
 Use **Arquivo → Abrir Pasta...** e escolha a pasta do projeto, não um arquivo solto. Vários recursos
@@ -49,6 +51,8 @@ pasta). Veja [Conferindo o código](./validation).
 2. Salve (<kbd>Ctrl</kbd>+<kbd>S</kbd>).
 3. A linha ganha um sublinhado vermelho, e o painel **Problemas** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>)
    mostra a mensagem do compilador.
+
+[![Uma linha com erro ganha um sublinhado vermelho, e o painel Problems mostra a mensagem do compilador](/images/problems-error.png)](/images/problems-error.png)
 
 ## Próximos passos
 

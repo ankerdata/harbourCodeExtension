@@ -61,6 +61,8 @@ compilación no cambia.
 Cuando la pantalla cambie, guarda y genera otra vez: solo se reemplaza la parte que escribió el diseñador
 (consulta [El código de la pantalla](./code)).
 
+[![Clic derecho en una carpeta del Explorador, con el elemento Harbour: New screen (.rc) marcado](/images/designer-new-screen-menu.png)](/images/designer-new-screen-menu.png)
+
 ## Abrir una pantalla existente
 
 Haz clic derecho en un `.rc` y elige **Harbour: Open in screen designer**, o abre el `.rc` y haz clic en
@@ -69,7 +71,12 @@ los dos muestran el mismo archivo, así que puedes alternar. Deshacer (<kbd>Ctrl
 rehacer y guardar funcionan como en el editor de texto. Un `.rc` con más de un diálogo muestra su lista
 en la barra.
 
+[![Clic derecho en un archivo .rc, con el elemento Harbour: Open in screen designer marcado](/images/designer-open-existing-menu.png)](/images/designer-open-existing-menu.png)
+
 ## Las partes del diseñador
+
+
+[![El editor de pantallas con sus partes marcadas: barra de herramientas (Toolbar), diálogo (Dialog), Components, Properties y componentes no visuales](/images/designer-parts.png)](/images/designer-parts.png)
 
 | Parte | Para qué sirve |
 | :---- | :------------- |

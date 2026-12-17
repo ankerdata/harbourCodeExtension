@@ -62,6 +62,8 @@ compilazione non cambia.
 Quando la schermata cambia, salva e genera di nuovo: viene sostituita solo la parte scritta dal designer
 (vedi [Il codice della schermata](./code)).
 
+[![Clic destro su una cartella di Esplora risorse, con la voce Harbour: New screen (.rc) evidenziata](/images/designer-new-screen-menu.png)](/images/designer-new-screen-menu.png)
+
 ## Aprire una schermata esistente
 
 Fai clic destro su un `.rc` e scegli **Harbour: Open in screen designer**, oppure apri il `.rc` e fai clic
@@ -70,7 +72,12 @@ mostrano lo stesso file, quindi puoi passare dall'uno all'altro. Annulla (<kbd>C
 ripeti e salva funzionano come nell'editor di testo. Un `.rc` con più dialoghi mostra il loro elenco nella
 barra.
 
+[![Clic destro su un file .rc, con la voce Harbour: Open in screen designer evidenziata](/images/designer-open-existing-menu.png)](/images/designer-open-existing-menu.png)
+
 ## Le parti del designer
+
+
+[![L'editor delle schermate con le parti evidenziate: barra degli strumenti (Toolbar), dialogo (Dialog), Components, Properties e componenti non visuali](/images/designer-parts.png)](/images/designer-parts.png)
 
 | Parte | A cosa serve |
 | :---- | :----------- |

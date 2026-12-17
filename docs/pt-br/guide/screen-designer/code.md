@@ -9,6 +9,10 @@ o programa rodar.
 `DEFINE DIALOG ... RESOURCE "NOME"`, a criação dos componentes sem janela e os `REDEFINE` dos controles na
 ordem de tabulação.
 
+[![O botão Generate / update the .prg na barra de ferramentas do editor, ampliado](/images/designer-generate-prg.png)](/images/designer-generate-prg.png)
+
+[![O .prg gerado: entre // designer:begin e // designer:end, as variáveis, o DEFINE do dataset e do diálogo, e um REDEFINE por controle](/images/designer-prg-code.png)](/images/designer-prg-code.png)
+
 - **Qual `.prg`**: o ligado ao diálogo (guardado no `.rc` como `// designer-prg: crd_0771.prg`). Sem
   ligação, o editor procura o `.prg` que tem `RESOURCE "NOME"` (e pergunta quando há mais de um), ou
   pergunta onde criar um novo.

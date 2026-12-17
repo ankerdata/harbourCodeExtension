@@ -26,6 +26,8 @@ Un **task** fa compilare il codice a VS Code, e gli errori del compilatore vanno
 
 3. Eseguilo con <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>.
 
+[![Tasks: Configure Task elenca i task Harbour e HBMK2 dell'estensione](/images/tasks-configure.png)](/images/tasks-configure.png)
+
 ## I due tipi di task
 
 **`Harbour`** chiama il compilatore Harbour su un file.

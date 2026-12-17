@@ -16,6 +16,8 @@ save it, and shows the errors and warnings right on the lines.
    that is never used appears faded. A message about an include file is shown on that file.
 4. When you change a validation setting, the open files are checked again at once.
 
+[![A warning of the compiler underlined in yellow in the editor, and the same warnings in the Problems panel](/images/validation-warnings.png)](/images/validation-warnings.png)
+
 ## Set it up
 
 | Setting | What to put |
@@ -26,6 +28,8 @@ save it, and shows the errors and warnings right on the lines.
 | `harbour.warningLevel` | From `0` (no warnings) to `3` (every warning); default `1`. Levels `2` and `3` warn about variables that are declared and never used. |
 | `harbour.extraOptions` | Other options for the compiler, separated by spaces (`-DDEBUG -ge1`). |
 | `harbour.validation.ignoreWarnings` | Warnings that are not shown, by code: `["W0001"]`. See below. |
+
+[![Settings editor on the Workspace tab, searching harbour.compilerExecutable, with the setting marked](/images/validation-settings.png)](/images/validation-settings.png)
 
 A project whose sources live in subfolders, with the compiler next to the project folder:
 

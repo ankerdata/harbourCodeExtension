@@ -18,6 +18,8 @@ the mouse is over them:
 | *Local variable 'x' is assigned but its value is never read.* | `x` only receives values (`x := ...`) |
 | *Parameter 'x' is declared but never used.* | The routine never mentions `x` |
 
+[![A LOCAL never used is faded; the mouse over it shows the message](/images/unused-variable.png)](/images/unused-variable.png)
+
 What is **not** reported, to avoid false alarms:
 
 - `PRIVATE`, `PUBLIC` and `MEMVAR` variables: another routine, or a macro, can use them.
@@ -49,6 +51,8 @@ STATIC PROCEDURE Recalculate( n ) // faded: it only calls itself
    ENDIF
 RETURN
 ```
+
+[![A STATIC FUNCTION never called is faded, with the message Static function is never called](/images/unused-static-function.png)](/images/unused-static-function.png)
 
 ## Set it up
 
