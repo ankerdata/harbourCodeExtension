@@ -80,7 +80,7 @@ describe("withActualMessage", () => {
     "",
     "**What it means:** ...",
   ].join("\n");
-  const message = "W0032  Variable 'DINICIAL' is assigned but not used in function 'CRD_1016(11)'";
+  const message = "W0032  Variable 'DINICIAL' is assigned but not used in function 'TELA_CADASTRO(11)'";
 
   it("shows the message of the diagnostic instead of the example", () => {
     const shown = withActualMessage(page, message, "en");
