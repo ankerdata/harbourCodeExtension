@@ -7,7 +7,7 @@ import {
 describe("messageCode", () => {
   it("reads the code at the start of the message", () => {
     expect(messageCode("W0001  Ambiguous reference: 'ROT2'")).toBe("W0001");
-    expect(messageCode("F0029  Can't open #include file: 'cs.ch'")).toBe(
+    expect(messageCode("F0029  Can't open #include file: 'ex.ch'")).toBe(
       "F0029",
     );
   });
