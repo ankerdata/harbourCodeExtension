@@ -17,7 +17,7 @@ export interface IdGroupSetting {
   start?: number;
   /** Name of the group whose sequence this one shares. */
   follows?: string;
-  /** Components of the group, by name (`CSGET`, `BUTTON`...). */
+  /** Components of the group, by name (`EXGET`, `BUTTON`...). */
   components?: string[];
   /** Window classes of the group (`Edit`, `Button`...), for components not listed by name. */
   classes?: string[];
@@ -101,7 +101,7 @@ export function normalizeIdGroups(setting: unknown): IdGroup[] {
 
 /** What decides the group of a control: its component and its window class. */
 export interface IdTarget {
-  /** Name of the component (`CSGET`), when the control has one. */
+  /** Name of the component (`EXGET`), when the control has one. */
   component?: string;
   /** `idGroup` of the component in its library, when it has one. */
   idGroup?: string;

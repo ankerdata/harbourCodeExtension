@@ -43,7 +43,7 @@
   "harbour.designer.copied": "{0} linhas copiadas",
   "harbour.designer.pickPrg": "Onde inserir as linhas REDEFINE",
   "harbour.designer.noPrg": "Abra o .prg e posicione o cursor onde vão as linhas REDEFINE.",
-  "harbour.designer.newName": "Nome do diálogo (também o nome do arquivo .rc), ex.: CRD_0771",
+  "harbour.designer.newName": "Nome do diálogo (também o nome do arquivo .rc), ex.: TELA_CADASTRO",
   "harbour.designer.badName": "Use só letras, números e _, começando por letra",
   "harbour.designer.newCaption": "Título da tela",
   "harbour.designer.pickCh": "Usar estes .ch",

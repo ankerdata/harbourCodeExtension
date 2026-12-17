@@ -1136,7 +1136,7 @@ export async function generateOrUpdatePrg(
       // an existing file: updated when it has the region, otherwise the choice
       return generateOrUpdatePrg(rc, index, dialogVar, writeDialog, { prg: path.relative(path.dirname(rc.fileName), file.fsPath) }, onLinked);
     }
-    // the function takes the name of the file (crd_0001.prg → CRD_0001), with no second question
+    // the function takes the name of the file (tela_cadastro.prg → TELA_CADASTRO), with no second question
     // after the save dialog: its focus goes back to the designer and a question there goes unseen
     const functionName = functionNameOfFile(file.fsPath);
     const eol = rc.eol === vscode.EndOfLine.CRLF ? "\r\n" : "\n";

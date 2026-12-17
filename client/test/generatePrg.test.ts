@@ -190,8 +190,8 @@ beforeEach(() => {
 afterEach(() => fs.rmSync(dir, { recursive: true, force: true }));
 
 test("the function of a new file is named after the file", () => {
-  expect(functionNameOfFile("d:\\x\\crd_0001.prg")).toBe("CRD_0001");
-  expect(functionNameOfFile("/x/teste crd-0001.prg")).toBe("TESTE_CRD_0001");
+  expect(functionNameOfFile("d:\\x\\tela_cadastro.prg")).toBe("TELA_CADASTRO");
+  expect(functionNameOfFile("/x/teste tela-cadastro.prg")).toBe("TESTE_TELA_CADASTRO");
   expect(functionNameOfFile("/x/0001.prg")).toBe("F_0001");
 });
 

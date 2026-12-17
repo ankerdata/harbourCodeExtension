@@ -63,7 +63,7 @@ export interface RcDialog {
    */
   prgs?: string[];
   /**
-   * component of the dialog itself (CSDIALOG) and the values of its clauses,
+   * component of the dialog itself (EXDIALOG) and the values of its clauses,
    * kept in a `// designer-dialog: NAME {...}` comment inside the dialog
    */
   component?: string;
@@ -587,7 +587,7 @@ export function listValues(value: string | undefined): string[] {
 
 /**
  * Names of the pages of a folder control: its DIALOGS clause, or the name of
- * the dialog + A, B, C... (one per PROMPT), as the CSFOLDER does.
+ * the dialog + A, B, C... (one per PROMPT), as the EXFOLDER does.
  */
 export function pageNames(folder: RcControl, dialogName: string): string[] {
   const props = folder.props ?? {};

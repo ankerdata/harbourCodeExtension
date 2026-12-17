@@ -583,7 +583,7 @@
     String(id).trim() !== "-1" &&
     list.some((x) => x !== except && String(x.id).toLowerCase() === String(id).toLowerCase());
 
-  // ---------- folders (FOLDEREX, CSFOLDER) ----------
+  // ---------- folders (FOLDEREX, EXFOLDER) ----------
 
   /** A folder: the Windows class of the FiveWin folders (TFolder, TFolderEx), as in rcModel.ts. */
   const isFolder = (c) => isVisual(c) && /^tfolder(ex)?$/i.test(c.className || "");
@@ -1858,7 +1858,7 @@
 
   /**
    * Box of a control in dialog units, with its attached label (LABEL of a
-   * CSGET...), so a control is not put against the label of another.
+   * EXGET...), so a control is not put against the label of another.
    */
   function boxOf(c) {
     const box = { l: c.x, t: c.y, r: c.x + c.width, b: c.y + c.height };

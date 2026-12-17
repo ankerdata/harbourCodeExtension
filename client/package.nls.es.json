@@ -104,7 +104,7 @@
   "harbour.designer.copied": "{0} lines copied",
   "harbour.designer.pickPrg": "Where to insert the REDEFINE lines",
   "harbour.designer.noPrg": "Open the .prg and put the cursor where the REDEFINE lines go.",
-  "harbour.designer.newName": "Name of the dialog (also the name of the .rc file), e.g. CRD_0771",
+  "harbour.designer.newName": "Name of the dialog (also the name of the .rc file), e.g. TELA_CADASTRO",
   "harbour.designer.badName": "Use letters, digits and _ only, starting with a letter",
   "harbour.designer.newCaption": "Title of the screen",
   "harbour.designer.pickCh": "Use these .ch",
