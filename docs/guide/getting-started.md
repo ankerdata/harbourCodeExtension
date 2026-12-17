@@ -11,7 +11,7 @@ while you type. It takes about ten minutes.
   the checks.
 - **Your project**: a folder with `.prg` files (the source code) and `.ch` files (the includes).
 
-## 1. Install the extension
+## 1. Install the extension {#install}
 
 1. Open VS Code.
 2. Open the **Extensions** view: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>.
@@ -20,6 +20,8 @@ while you type. It takes about ten minutes.
 ::: tip Installing from a file
 A test version comes as a `.vsix` file. In the **Extensions** view, open the **...** menu at the top
 and choose **Install from VSIX...**, then pick the file.
+
+<DownloadVsix />
 :::
 
 ## 2. Open your project

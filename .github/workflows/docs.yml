@@ -10,12 +10,11 @@ name: Documentation site
 # GitHub Pages must use "GitHub Actions" as its source
 # (Settings > Pages > Build and deployment > Source).
 
+# It runs on every push, not only when docs/ changes, because the site also
+# offers the .vsix of the extension for download, packaged from the same code.
+
 on:
   push:
-    paths:
-      - "docs/**"
-      - "client/CHANGELOG.md"
-      - ".github/workflows/docs.yml"
   workflow_dispatch:
 
 permissions:
@@ -41,6 +40,15 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '20'
+
+      - name: Install the dependencies of the extension (root + subpackages via postinstall)
+        run: npm install
+
+      - name: Package the extension for the download button of the site
+        run: |
+          mkdir -p ../docs/public/downloads
+          npx --yes @vscode/vsce package --out ../docs/public/downloads/harbour-extension.vsix
+        working-directory: client
 
       - name: Install VitePress
         run: npm --prefix docs install

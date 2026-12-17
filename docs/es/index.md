@@ -13,6 +13,9 @@ hero:
       text: Primeros pasos
       link: /es/guide/getting-started
     - theme: alt
+      text: Descargar (.vsix)
+      link: /es/guide/getting-started#install
+    - theme: alt
       text: Configuración
       link: /es/reference/settings
     - theme: alt
