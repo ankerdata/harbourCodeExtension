@@ -67,10 +67,10 @@ describe("resolveCompilerExecutable", () => {
     expect(
       resolveCompilerExecutable(
         "..\\compiler\\xharbour\\bin\\harbour.exe",
-        "D:\\Projetos\\credisis",
+        "D:\\Projects\\erp",
         win,
       ),
-    ).toBe("D:\\Projetos\\compiler\\xharbour\\bin\\harbour.exe");
+    ).toBe("D:\\Projects\\compiler\\xharbour\\bin\\harbour.exe");
   });
 
   it("expands ${workspaceFolder}", () => {
