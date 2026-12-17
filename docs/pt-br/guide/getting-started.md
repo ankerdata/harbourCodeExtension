@@ -11,7 +11,7 @@ enquanto você digita. Leva uns dez minutos.
   as conferências.
 - **Seu projeto**: uma pasta com arquivos `.prg` (o código-fonte) e `.ch` (os includes).
 
-## 1. Instale a extensão
+## 1. Instale a extensão {#install}
 
 1. Abra o VS Code.
 2. Abra a visão **Extensões**: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>.
@@ -20,6 +20,8 @@ enquanto você digita. Leva uns dez minutos.
 ::: tip Instalando por um arquivo
 Uma versão de teste vem num arquivo `.vsix`. Na visão **Extensões**, abra o menu **...** no topo,
 escolha **Install from VSIX...** e selecione o arquivo.
+
+<DownloadVsix />
 :::
 
 ## 2. Abra o seu projeto
