@@ -9,7 +9,7 @@ problemi prima che il programma giri.
 `DEFINE DIALOG ... RESOURCE "NOME"`, la creazione dei componenti senza finestra e i `REDEFINE` dei controlli
 nell'ordine di tabulazione.
 
-- **Quale `.prg`**: quello collegato al dialogo (salvato nel `.rc` come `// designer-prg: crd_0771.prg`).
+- **Quale `.prg`**: quello collegato al dialogo (salvato nel `.rc` come `// designer-prg: tela_cadastro.prg`).
   Senza collegamento, il designer cerca il `.prg` che ha `RESOURCE "NOME"` (e chiede se ce n'è più di uno),
   o chiede dove crearne uno nuovo.
 - **Più `.prg` per la stessa schermata**: ognuno è una riga `// designer-prg:` nel `.rc`. La barra mostra un
@@ -36,19 +36,19 @@ nell'ordine di tabulazione.
 ```harbour
 FUNCTION Clienti()
 
-    // designer:begin CRD_0771
+    // designer:begin TELA_CADASTRO
     LOCAL oDlg
-    LOCAL oDsCliente
+    LOCAL oDsCadastro
     LOCAL lAttivo := .F.
 
-    DEFINE CSDATASET oDsCliente ;
+    DEFINE EXDATASET oDsCadastro ;
         TABLE 'clienti' ;
         KEY 'codice'
 
-    DEFINE DIALOG oDlg RESOURCE "CRD_0771" TITLE "Clienti"
+    DEFINE DIALOG oDlg RESOURCE "TELA_CADASTRO" TITLE "Clienti"
 
-    REDEFINE CSGET DATASET oDsCliente FIELD 'nome' ID 101 OF oDlg
-    REDEFINE CSCHECKBOX VAR lAttivo ID 102 OF oDlg
+    REDEFINE EXGET DATASET oDsCadastro FIELD 'nome' ID 101 OF oDlg
+    REDEFINE EXCHECKBOX VAR lAttivo ID 102 OF oDlg
     // designer:end
 
     ACTIVATE DIALOG oDlg CENTERED
@@ -98,10 +98,10 @@ sono. Ciò che il formato `.rc` non può contenere va in commenti, che il compil
 
 | Commento | Salva |
 | :------- | :---- |
-| `// component: CSGET {...}` (dopo un controllo) | Il componente del controllo e i valori delle sue clausole |
-| `// nonvisual: CSDATASET oDsCliente {...}` | Un componente senza finestra del vassoio |
-| `// designer-dialog: CSDIALOG {...}` | Il componente che apre la schermata e le sue clausole |
-| `// designer-prg: crd_0771.prg` | Un `.prg` collegato al dialogo (una riga per ciascuno) |
+| `// component: EXGET {...}` (dopo un controllo) | Il componente del controllo e i valori delle sue clausole |
+| `// nonvisual: EXDATASET oDsCadastro {...}` | Un componente senza finestra del vassoio |
+| `// designer-dialog: EXDIALOG {...}` | Il componente che apre la schermata e le sue clausole |
+| `// designer-prg: tela_cadastro.prg` | Un `.prg` collegato al dialogo (una riga per ciascuno) |
 
 ## Problemi e soluzioni
 

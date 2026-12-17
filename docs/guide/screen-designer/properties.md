@@ -16,11 +16,11 @@ clauses** of the component. Under the name of each clause the panel says what it
 
 | Shown | How to fill it | Example typed | Written in the `.prg` |
 | :---- | :------------- | :------------ | :-------------------- |
-| *text* | Type the text **without quotes** | `unico.cd_cliente` | `TABLE 'unico.cd_cliente'` |
-| *texts, separated by commas* | Texts without quotes, separated by commas | `agencia, conta` | `KEY 'agencia', 'conta'` |
+| *text* | Type the text **without quotes** | `schema.tabela_cadastro` | `TABLE 'schema.tabela_cadastro'` |
+| *texts, separated by commas* | Texts without quotes, separated by commas | `empresa, codigo` | `KEY 'empresa', 'codigo'` |
 | *number* | A number or a constant | `BTN_TYPE_SAVE` | `TYPE BTN_TYPE_SAVE` |
 | *.T. / .F.* | Choose in the list | `.T.` | `REQUIRED .T.` |
-| *object (variable)* | The name of a variable | `oDsCliente` | `DATASET oDsCliente` |
+| *object (variable)* | The name of a variable | `oDsCadastro` | `DATASET oDsCadastro` |
 | *code block or expression* | Code, as you would write it in the command | `ValidaConta()` | `VALID ValidaConta()` |
 | a check box | Check it to write the word | ☑ `FLAT` | `FLAT` |
 | a list of words | Choose one | `TOP` | `TOP` |
@@ -35,18 +35,18 @@ clauses** of the component. Under the name of each clause the panel says what it
   still type any value.
 - An empty clause is not written.
 
-**Variable** is the name of the control in the code (`oBtnSalvar`, `oFld1001`). Type another name
+**Variable** is the name of the control in the code (`oBtnSave`, `oFld1001`). Type another name
 to use it. Emptying it:
 
 | Component | Empty Variable |
 | :-------- | :------------- |
-| The command accepts it without a variable (`REDEFINE CSBTNBMP [<oBtn>]`: `varOptional`, read from the `.ch`) | No variable: `REDEFINE CSBTNBMP TYPE BTN_TYPE_EXIT ID 510 OF oDlg`. The field shows the automatic name as a hint; type it to have the variable back |
+| The command accepts it without a variable (`REDEFINE EXBTNBMP [<oBtn>]`: `varOptional`, read from the `.ch`) | No variable: `REDEFINE EXBTNBMP TYPE BTN_TYPE_EXIT ID 510 OF oDlg`. The field shows the automatic name as a hint; type it to have the variable back |
 | ... and bound by the clauses of `varNotNeededWith` (a button with `DATASET`) | No variable already: the field starts empty, and only a typed name creates one |
 | The variable is required (a folder, whose pages are `oFld1001:Aba( 1 )`) | Back to the automatic name; a typed one is used everywhere, pages included |
 
 
 The values are kept in the `.rc`, in a comment after the control
-(`// component: CSGET {"FIELD":"nome"}`), which the resource compiler ignores.
+(`// component: EXGET {"FIELD":"nome"}`), which the resource compiler ignores.
 
 ## Tabs (folders)
 
@@ -84,13 +84,13 @@ The texts of the tabs are also in the `PROMPT` clause, where they can be typed s
 commas (`&1-Data, &2-Address, &3-Contacts`).
 
 Each page is a child dialog of the same `.rc`, named by `DIALOGS` or, by default, the name of the
-dialog + A, B, C... (`CRD_0001A`, `CRD_0001B`). Missing pages are created when the folder is
+dialog + A, B, C... (`TELA_CADASTROA`, `TELA_CADASTROB`). Missing pages are created when the folder is
 dropped or its `PROMPT` changes. In the code, the controls of each page come in a group
 (`// Tab 2 - Address`, in the language of VS Code) with `OF oFld:aDialogs[ 2 ]` (or the `pageExpression` of the component,
 like `OF oFld:Aba( 2 )`).
 
-A folder can also be dropped inside a tab. Its pages are named after that page (`CRD_0001BA`,
-`CRD_0001BB`), and in the code it comes in the group of its page, with `DIALOGS`, before the
+A folder can also be dropped inside a tab. Its pages are named after that page (`TELA_CADASTROBA`,
+`TELA_CADASTROBB`), and in the code it comes in the group of its page, with `DIALOGS`, before the
 controls of its own pages.
 
 Controls of different tabs may have the same ID and text (each page is a dialog of its own). The
@@ -100,10 +100,10 @@ never declares the same `LOCAL` twice.
 
 ## Datasets and other non-visual components
 
-Components without a window (a `CSDATASET`, a search window) go to the **tray** under the dialog:
+Components without a window (a `EXDATASET`, a search window) go to the **tray** under the dialog:
 
 1. Drag the component to the tray.
-2. Click it in the tray and fill in its name (`oDsCliente`) and its clauses (`TABLE`, `KEY`,
+2. Click it in the tray and fill in its name (`oDsCadastro`) and its clauses (`TABLE`, `KEY`,
    `FIELDS`...).
 3. In the controls, type its name in the clause that takes it (`DATASET`, for example). When the
    library has `clauseSuggestions`, that field suggests the components of the tray, and another
@@ -115,44 +115,44 @@ The code declares it with the other `LOCAL` lines and creates it right after the
 
 ```harbour
 LOCAL oDlg
-LOCAL oDsCliente
+LOCAL oDsCadastro
 
-DEFINE CSDATASET oDsCliente ;
+DEFINE EXDATASET oDsCadastro ;
     TABLE 'clientes' ;
     KEY 'codigo'
 
-DEFINE DIALOG oDlg RESOURCE "CRD_0771" TITLE "Clientes"
+DEFINE DIALOG oDlg RESOURCE "TELA_CADASTRO" TITLE "Clientes"
 ```
 
 A library can prefer a function of its own for a component (`"createIn": "function"`): the code
-then gets `LOCAL oDsCliente := CreateDataSetCliente()` and, at the end of the `.prg`, a
+then gets `LOCAL oDsCadastro := CreateDataSetCadastro()` and, at the end of the `.prg`, a
 `STATIC FUNCTION` with the `DEFINE` (named by `functionName`).
 
 They are kept in the `.rc` as comments inside the dialog
-(`// nonvisual: CSDATASET oDsCliente {"TABLE":"clientes"}`).
+(`// nonvisual: EXDATASET oDsCadastro {"TABLE":"clientes"}`).
 
 ## The component that opens the screen
 
 With nothing selected, the properties of the dialog have **Screen component**: `DIALOG` of
-FiveWin, or a dialog component of your libraries (like `CSDIALOG`), with its own clauses (`TITLE`,
+FiveWin, or a dialog component of your libraries (like `EXDIALOG`), with its own clauses (`TITLE`,
 `MODE`...). **Automatic** uses the dialog component of the libraries marked `"default": true`, or
 `DIALOG` when there is none. The code uses its `DEFINE` and `ACTIVATE`:
 
 ```harbour
-DEFINE CSDIALOG oDlg RESOURCE "CRD_0771" TITLE 'Clients' MODE nAcao
+DEFINE EXDIALOG oDlg RESOURCE "TELA_CADASTRO" TITLE 'Clients' MODE nAcao
 ...
-ACTIVATE CSDIALOG oDlg CENTERED
+ACTIVATE EXDIALOG oDlg CENTERED
 ```
 
 ## A search that opens the screen (entry point)
 
 A non-visual component can be the **entry** of the screen: a search whose buttons (New, Edit,
 Delete, View) open the record in this same screen. A library turns it on with `entryPoint` in
-the component (see the [reference](./libraries#reference-the-library-file)). With the `PESQUISAF2` of the
-CrediSIS library, for example:
+the component (see the [reference](./libraries#reference-the-library-file)). With a search component of a
+library (here named `TELALISTAGEM`), for example:
 
 1. Drop the search on the tray and fill in `TABLE`, `COLUMNS`, `HEADERS` and `KEY`.
-2. In **ACTIONS**, choose `ExecutaAcaoRetornoPesquisaF2` in **Add...**. The list keeps the
+2. In **ACTIONS**, choose `fAcaoDaTelaListagem` in **Add...**. The list keeps the
    actions in the order they run: **↑** / **↓** change the order, **×** removes, and the field
    below takes any other item typed (a code block, for example), followed by Enter.
 3. Fill in `DATASET` with the dataset of the screen. `KEY` and `DATASET` get a `*`: with that
@@ -161,29 +161,29 @@ CrediSIS library, for example:
    point, the search is created and, when the function is called without them, opened:
 
 ```harbour
-FUNCTION CRD_0001( nAcao, hDados )
+FUNCTION TELA_CADASTRO( nAcao, hDados )
 
-    // designer:begin crd_0001
+    // designer:begin tela_cadastro
     ...
-    DEFINE PESQUISAF2 oPesqAgencia ;
-        TITLE 'Agencies' ;
-        TABLE 'unico.cd_agencia' ;
+    DEFINE TELALISTAGEM oTelaListagem ;
+        TITLE 'Records' ;
+        TABLE 'schema.tabela_cadastro' ;
         ...
         KEY 'sql_rowid' ;
-        ACTIONS ExecutaAcaoRetornoPesquisaF2 ;
-        DATASET oDsAgencia ;
-        FORM CRD_0001( nAcao, hDados )
+        ACTIONS fAcaoDaTelaListagem ;
+        DATASET oDsCadastro ;
+        FORM TELA_CADASTRO( nAcao, hDados )
 
     IF nAcao == NIL
-        ACTIVATE PESQUISAF2 oPesqAgencia
+        ACTIVATE TELALISTAGEM oTelaListagem
         RETURN NIL
     ENDIF
 
-    DEFINE CSDIALOG oDlg RESOURCE "crd_0001" TITLE 'Agencies' MODE nAcao DATASET oDsAgencia RECORD hDados
+    DEFINE EXDIALOG oDlg RESOURCE "tela_cadastro" TITLE 'Records' MODE nAcao DATASET oDsCadastro RECORD hDados
     ...
 ```
 
-- `CRD_0001()` opens the search; each button calls `CRD_0001( nAcao, hDados )` again (the
+- `TELA_CADASTRO()` opens the search; each button calls `TELA_CADASTRO( nAcao, hDados )` again (the
   `FORM`), which opens the screen in that mode.
 - Empty clauses are filled by the entry point (here `FORM` with the function of the screen and
   `MODE`, `DATASET`, `RECORD` of the dialog). A value you type is kept.
@@ -195,7 +195,7 @@ FUNCTION CRD_0001( nAcao, hDados )
 
 Some components use more than one control of the `.rc` (a period: start date and end date).
 Dropping one creates all its controls; clicking any of them shows the clauses of the component,
-and the code has a single line: `REDEFINE CSPERIODO oPer101 VAR dInicial, dFinal ID 101, 102 OF oDlg`.
+and the code has a single line: `REDEFINE EXPERIODO oPer101 VAR dInicial, dFinal ID 101, 102 OF oDlg`.
 
 ## Labels drawn with the control
 

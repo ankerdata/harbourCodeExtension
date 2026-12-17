@@ -128,7 +128,7 @@ fields of a screen without counting grid dots, and see when a field is too close
 the border.
 
 - **The label counts.** The label a component draws next to its control (the `LABEL` of a
-  `CSGET`, see [Labels drawn with the control](./properties#labels-drawn-with-the-control)) is part of the
+  `EXGET`, see [Labels drawn with the control](./properties#labels-drawn-with-the-control)) is part of the
   control for the measurements, so a field is not put against the label of the next one.
 - **Equal spacing** is shown in pink with `=`: when the control is at the same distance on both
   sides (centered between two controls or edges), or when its gap repeats the next gap on that side
