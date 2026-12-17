@@ -9,7 +9,7 @@ o programa rodar.
 `DEFINE DIALOG ... RESOURCE "NOME"`, a criação dos componentes sem janela e os `REDEFINE` dos controles na
 ordem de tabulação.
 
-- **Qual `.prg`**: o ligado ao diálogo (guardado no `.rc` como `// designer-prg: crd_0771.prg`). Sem
+- **Qual `.prg`**: o ligado ao diálogo (guardado no `.rc` como `// designer-prg: tela_cadastro.prg`). Sem
   ligação, o editor procura o `.prg` que tem `RESOURCE "NOME"` (e pergunta quando há mais de um), ou
   pergunta onde criar um novo.
 - **Mais de um `.prg` para a mesma tela**: cada um é uma linha `// designer-prg:` no `.rc`. A barra mostra
@@ -39,19 +39,19 @@ Exemplo do que é gerado:
 ```harbour
 FUNCTION Clientes()
 
-    // designer:begin CRD_0771
+    // designer:begin TELA_CADASTRO
     LOCAL oDlg
-    LOCAL oDsCliente
+    LOCAL oDsCadastro
     LOCAL lAtivo := .F.
 
-    DEFINE CSDATASET oDsCliente ;
+    DEFINE EXDATASET oDsCadastro ;
         TABLE 'clientes' ;
         KEY 'codigo'
 
-    DEFINE DIALOG oDlg RESOURCE "CRD_0771" TITLE "Clientes"
+    DEFINE DIALOG oDlg RESOURCE "TELA_CADASTRO" TITLE "Clientes"
 
-    REDEFINE CSGET DATASET oDsCliente FIELD 'nome' ID 101 OF oDlg
-    REDEFINE CSCHECKBOX VAR lAtivo ID 102 OF oDlg
+    REDEFINE EXGET DATASET oDsCadastro FIELD 'nome' ID 101 OF oDlg
+    REDEFINE EXCHECKBOX VAR lAtivo ID 102 OF oDlg
     // designer:end
 
     ACTIVATE DIALOG oDlg CENTERED
@@ -88,7 +88,7 @@ Alguns erros compilam mas quebram a tela só quando o programa a abre. O editor 
 | Dois controles com os mesmos valores de um grupo de `uniqueClauses` da biblioteca (ex.: dois campos com `DATASET oDs FIELD 'nome'`) | Os dois ficam ligados à mesma coluna: perdem o valor. Só é conferido quando a biblioteca declara a regra |
 | Dois controles com o mesmo ID num diálogo ou página | O `REDEFINE ... ID` só acha o primeiro. Rótulos com `-1` / `IDC_STATIC` podem repetir |
 | Uma pasta cuja página não está no `.rc` | O FiveWin não tem página para mostrar e para quando a tela abre |
-| Uma cláusula exigida por outras (`requiredWhen` da biblioteca) vazia, ex.: a `KEY` de uma pesquisa com `ExecutaAcaoRetornoPesquisaF2` | O programa não tem como achar o registro |
+| Uma cláusula exigida por outras (`requiredWhen` da biblioteca) vazia, ex.: a `KEY` de uma pesquisa com `fAcaoDaTelaListagem` | O programa não tem como achar o registro |
 
 Onde eles aparecem:
 
@@ -107,10 +107,10 @@ estão. O que o formato do `.rc` não tem onde guardar vai em comentários, que 
 
 | Comentário | Guarda |
 | :--------- | :----- |
-| `// component: CSGET {...}` (depois de um controle) | O componente do controle e os valores das cláusulas |
-| `// nonvisual: CSDATASET oDsCliente {...}` | Um componente sem janela da bandeja |
-| `// designer-dialog: CSDIALOG {...}` | O componente que abre a tela e as cláusulas dele |
-| `// designer-prg: crd_0771.prg` | Um `.prg` ligado ao diálogo (uma linha para cada) |
+| `// component: EXGET {...}` (depois de um controle) | O componente do controle e os valores das cláusulas |
+| `// nonvisual: EXDATASET oDsCadastro {...}` | Um componente sem janela da bandeja |
+| `// designer-dialog: EXDIALOG {...}` | O componente que abre a tela e as cláusulas dele |
+| `// designer-prg: tela_cadastro.prg` | Um `.prg` ligado ao diálogo (uma linha para cada) |
 
 ## Problemas e soluções
 

@@ -11,7 +11,7 @@ the controls in tab order (and the functions of the non-visual components create
 their own, at the end of the file).
 
 - **Which `.prg`**: the one linked to the dialog (kept in the `.rc` as
-  `// designer-prg: crd_0771.prg`). Without a link, the designer looks for the `.prg` that has
+  `// designer-prg: tela_cadastro.prg`). Without a link, the designer looks for the `.prg` that has
   `RESOURCE "NAME"` (and asks when there is more than one), or asks where to create a new one.
 - **More than one `.prg` for the same screen**: a screen can be generated in several files (each
   one is a `// designer-prg:` line in the `.rc`). The toolbar then shows a list with them, next to
@@ -35,8 +35,8 @@ their own, at the end of the file).
   | **Replace the whole file** | After a confirmation, all the code of the file is erased and the screen is generated again (<kbd>Ctrl</kbd>+<kbd>Z</kbd> in the editor of the `.prg` undoes it while it is not saved). |
   | **New file...** | Creates another `.prg` for the screen. The `.rc` keeps both, and the list of the toolbar chooses which one is used. |
 
-  A new file gets the function that opens the screen named after the file (`crd_0001_2.prg` →
-  `FUNCTION CRD_0001_2()`), with no question after the save dialog; rename it in the code if you
+  A new file gets the function that opens the screen named after the file (`tela_cadastro_2.prg` →
+  `FUNCTION TELA_CADASTRO_2()`), with no question after the save dialog; rename it in the code if you
   want.
 
   Pressing <kbd>Esc</kbd> changes nothing. From then on the file has the marks and is just
@@ -52,23 +52,23 @@ their own, at the end of the file).
   the setting `harbour.designer.openPrgIn` set to `beside`, it opens in the group beside it.
 
 ```harbour
-#include "cs.ch"
+#include "ex.ch"
 
-FUNCTION CRD_0771()
+FUNCTION TELA_CADASTRO()
 
-    // designer:begin CRD_0771
+    // designer:begin TELA_CADASTRO
     LOCAL oDlg
-    LOCAL oDsCliente
+    LOCAL oDsCadastro
     LOCAL lAtivo := .F.
 
-    DEFINE CSDATASET oDsCliente ;
+    DEFINE EXDATASET oDsCadastro ;
         TABLE 'clientes' ;
         KEY 'codigo'
 
-    DEFINE DIALOG oDlg RESOURCE "CRD_0771" TITLE "Clientes"
+    DEFINE DIALOG oDlg RESOURCE "TELA_CADASTRO" TITLE "Clientes"
 
-    REDEFINE CSGET DATASET oDsCliente FIELD 'nome' ID 101 OF oDlg
-    REDEFINE CSCHECKBOX VAR lAtivo ID 102 OF oDlg
+    REDEFINE EXGET DATASET oDsCadastro FIELD 'nome' ID 101 OF oDlg
+    REDEFINE EXCHECKBOX VAR lAtivo ID 102 OF oDlg
     // designer:end
 
     ACTIVATE DIALOG oDlg CENTERED
@@ -112,7 +112,7 @@ them every time the screen changes:
 | Two controls with the same values of a group of `uniqueClauses` of the library (e.g. two fields with `DATASET oDs FIELD 'name'`) | Both are bound to the same column: they lose their value. Only checked when a library declares the rule (see the [reference](./libraries#reference-the-library-file)) |
 | Two controls with the same ID in one dialog or page | `REDEFINE ... ID` finds only the first one. Labels with `-1` / `IDC_STATIC` may share |
 | A folder whose page is not in the `.rc` | FiveWin has no page to show and stops when the screen opens |
-| A clause required by other clauses (`requiredWhen` of the library) left empty, e.g. `KEY` of a search with `ExecutaAcaoRetornoPesquisaF2` | The program has no way to find the record. Also shown on the non-visual components of the tray |
+| A clause required by other clauses (`requiredWhen` of the library) left empty, e.g. `KEY` of a search with `fAcaoDaTelaListagem` | The program has no way to find the record. Also shown on the non-visual components of the tray |
 
 Where they show up:
 
@@ -132,7 +132,7 @@ To turn the `DATASET` + `FIELD` check on for your components, add to the library
 ```
 
 The values are compared without quotes and without telling upper from lower case
-(`'AG_NAME'` and `"ag_name"` are the same column).
+(`'CAD_NAME'` and `"cad_name"` are the same column).
 
 ## What the designer keeps in the .rc
 
@@ -142,10 +142,10 @@ compiler ignores:
 
 | Comment | Keeps |
 | :------ | :---- |
-| `// component: CSGET {...}` (after a control) | The component of the control and the values of its clauses |
-| `// nonvisual: CSDATASET oDsCliente {...}` | A non-visual component of the tray |
-| `// designer-dialog: CSDIALOG {...}` | The component that opens the screen and its clauses |
-| `// designer-prg: crd_0771.prg` | A `.prg` linked to the dialog (one line for each, when there are more) |
+| `// component: EXGET {...}` (after a control) | The component of the control and the values of its clauses |
+| `// nonvisual: EXDATASET oDsCadastro {...}` | A non-visual component of the tray |
+| `// designer-dialog: EXDIALOG {...}` | The component that opens the screen and its clauses |
+| `// designer-prg: tela_cadastro.prg` | A `.prg` linked to the dialog (one line for each, when there are more) |
 
 ## Troubleshooting
 
