@@ -1,0 +1,7 @@
+{
+  "VSCODE_EXE": "C:\\Users\\<you>\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe",
+  "SHOTS_WORK_DIR": "C:\\Temp\\harbour-shots",
+  "HARBOUR_EXE": "C:\\harbour\\bin\\harbour.exe",
+  "HARBOUR_INCLUDES": "C:\\harbour\\include;C:\\fwh\\include",
+  "CHROME_DEBUG_URL": "http://127.0.0.1:9333"
+}
