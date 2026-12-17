@@ -12,12 +12,12 @@ import type { CommandWords } from "../src/formatter";
 describe("ruleWords", () => {
   test("fixed words, restricted markers and the first two words", () => {
     const r = ruleWords(
-      "REDEFINE CSBUTTON [<oBtn>] [ ID <nId> ] [ <bar: OF, BUTTONBAR> <oBar> ]",
+      "REDEFINE EXBUTTON [<oBtn>] [ ID <nId> ] [ <bar: OF, BUTTONBAR> <oBar> ]",
     );
     expect(r?.first).toBe("redefine");
-    expect(r?.second).toBe("csbutton");
+    expect(r?.second).toBe("exbutton");
     expect([...(r?.words ?? [])].sort()).toEqual(
-      ["buttonbar", "csbutton", "id", "of", "redefine"].sort(),
+      ["buttonbar", "exbutton", "id", "of", "redefine"].sort(),
     );
   });
 
@@ -35,16 +35,16 @@ describe("parseCommandRules", () => {
     const words: CommandWords = new Map();
     parseCommandRules(
       [
-        "#xcommand DEFINE CSDATASET <o> ;",
+        "#xcommand DEFINE EXDATASET <o> ;",
         "      [ TABLE <cTable> ] ;",
-        "   => <o> := TCSDataSet():New( <cTable> )",
+        "   => <o> := TEXDataSet():New( <cTable> )",
         "#xtranslate FOO <x> => Bar( <x> )",
         "#command SET DELETED <x:ON,OFF> => Set( _SET_DELETED, <(x)> )",
       ].join("\n"),
       words,
     );
-    expect(words.get("define csdataset")?.has("table")).toBe(true);
-    expect(words.get("define")?.has("csdataset")).toBe(true);
+    expect(words.get("define exdataset")?.has("table")).toBe(true);
+    expect(words.get("define")?.has("exdataset")).toBe(true);
     expect(words.has("foo")).toBe(false);
     expect(words.get("set deleted")?.has("off")).toBe(true);
   });

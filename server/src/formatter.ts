@@ -41,7 +41,7 @@ export interface FormatOptions {
 /**
  * Fixed words of the `#command` / `#xcommand` rules visible to a document.
  * The key is the first word of the rule (`"redefine"`), and also the first two
- * words when the second one is fixed too (`"redefine csbutton"`). The value is
+ * words when the second one is fixed too (`"redefine exbutton"`). The value is
  * the set of fixed words of those rules, in lower case.
  */
 export type CommandWords = Map<string, Set<string>>;

@@ -189,7 +189,7 @@ describe("case.commands", () => {
     const words: CommandWords = new Map();
     parseCommandRules(
       [
-        "#xcommand REDEFINE CSBUTTON [<oBtn>] ;",
+        "#xcommand REDEFINE EXBUTTON [<oBtn>] ;",
         "            [ ID <nId> ] ;",
         "            [ <bar: OF, BUTTONBAR > <oBar> ] ;",
         "            [ TYPE <nType> ] => <oBtn> := Nil",
@@ -199,7 +199,7 @@ describe("case.commands", () => {
     expect(
       format(
         [
-          "redefine csbutton oBtn type 1 ;",
+          "redefine exbutton oBtn type 1 ;",
           "    id 501 of oDlg",
           "redefine := 1",
         ],
@@ -207,7 +207,7 @@ describe("case.commands", () => {
         words,
       ),
     ).toEqual([
-      "REDEFINE CSBUTTON oBtn TYPE 1 ;",
+      "REDEFINE EXBUTTON oBtn TYPE 1 ;",
       "    ID 501 OF oDlg",
       "redefine := 1",
     ]);
