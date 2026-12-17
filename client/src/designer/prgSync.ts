@@ -33,7 +33,7 @@ interface Target {
   control?: RcControl;
   /** the dialog that has the control, in the list of dialogs of the `.rc` */
   dialogIndex: number;
-  /** the dialog itself (DEFINE DIALOG / DEFINE CSDIALOG) */
+  /** the dialog itself (DEFINE DIALOG / DEFINE EXDIALOG) */
   isDialog?: boolean;
   component: DesignerComponent | undefined;
 }
@@ -43,7 +43,7 @@ type RegionValues = Map<string, Map<string, string>>;
 
 /** A clause that differs between the `.prg` and the `.rc`. */
 export interface ClauseChange {
-  /** where: `ID 101`, `oDsCliente`, the dialog */
+  /** where: `ID 101`, `oDsCadastro`, the dialog */
   where: string;
   key: string;
   clause: string;

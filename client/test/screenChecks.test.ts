@@ -7,28 +7,28 @@ const lib: DesignerLibrary = {
   name: "CS",
   uniqueClauses: [["DATASET", "FIELD"]],
   components: [
-    { name: "CSGET", className: "Edit", redefine: "REDEFINE CSGET {clauses} ID {id} OF {dialog}", properties: [{ name: "DATASET" }, { name: "FIELD" }, { name: "REQUIRED" }, { name: "MAX_LENGTH" }] },
-    { name: "CSFOLDER", className: "TFolderex", pagesByName: true, properties: [{ name: "PROMPT", kind: "list" }] },
+    { name: "EXGET", className: "Edit", redefine: "REDEFINE EXGET {clauses} ID {id} OF {dialog}", properties: [{ name: "DATASET" }, { name: "FIELD" }, { name: "REQUIRED" }, { name: "MAX_LENGTH" }] },
+    { name: "EXFOLDER", className: "TFolderex", pagesByName: true, properties: [{ name: "PROMPT", kind: "list" }] },
   ],
 };
 
 const RC = [
   "TELA DIALOGEX 0, 0, 300, 200",
   "BEGIN",
-  '    CONTROL "", 1101, "TFolderex", WS_CHILD, 5, 5, 290, 160 // component: CSFOLDER {"PROMPT":"\'A\', \'B\'"}',
+  '    CONTROL "", 1101, "TFolderex", WS_CHILD, 5, 5, 290, 160 // component: EXFOLDER {"PROMPT":"\'A\', \'B\'"}',
   '    CONTROL "Nome", -1, "Static", WS_CHILD, 5, 170, 60, 8 // component: SAY',
   '    CONTROL "Cidade", -1, "Static", WS_CHILD, 70, 170, 60, 8 // component: SAY',
   "END",
   "TELAA DIALOGEX 0, 0, 288, 145",
   "BEGIN",
-  '    CONTROL "", 202, "Edit", WS_CHILD, 5, 5, 80, 12 // component: CSGET {"DATASET":"oDs","FIELD":"\'ag_razao\'"}',
-  '    CONTROL "", 203, "Edit", WS_CHILD, 5, 25, 80, 12 // component: CSGET {"DATASET":"oDs","FIELD":"AG_RAZAO"}',
-  '    CONTROL "", 204, "Edit", WS_CHILD, 5, 45, 80, 12 // component: CSGET {"DATASET":"oDs","FIELD":"\'ag_sigla\'"}',
+  '    CONTROL "", 202, "Edit", WS_CHILD, 5, 5, 80, 12 // component: EXGET {"DATASET":"oDs","FIELD":"\'cad_razao\'"}',
+  '    CONTROL "", 203, "Edit", WS_CHILD, 5, 25, 80, 12 // component: EXGET {"DATASET":"oDs","FIELD":"CAD_RAZAO"}',
+  '    CONTROL "", 204, "Edit", WS_CHILD, 5, 45, 80, 12 // component: EXGET {"DATASET":"oDs","FIELD":"\'cad_sigla\'"}',
   "END",
   "TELAB DIALOGEX 0, 0, 288, 145",
   "BEGIN",
-  '    CONTROL "", 301, "Edit", WS_CHILD, 5, 5, 80, 12 // component: CSGET {"DATASET":"oOutro","FIELD":"\'ag_razao\'"}',
-  '    CONTROL "", 301, "Edit", WS_CHILD, 5, 25, 80, 12 // component: CSGET',
+  '    CONTROL "", 301, "Edit", WS_CHILD, 5, 5, 80, 12 // component: EXGET {"DATASET":"oOutro","FIELD":"\'cad_razao\'"}',
+  '    CONTROL "", 301, "Edit", WS_CHILD, 5, 25, 80, 12 // component: EXGET',
   "END",
 ].join("\n");
 
@@ -55,8 +55,8 @@ describe("checks of the screens of the .rc", () => {
   });
 
   test("values compared without quotes and case", () => {
-    expect(comparableValue("'AG_RAZAO'")).toBe("ag_razao");
-    expect(comparableValue(' "ag_razao" ')).toBe("ag_razao");
+    expect(comparableValue("'CAD_RAZAO'")).toBe("cad_razao");
+    expect(comparableValue(' "cad_razao" ')).toBe("cad_razao");
     expect(comparableValue("=cColuna")).toBe("ccoluna");
     expect(comparableValue(undefined)).toBe("");
   });
@@ -96,16 +96,16 @@ describe("check of the .prg", () => {
   const PRG = [
     "FUNCTION Tela()",
     "    LOCAL oDs",
-    "    REDEFINE CSGET DATASET oDs FIELD 'ag_razao' REQUIRED .T. ID 202 OF oFld:Aba( 1 )",
-    "    REDEFINE CSGET DATASET oDs ;",
-    "        FIELD 'AG_RAZAO' MAX_LENGTH 100 ID 203 OF oFld:Aba( 1 )",
-    "    REDEFINE CSGET DATASET oDs FIELD 'ag_sigla' ID 204 OF oFld:Aba( 1 )",
-    "    // REDEFINE CSGET DATASET oDs FIELD 'ag_sigla' ID 205 OF oFld:Aba( 1 )",
-    "    /* REDEFINE CSGET DATASET oDs FIELD 'ag_sigla' ID 206 OF oFld:Aba( 1 ) */",
+    "    REDEFINE EXGET DATASET oDs FIELD 'cad_razao' REQUIRED .T. ID 202 OF oFld:Aba( 1 )",
+    "    REDEFINE EXGET DATASET oDs ;",
+    "        FIELD 'CAD_RAZAO' MAX_LENGTH 100 ID 203 OF oFld:Aba( 1 )",
+    "    REDEFINE EXGET DATASET oDs FIELD 'cad_sigla' ID 204 OF oFld:Aba( 1 )",
+    "    // REDEFINE EXGET DATASET oDs FIELD 'cad_sigla' ID 205 OF oFld:Aba( 1 )",
+    "    /* REDEFINE EXGET DATASET oDs FIELD 'cad_sigla' ID 206 OF oFld:Aba( 1 ) */",
     "RETURN NIL",
     "",
     "STATIC FUNCTION Outra()",
-    "    REDEFINE CSGET DATASET oDs FIELD 'ag_sigla' ID 204 OF oDlg",
+    "    REDEFINE EXGET DATASET oDs FIELD 'cad_sigla' ID 204 OF oDlg",
     "RETURN NIL",
   ].join("\n");
 
@@ -113,7 +113,7 @@ describe("check of the .prg", () => {
     const problems = checkPrg(PRG, [lib]);
     expect(problems.map((p) => p.line)).toEqual([2, 3]);
     expect(problems[0].otherLines).toEqual([4]);
-    expect(problems[1].clauses).toBe("DATASET oDs FIELD 'AG_RAZAO'");
+    expect(problems[1].clauses).toBe("DATASET oDs FIELD 'CAD_RAZAO'");
   });
 
   test("comments and other routines do not count", () => {
@@ -130,31 +130,31 @@ describe("a clause required by the values of other clauses (requiredWhen)", () =
     name: "CS",
     components: [
       {
-        name: "PESQUISAF2",
+        name: "TELALISTAGEM",
         className: "",
         nonVisual: true,
         properties: [
           { name: "TABLE", kind: "text" },
-          { name: "KEY", kind: "text", requiredWhen: { ACTIONS: "ExecutaAcaoRetornoPesquisaF2" } },
+          { name: "KEY", kind: "text", requiredWhen: { ACTIONS: "fAcaoDaTelaListagem" } },
           { name: "ACTIONS", kind: "list", ordered: true },
         ],
       },
     ],
   };
   const text = (props: string) =>
-    ["TELA DIALOGEX 0, 0, 200, 100", "BEGIN", `    // nonvisual: PESQUISAF2 oPesq ${props}`, "END"].join("\n");
+    ["TELA DIALOGEX 0, 0, 200, 100", "BEGIN", `    // nonvisual: TELALISTAGEM oPesq ${props}`, "END"].join("\n");
 
   test("KEY empty with the ready action is a problem, on the line of the component", () => {
-    const rc = text('{"TABLE":"x","ACTIONS":"{ | n | .T. }, ExecutaAcaoRetornoPesquisaF2"}');
+    const rc = text('{"TABLE":"x","ACTIONS":"{ | n | .T. }, fAcaoDaTelaListagem"}');
     const problems = checkRc(parseRc(rc), [search]);
     expect(problems).toEqual([
-      { code: "required-clause", dialogIndex: 0, controlIndex: 0, args: ["KEY", "oPesq", "ACTIONS ExecutaAcaoRetornoPesquisaF2"] },
+      { code: "required-clause", dialogIndex: 0, controlIndex: 0, args: ["KEY", "oPesq", "ACTIONS fAcaoDaTelaListagem"] },
     ]);
     expect(controlLine(rc, parseRc(rc), 0, 0)).toBe(2);
   });
 
   test("with KEY, or without the ready action, there is no problem", () => {
-    expect(checkRc(parseRc(text('{"TABLE":"x","KEY":"id","ACTIONS":"ExecutaAcaoRetornoPesquisaF2"}')), [search])).toEqual([]);
+    expect(checkRc(parseRc(text('{"TABLE":"x","KEY":"id","ACTIONS":"fAcaoDaTelaListagem"}')), [search])).toEqual([]);
     expect(checkRc(parseRc(text('{"TABLE":"x","ACTIONS":"{ | n | .T. }"}')), [search])).toEqual([]);
   });
 });
@@ -162,9 +162,9 @@ describe("a clause required by the values of other clauses (requiredWhen)", () =
 describe("a clause required while others are empty (requiredWithout)", () => {
   const search: DesignerLibrary = {
     name: "CS",
-    components: [{ name: "PESQUISAF2", className: "", nonVisual: true, properties: [{ name: "TABLE", kind: "text", requiredWithout: ["DATASET"] }, { name: "DATASET" }] }],
+    components: [{ name: "TELALISTAGEM", className: "", nonVisual: true, properties: [{ name: "TABLE", kind: "text", requiredWithout: ["DATASET"] }, { name: "DATASET" }] }],
   };
-  const text = (props: string) => ["TELA DIALOGEX 0, 0, 200, 100", "BEGIN", `    // nonvisual: PESQUISAF2 oPesq ${props}`, "END"].join("\n");
+  const text = (props: string) => ["TELA DIALOGEX 0, 0, 200, 100", "BEGIN", `    // nonvisual: TELALISTAGEM oPesq ${props}`, "END"].join("\n");
 
   test("TABLE and DATASET empty: problem; one of them filled: none", () => {
     expect(checkRc(parseRc(text("{}")), [search])).toEqual([

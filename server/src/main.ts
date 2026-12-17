@@ -1466,7 +1466,7 @@ connection.onCompletion((param, cancelled) => {
     }
   }
   if (!prevLetter && pp) {
-    // inside a command of the includes (REDEFINE CSGET ...): its optional
+    // inside a command of the includes (REDEFINE EXGET ...): its optional
     // clauses first, without the ones already written
     const uri = Uri.parse(doc.uri);
     const statement =

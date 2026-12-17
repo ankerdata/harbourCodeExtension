@@ -38,7 +38,7 @@
       "items": {
         "type": "string"
       },
-      "description": "#include lines the .prg of a screen needs for these components (e.g. 'cs.ch'). When no library used by the screen has one, the .prg includes 'fivewin.ch'."
+      "description": "#include lines the .prg of a screen needs for these components (e.g. 'ex.ch'). When no library used by the screen has one, the .prg includes 'fivewin.ch'."
     },
     "uniqueClauses": {
       "type": "array",
@@ -101,7 +101,7 @@
               "when": {
                 "type": "object",
                 "additionalProperties": { "type": "string" },
-                "description": "Clause values that turn it on, e.g. { \"ACTIONS\": \"ExecutaAcaoRetornoPesquisaF2\" }."
+                "description": "Clause values that turn it on, e.g. { \"ACTIONS\": \"fAcaoDaTelaListagem\" }."
               },
               "parameters": {
                 "type": "string",
@@ -109,7 +109,7 @@
               },
               "activate": {
                 "type": "string",
-                "description": "Line that opens the component, e.g. ACTIVATE PESQUISAF2 {var}."
+                "description": "Line that opens the component, e.g. ACTIVATE TELALISTAGEM {var}."
               },
               "fill": {
                 "type": "object",
@@ -331,7 +331,7 @@
                   "additionalProperties": {
                     "type": "string"
                   },
-                  "description": "The clause is required while other clauses have these values (a list clause: has the item). E.g. KEY with { \"ACTIONS\": \"ExecutaAcaoRetornoPesquisaF2\" }. Marked with * and reported as a problem of the screen while empty."
+                  "description": "The clause is required while other clauses have these values (a list clause: has the item). E.g. KEY with { \"ACTIONS\": \"fAcaoDaTelaListagem\" }. Marked with * and reported as a problem of the screen while empty."
                 },
                 "requiredWithout": {
                   "type": "array",
@@ -366,7 +366,7 @@
           },
           "define": {
             "type": "string",
-            "description": "Command of a non-visual component, e.g. 'DEFINE CSDATASET {var} {clauses}' ({clauses}: one clause per line)."
+            "description": "Command of a non-visual component, e.g. 'DEFINE EXDATASET {var} {clauses}' ({clauses}: one clause per line)."
           },
           "createIn": {
             "enum": ["inline", "function"],
@@ -375,7 +375,7 @@
           },
           "functionName": {
             "type": "string",
-            "description": "With createIn 'function': name of the function that creates the non-visual component; {name} is the variable without its prefix (oDsCliente -> Cliente). Default: 'Create{name}'."
+            "description": "With createIn 'function': name of the function that creates the non-visual component; {name} is the variable without its prefix (oDsCadastro -> Cliente). Default: 'Create{name}'."
           },
           "image": {
             "type": "string",
@@ -391,7 +391,7 @@
           },
           "dialog": {
             "type": "boolean",
-            "description": "The component is the dialog itself (DEFINE CSDIALOG): chosen in the properties of the dialog. Generated for DEFINE rules whose class comes from TDialog."
+            "description": "The component is the dialog itself (DEFINE EXDIALOG): chosen in the properties of the dialog. Generated for DEFINE rules whose class comes from TDialog."
           },
           "default": {
             "type": "boolean",
@@ -399,7 +399,7 @@
           },
           "activate": {
             "type": "string",
-            "description": "With 'dialog': how the screen is shown, e.g. 'ACTIVATE CSDIALOG {var} CENTERED'."
+            "description": "With 'dialog': how the screen is shown, e.g. 'ACTIVATE EXDIALOG {var} CENTERED'."
           },
           "pageExpression": {
             "type": "string",
@@ -418,7 +418,7 @@
           },
           "parts": {
             "type": "array",
-            "description": "Component made of more than one control of the .rc (CSPERIODO: start and end dates). Dropping it creates one control per part; the REDEFINE is written once, with {id1}, {id2}... and {value1}, {value2}... (valuePrefix + the name of the part).",
+            "description": "Component made of more than one control of the .rc (EXPERIODO: start and end dates). Dropping it creates one control per part; the REDEFINE is written once, with {id1}, {id2}... and {value1}, {value2}... (valuePrefix + the name of the part).",
             "items": {
               "type": "object",
               "required": [

@@ -41,7 +41,7 @@ export function uniqueClauseGroups(libraries: DesignerLibrary[]): string[][] {
 
 /**
  * Value of a clause made comparable: no quotes around it, spaces trimmed,
- * lower case (`'AG_RAZAO'` and `"ag_razao"` are the same column).
+ * lower case (`'CAD_RAZAO'` and `"cad_razao"` are the same column).
  */
 export function comparableValue(value: string | undefined): string {
   let v = (value ?? "").trim();

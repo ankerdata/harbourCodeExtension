@@ -84,7 +84,7 @@ To check it: type `oDlg := TDialog():New()` and, on the next line, `oDlg:`. The 
 
 | Code | Class found |
 | :--- | :---------- |
-| `oBrw := TCSBrowse():New( oDlg )` or `oBrw := TCSBrowse()` | `TCSBrowse` |
+| `oBrw := TEXBrowse():New( oDlg )` or `oBrw := TEXBrowse()` | `TEXBrowse` |
 | `LOCAL oFont AS CLASS TFont` | `TFont` |
 | `::` and `Self` inside a METHOD; `::Super` | the class of the method; its parent |
 | `DEFINE DIALOG oDlg ...` | the class the command creates (`TDialog`), read from the `#xcommand` rules of the includes |
@@ -95,7 +95,7 @@ To check it: type `oDlg := TDialog():New()` and, on the next line, `oDlg:`. The 
 ### Clauses of commands
 
 Inside a command of your includes, <kbd>Ctrl</kbd>+<kbd>Space</kbd> lists its clauses first: in
-`REDEFINE CSGET cNome ID 101 OF oDlg |` the list has `MAX_LENGTH`, `VALID`, `PICTURE`,
+`REDEFINE EXGET cNome ID 101 OF oDlg |` the list has `MAX_LENGTH`, `VALID`, `PICTURE`,
 `READONLY`... Choosing one writes it with a place for each value (`MAX_LENGTH nMaxLength`, the
 value selected; <kbd>Tab</kbd> goes to the next one), and clauses with a fixed list of words offer
 the list (`LAYOUT TOP|LEFT`). The clauses already written in the command are not offered again,
@@ -129,7 +129,7 @@ files cannot be opened or converted.
 
 1. In the Explorer, right-click the folder of the screen and choose **Harbour: New screen (.rc)**
    (also in the Command Palette, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>).
-2. Type the name of the dialog (it is also the name of the file, e.g. `CRD_0771`), the title of
+2. Type the name of the dialog (it is also the name of the file, e.g. `TELA_CADASTRO`), the title of
    the screen, and confirm where to save. Answer **Yes** to *Create the .prg of the screen too?*
    then type the name of the function that will open the screen and where to save the `.prg`.
 3. The designer opens. Drag a component from the **Components** palette, on the right, to the
@@ -234,7 +234,7 @@ fields of a screen without counting grid dots, and see when a field is too close
 the border.
 
 - **The label counts.** The label a component draws next to its control (the `LABEL` of a
-  `CSGET`, see [Labels drawn with the control](#labels-drawn-with-the-control)) is part of the
+  `EXGET`, see [Labels drawn with the control](#labels-drawn-with-the-control)) is part of the
   control for the measurements, so a field is not put against the label of the next one.
 - **Equal spacing** is shown in pink with `=`: when the control is at the same distance on both
   sides (centered between two controls or edges), or when its gap repeats the next gap on that side
@@ -303,11 +303,11 @@ clauses** of the component. Under the name of each clause the panel says what it
 
 | Shown | How to fill it | Example typed | Written in the `.prg` |
 | :---- | :------------- | :------------ | :-------------------- |
-| *text* | Type the text **without quotes** | `unico.cd_cliente` | `TABLE 'unico.cd_cliente'` |
-| *texts, separated by commas* | Texts without quotes, separated by commas | `agencia, conta` | `KEY 'agencia', 'conta'` |
+| *text* | Type the text **without quotes** | `schema.tabela_cadastro` | `TABLE 'schema.tabela_cadastro'` |
+| *texts, separated by commas* | Texts without quotes, separated by commas | `empresa, codigo` | `KEY 'empresa', 'codigo'` |
 | *number* | A number or a constant | `BTN_TYPE_SAVE` | `TYPE BTN_TYPE_SAVE` |
 | *.T. / .F.* | Choose in the list | `.T.` | `REQUIRED .T.` |
-| *object (variable)* | The name of a variable | `oDsCliente` | `DATASET oDsCliente` |
+| *object (variable)* | The name of a variable | `oDsCadastro` | `DATASET oDsCadastro` |
 | *code block or expression* | Code, as you would write it in the command | `ValidaConta()` | `VALID ValidaConta()` |
 | a check box | Check it to write the word | ☑ `FLAT` | `FLAT` |
 | a list of words | Choose one | `TOP` | `TOP` |
@@ -322,17 +322,17 @@ clauses** of the component. Under the name of each clause the panel says what it
   still type any value.
 - An empty clause is not written.
 
-**Variable** is the name of the control in the code (`oBtnSalvar`, `oFld1001`). Type another name
+**Variable** is the name of the control in the code (`oBtnSave`, `oFld1001`). Type another name
 to use it. Emptying it:
 
 | Component | Empty Variable |
 | :-------- | :------------- |
-| The command accepts it without a variable (`REDEFINE CSBTNBMP [<oBtn>]`: `varOptional`, read from the `.ch`) | No variable: `REDEFINE CSBTNBMP TYPE BTN_TYPE_EXIT ID 510 OF oDlg`. The field shows the automatic name as a hint; type it to have the variable back |
+| The command accepts it without a variable (`REDEFINE EXBTNBMP [<oBtn>]`: `varOptional`, read from the `.ch`) | No variable: `REDEFINE EXBTNBMP TYPE BTN_TYPE_EXIT ID 510 OF oDlg`. The field shows the automatic name as a hint; type it to have the variable back |
 | ... and bound by the clauses of `varNotNeededWith` (a button with `DATASET`) | No variable already: the field starts empty, and only a typed name creates one |
 | The variable is required (a folder, whose pages are `oFld1001:Aba( 1 )`) | Back to the automatic name; a typed one is used everywhere, pages included |
 
 The values are kept in the `.rc`, in a comment after the control
-(`// component: CSGET {"FIELD":"nome"}`), which the resource compiler ignores.
+(`// component: EXGET {"FIELD":"nome"}`), which the resource compiler ignores.
 
 ### Tabs (folders)
 
@@ -370,13 +370,13 @@ The texts of the tabs are also in the `PROMPT` clause, where they can be typed s
 commas (`&1-Data, &2-Address, &3-Contacts`).
 
 Each page is a child dialog of the same `.rc`, named by `DIALOGS` or, by default, the name of the
-dialog + A, B, C... (`CRD_0001A`, `CRD_0001B`). Missing pages are created when the folder is
+dialog + A, B, C... (`TELA_CADASTROA`, `TELA_CADASTROB`). Missing pages are created when the folder is
 dropped or its `PROMPT` changes. In the code, the controls of each page come in a group
 (`// Tab 2 - Address`, in the language of VS Code) with `OF oFld:aDialogs[ 2 ]` (or the `pageExpression` of the component,
 like `OF oFld:Aba( 2 )`).
 
-A folder can also be dropped inside a tab. Its pages are named after that page (`CRD_0001BA`,
-`CRD_0001BB`), and in the code it comes in the group of its page, with `DIALOGS`, before the
+A folder can also be dropped inside a tab. Its pages are named after that page (`TELA_CADASTROBA`,
+`TELA_CADASTROBB`), and in the code it comes in the group of its page, with `DIALOGS`, before the
 controls of its own pages.
 
 Controls of different tabs may have the same ID and text (each page is a dialog of its own). The
@@ -386,10 +386,10 @@ never declares the same `LOCAL` twice.
 
 ### Datasets and other non-visual components
 
-Components without a window (a `CSDATASET`, a search window) go to the **tray** under the dialog:
+Components without a window (a `EXDATASET`, a search window) go to the **tray** under the dialog:
 
 1. Drag the component to the tray.
-2. Click it in the tray and fill in its name (`oDsCliente`) and its clauses (`TABLE`, `KEY`,
+2. Click it in the tray and fill in its name (`oDsCadastro`) and its clauses (`TABLE`, `KEY`,
    `FIELDS`...).
 3. In the controls, type its name in the clause that takes it (`DATASET`, for example). When the
    library has `clauseSuggestions`, that field suggests the components of the tray, and another
@@ -401,44 +401,44 @@ The code declares it with the other `LOCAL` lines and creates it right after the
 
 ```harbour
 LOCAL oDlg
-LOCAL oDsCliente
+LOCAL oDsCadastro
 
-DEFINE CSDATASET oDsCliente ;
+DEFINE EXDATASET oDsCadastro ;
     TABLE 'clientes' ;
     KEY 'codigo'
 
-DEFINE DIALOG oDlg RESOURCE "CRD_0771" TITLE "Clientes"
+DEFINE DIALOG oDlg RESOURCE "TELA_CADASTRO" TITLE "Clientes"
 ```
 
 A library can prefer a function of its own for a component (`"createIn": "function"`): the code
-then gets `LOCAL oDsCliente := CreateDataSetCliente()` and, at the end of the `.prg`, a
+then gets `LOCAL oDsCadastro := CreateDataSetCliente()` and, at the end of the `.prg`, a
 `STATIC FUNCTION` with the `DEFINE` (named by `functionName`).
 
 They are kept in the `.rc` as comments inside the dialog
-(`// nonvisual: CSDATASET oDsCliente {"TABLE":"clientes"}`).
+(`// nonvisual: EXDATASET oDsCadastro {"TABLE":"clientes"}`).
 
 ### The component that opens the screen
 
 With nothing selected, the properties of the dialog have **Screen component**: `DIALOG` of
-FiveWin, or a dialog component of your libraries (like `CSDIALOG`), with its own clauses (`TITLE`,
+FiveWin, or a dialog component of your libraries (like `EXDIALOG`), with its own clauses (`TITLE`,
 `MODE`...). **Automatic** uses the dialog component of the libraries marked `"default": true`, or
 `DIALOG` when there is none. The code uses its `DEFINE` and `ACTIVATE`:
 
 ```harbour
-DEFINE CSDIALOG oDlg RESOURCE "CRD_0771" TITLE 'Clients' MODE nAcao
+DEFINE EXDIALOG oDlg RESOURCE "TELA_CADASTRO" TITLE 'Clients' MODE nAcao
 ...
-ACTIVATE CSDIALOG oDlg CENTERED
+ACTIVATE EXDIALOG oDlg CENTERED
 ```
 
 ### A search that opens the screen (entry point)
 
 A non-visual component can be the **entry** of the screen: a search whose buttons (New, Edit,
 Delete, View) open the record in this same screen. A library turns it on with `entryPoint` in
-the component (see the [reference](#reference-the-library-file)). With the `PESQUISAF2` of the
-CrediSIS library, for example:
+the component (see the [reference](#reference-the-library-file)). With a search component of a
+library (here named `TELALISTAGEM`), for example:
 
 1. Drop the search on the tray and fill in `TABLE`, `COLUMNS`, `HEADERS` and `KEY`.
-2. In **ACTIONS**, choose `ExecutaAcaoRetornoPesquisaF2` in **Add...**. The list keeps the
+2. In **ACTIONS**, choose `fAcaoDaTelaListagem` in **Add...**. The list keeps the
    actions in the order they run: **↑** / **↓** change the order, **×** removes, and the field
    below takes any other item typed (a code block, for example), followed by Enter.
 3. Fill in `DATASET` with the dataset of the screen. `KEY` and `DATASET` get a `*`: with that
@@ -447,29 +447,29 @@ CrediSIS library, for example:
    point, the search is created and, when the function is called without them, opened:
 
 ```harbour
-FUNCTION CRD_0001( nAcao, hDados )
+FUNCTION TELA_CADASTRO( nAcao, hDados )
 
-    // designer:begin crd_0001
+    // designer:begin tela_cadastro
     ...
-    DEFINE PESQUISAF2 oPesqAgencia ;
-        TITLE 'Agencies' ;
-        TABLE 'unico.cd_agencia' ;
+    DEFINE TELALISTAGEM oTelaListagem ;
+        TITLE 'Records' ;
+        TABLE 'schema.tabela_cadastro' ;
         ...
         KEY 'sql_rowid' ;
-        ACTIONS ExecutaAcaoRetornoPesquisaF2 ;
-        DATASET oDsAgencia ;
-        FORM CRD_0001( nAcao, hDados )
+        ACTIONS fAcaoDaTelaListagem ;
+        DATASET oDsCadastro ;
+        FORM TELA_CADASTRO( nAcao, hDados )
 
     IF nAcao == NIL
-        ACTIVATE PESQUISAF2 oPesqAgencia
+        ACTIVATE TELALISTAGEM oTelaListagem
         RETURN NIL
     ENDIF
 
-    DEFINE CSDIALOG oDlg RESOURCE "crd_0001" TITLE 'Agencies' MODE nAcao DATASET oDsAgencia RECORD hDados
+    DEFINE EXDIALOG oDlg RESOURCE "tela_cadastro" TITLE 'Records' MODE nAcao DATASET oDsCadastro RECORD hDados
     ...
 ```
 
-- `CRD_0001()` opens the search; each button calls `CRD_0001( nAcao, hDados )` again (the
+- `TELA_CADASTRO()` opens the search; each button calls `TELA_CADASTRO( nAcao, hDados )` again (the
   `FORM`), which opens the screen in that mode.
 - Empty clauses are filled by the entry point (here `FORM` with the function of the screen and
   `MODE`, `DATASET`, `RECORD` of the dialog). A value you type is kept.
@@ -481,7 +481,7 @@ FUNCTION CRD_0001( nAcao, hDados )
 
 Some components use more than one control of the `.rc` (a period: start date and end date).
 Dropping one creates all its controls; clicking any of them shows the clauses of the component,
-and the code has a single line: `REDEFINE CSPERIODO oPer101 VAR dInicial, dFinal ID 101, 102 OF oDlg`.
+and the code has a single line: `REDEFINE EXPERIODO oPer101 VAR dInicial, dFinal ID 101, 102 OF oDlg`.
 
 ### Labels drawn with the control
 
@@ -527,7 +527,7 @@ the controls in tab order (and the functions of the non-visual components create
 their own, at the end of the file).
 
 - **Which `.prg`**: the one linked to the dialog (kept in the `.rc` as
-  `// designer-prg: crd_0771.prg`). Without a link, the designer looks for the `.prg` that has
+  `// designer-prg: tela_cadastro.prg`). Without a link, the designer looks for the `.prg` that has
   `RESOURCE "NAME"` (and asks when there is more than one), or asks where to create a new one.
 - **More than one `.prg` for the same screen**: a screen can be generated in several files (each
   one is a `// designer-prg:` line in the `.rc`). The toolbar then shows a list with them, next to
@@ -551,8 +551,8 @@ their own, at the end of the file).
   | **Replace the whole file** | After a confirmation, all the code of the file is erased and the screen is generated again (<kbd>Ctrl</kbd>+<kbd>Z</kbd> in the editor of the `.prg` undoes it while it is not saved). |
   | **New file...** | Creates another `.prg` for the screen. The `.rc` keeps both, and the list of the toolbar chooses which one is used. |
 
-  A new file gets the function that opens the screen named after the file (`crd_0001_2.prg` →
-  `FUNCTION CRD_0001_2()`), with no question after the save dialog; rename it in the code if you
+  A new file gets the function that opens the screen named after the file (`tela_cadastro_2.prg` →
+  `FUNCTION TELA_CADASTRO_2()`), with no question after the save dialog; rename it in the code if you
   want.
 
   Pressing <kbd>Esc</kbd> changes nothing. From then on the file has the marks and is just
@@ -568,23 +568,23 @@ their own, at the end of the file).
   the setting `harbour.designer.openPrgIn` set to `beside`, it opens in the group beside it.
 
 ```harbour
-#include "cs.ch"
+#include "ex.ch"
 
-FUNCTION CRD_0771()
+FUNCTION TELA_CADASTRO()
 
-    // designer:begin CRD_0771
+    // designer:begin TELA_CADASTRO
     LOCAL oDlg
-    LOCAL oDsCliente
+    LOCAL oDsCadastro
     LOCAL lAtivo := .F.
 
-    DEFINE CSDATASET oDsCliente ;
+    DEFINE EXDATASET oDsCadastro ;
         TABLE 'clientes' ;
         KEY 'codigo'
 
-    DEFINE DIALOG oDlg RESOURCE "CRD_0771" TITLE "Clientes"
+    DEFINE DIALOG oDlg RESOURCE "TELA_CADASTRO" TITLE "Clientes"
 
-    REDEFINE CSGET DATASET oDsCliente FIELD 'nome' ID 101 OF oDlg
-    REDEFINE CSCHECKBOX VAR lAtivo ID 102 OF oDlg
+    REDEFINE EXGET DATASET oDsCadastro FIELD 'nome' ID 101 OF oDlg
+    REDEFINE EXCHECKBOX VAR lAtivo ID 102 OF oDlg
     // designer:end
 
     ACTIVATE DIALOG oDlg CENTERED
@@ -628,7 +628,7 @@ them every time the screen changes:
 | Two controls with the same values of a group of `uniqueClauses` of the library (e.g. two fields with `DATASET oDs FIELD 'name'`) | Both are bound to the same column: they lose their value. Only checked when a library declares the rule (see the [reference](#reference-the-library-file)) |
 | Two controls with the same ID in one dialog or page | `REDEFINE ... ID` finds only the first one. Labels with `-1` / `IDC_STATIC` may share |
 | A folder whose page is not in the `.rc` | FiveWin has no page to show and stops when the screen opens |
-| A clause required by other clauses (`requiredWhen` of the library) left empty, e.g. `KEY` of a search with `ExecutaAcaoRetornoPesquisaF2` | The program has no way to find the record. Also shown on the non-visual components of the tray |
+| A clause required by other clauses (`requiredWhen` of the library) left empty, e.g. `KEY` of a search with `fAcaoDaTelaListagem` | The program has no way to find the record. Also shown on the non-visual components of the tray |
 
 Where they show up:
 
@@ -648,7 +648,7 @@ To turn the `DATASET` + `FIELD` check on for your components, add to the library
 ```
 
 The values are compared without quotes and without telling upper from lower case
-(`'AG_NAME'` and `"ag_name"` are the same column).
+(`'CAD_NAME'` and `"cad_name"` are the same column).
 
 ### What the designer keeps in the .rc
 
@@ -658,10 +658,10 @@ compiler ignores:
 
 | Comment | Keeps |
 | :------ | :---- |
-| `// component: CSGET {...}` (after a control) | The component of the control and the values of its clauses |
-| `// nonvisual: CSDATASET oDsCliente {...}` | A non-visual component of the tray |
-| `// designer-dialog: CSDIALOG {...}` | The component that opens the screen and its clauses |
-| `// designer-prg: crd_0771.prg` | A `.prg` linked to the dialog (one line for each, when there are more) |
+| `// component: EXGET {...}` (after a control) | The component of the control and the values of its clauses |
+| `// nonvisual: EXDATASET oDsCadastro {...}` | A non-visual component of the tray |
+| `// designer-dialog: EXDIALOG {...}` | The component that opens the screen and its clauses |
+| `// designer-prg: tela_cadastro.prg` | A `.prg` linked to the dialog (one line for each, when there are more) |
 
 ### Use your own components
 
@@ -679,7 +679,7 @@ The easiest way is to let the extension build the library from your `.ch` files:
 
    ```json
    {
-     "harbour.designer.libraries": ["source\\components\\cs-components.harbour-designer.json"]
+     "harbour.designer.libraries": ["source\\components\\ex-components.harbour-designer.json"]
    }
    ```
 
@@ -717,22 +717,22 @@ generated one:
 
 ```json
 {
-  "name": "CS components",
+  "name": "EX components",
   "generateFrom": ["source\\components\\includes\\*.ch"],
   "classPaths": ["source\\components\\classes"],
-  "includes": ["cs.ch"],
-  "exclude": ["CSOLDBUTTON"],
+  "includes": ["ex.ch"],
+  "exclude": ["EXOLDBUTTON"],
   "components": [
     {
-      "name": "CSBUTTON",
-      "label": "Button (CSBUTTON)",
+      "name": "EXBUTTON",
+      "label": "Button (EXBUTTON)",
       "width": 70,
       "height": 20,
       "properties": [
         { "name": "TYPE" },
         { "name": "DATASET", "description": "Dataset saved by the button" },
         { "name": "COLOR", "hidden": true },
-        { "name": "FILTER", "excludeValues": ["CSBROWSE_FILTER_LENGTH"] }
+        { "name": "FILTER", "excludeValues": ["EXBROWSE_FILTER_LENGTH"] }
       ]
     }
   ]
@@ -781,7 +781,7 @@ A library without `generateFrom` lists every component:
 | `generateFrom` | `.ch` files (`*` allowed in the file name) whose rules become components |
 | `classPaths` | Folders with the classes of the components (default: the whole workspace) |
 | `exclude` | Generated components to leave out |
-| `includes` | `#include` lines of the `.prg` of a screen (`["cs.ch"]`); default `fivewin.ch` |
+| `includes` | `#include` lines of the `.prg` of a screen (`["ex.ch"]`); default `fivewin.ch` |
 | `attachedLabel` (in a component) | The label the component creates next to its control, drawn by the designer ([Labels drawn with the control](#labels-drawn-with-the-control)): `text` (required), `position`, `spacing`, `align`, `width`, `hidden` and `required` name the clauses; `positions` and `aligns` map their values to `top`/`left`/`right`/`bottom` and `left`/`center`/`right`; `requiredMark` (default ` *`), `defaultPosition` (default `top`) and `defaultSpacing` (default `{ "vertical": 2, "horizontal": 6 }`, pixels) |
 | `uniqueClauses` | Groups of clauses whose values cannot repeat in two controls of the same screen (the dialog and the pages of its folders): `[["DATASET", "FIELD"]]`. Checked in the drawing, in the Problems of the `.rc` and of the `.prg`, and before generating the `.prg` ([Problems found while you draw](#problems-found-while-you-draw)) |
 | `clauseSuggestions` | Values suggested for a clause in every component, by its name: `{ "DATASET": { "nonVisual": true } }` suggests the non-visual components of the tray; `{ "FIELD": { "from": "DATASET", "values": ["KEY", "FIELDS"] } }` suggests the values of `KEY` and `FIELDS` of the component chosen in `DATASET` |
@@ -807,7 +807,7 @@ A library without `generateFrom` lists every component:
 | `skeleton` | `false` leaves the component out of the code (labels, for example) |
 | `includes`, `setup` | `#include` lines the component needs besides those of its library (`["dtpicker.ch"]`, also added to a `.prg` made before), and lines written once before the dialog is created (`["LoadLibrary( \"riched20.dll\" )"]`) |
 | `varOptional`, `varNotNeededWith` | The command accepts the control without its variable (generated from `[<oX>]` alone in the `.ch`): emptying **Variable** leaves it out. With `varNotNeededWith` (`["DATASET"]`) filled, it is out unless a name is typed |
-| `entryPoint` | A non-visual component that opens the screen ([A search that opens the screen](#a-search-that-opens-the-screen-entry-point)): `when` (clause values that turn it on, as in `requiredWhen`), `parameters` of the function of the screen (`nAcao, hDados`; the first one NIL opens the component), `activate` (`ACTIVATE PESQUISAF2 {var}`), `fill` (empty clauses of the component: `{ "FORM": "{function}( nAcao, hDados )" }`) and `dialog` (empty clauses of the dialog: `{ "MODE": "nAcao", "DATASET": "{DATASET}" }`). `{function}` is the function of the screen; `{CLAUSE}` a clause of the component (a value that needs an empty one is left out) |
+| `entryPoint` | A non-visual component that opens the screen ([A search that opens the screen](#a-search-that-opens-the-screen-entry-point)): `when` (clause values that turn it on, as in `requiredWhen`), `parameters` of the function of the screen (`nAcao, hDados`; the first one NIL opens the component), `activate` (`ACTIVATE TELALISTAGEM {var}`), `fill` (empty clauses of the component: `{ "FORM": "{function}( nAcao, hDados )" }`) and `dialog` (empty clauses of the dialog: `{ "MODE": "nAcao", "DATASET": "{DATASET}" }`). `{function}` is the function of the screen; `{CLAUSE}` a clause of the component (a value that needs an empty one is left out) |
 
 | Placeholder | Becomes |
 | :---------- | :------ |
@@ -826,7 +826,7 @@ A library without `generateFrom` lists every component:
 | `values` | Suggested values (any text is still accepted) |
 | `required`, `emptyValue` | Required by the command (`*`); the value written while it is empty |
 | `notNeededWith` | Needed by the command unless all these clauses have a value; left empty, it gets `emptyValue`. For a control bound to a dataset: `VAR` with `"kind": "raw"`, `"emptyValue": "{value}"` and `"notNeededWith": ["DATASET", "FIELD"]` declares a variable only when the control is not bound (and keeps the one typed in `VAR`), so the value is read from the dataset by the name of the column |
-| `requiredWhen` | Required while other clauses have these values (`*` in the panel and a problem of the screen while empty): `{ "ACTIONS": "ExecutaAcaoRetornoPesquisaF2" }`; for a list clause, the item is in the list |
+| `requiredWhen` | Required while other clauses have these values (`*` in the panel and a problem of the screen while empty): `{ "ACTIONS": "fAcaoDaTelaListagem" }`; for a list clause, the item is in the list |
 | `requiredWithout` | Required while all these clauses are empty (`*` and a problem of the screen): `TABLE` of a search with `["DATASET"]` |
 | `ordered` | A `list` clause edited as an ordered list: add from `values` (**Add...**) or typed, move up/down, remove. Written as the items separated by commas, in order |
 | `description` | Help shown over the name of the clause |

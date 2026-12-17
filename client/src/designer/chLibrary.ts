@@ -39,7 +39,7 @@ const KNOWN_CLASSES: Record<
   tscrollbar: { className: "ScrollBar", style: "WS_CHILD | WS_VISIBLE | SBS_VERT", width: 10, height: 60, icon: "arrow-both" },
 };
 
-/** Prefix of the variable for a command: GET → oGet, CSBUTTON → oBtn. */
+/** Prefix of the variable for a command: GET → oGet, EXBUTTON → oBtn. */
 function varPrefixFor(command: string, windowsClass: string): string {
   const byClass: Record<string, string> = {
     edit: "oGet",

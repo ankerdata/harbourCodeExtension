@@ -6,12 +6,12 @@
  * The part written by the designer is between two marks, so it can be
  * written again when the screen changes; the code around it is the user's:
  *
- *     FUNCTION CRD_0771()
+ *     FUNCTION TELA_CADASTRO()
  *
- *         // designer:begin CRD_0771
+ *         // designer:begin TELA_CADASTRO
  *         LOCAL oDlg
  *         ...
- *         REDEFINE CSGET ... ID 101 OF oDlg
+ *         REDEFINE EXGET ... ID 101 OF oDlg
  *         // designer:end
  *
  *         ACTIVATE DIALOG oDlg CENTERED
@@ -122,7 +122,7 @@ function setupLines(dialog: RcDialog, libraries: DesignerLibrary[], allDialogs: 
 
 /**
  * Component of the dialog itself: the one chosen in the designer, or the
- * `default` dialog component of the libraries (CSDIALOG), or none (DIALOG).
+ * `default` dialog component of the libraries (EXDIALOG), or none (DIALOG).
  */
 export function dialogComponentOf(
   dialog: RcDialog,

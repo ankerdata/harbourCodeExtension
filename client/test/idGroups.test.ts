@@ -6,10 +6,10 @@ import {
 } from "../src/designer/idGroups";
 
 const groups = normalizeIdGroups([
-  { name: "01 Input", start: 101, components: ["CSGET", "GET", "CHECKBOX"], classes: ["Edit", "ComboBox"] },
+  { name: "01 Input", start: 101, components: ["EXGET", "GET", "CHECKBOX"], classes: ["Edit", "ComboBox"] },
   { name: "02 Lists", follows: "01 Input", components: ["XBROWSE"] },
-  { name: "03 Static", start: 1001, components: ["GROUP", "CSFOLDER"] },
-  { name: "04 Buttons", start: 501, components: ["CSBTNBMP"], classes: ["Button"] },
+  { name: "03 Static", start: 1001, components: ["GROUP", "EXFOLDER"] },
+  { name: "04 Buttons", start: 501, components: ["EXBTNBMP"], classes: ["Button"] },
   { name: "05 Labels", start: 4001, classes: ["Static"] },
 ]);
 
@@ -20,7 +20,7 @@ describe("normalizeIdGroups", () => {
   });
 
   it("lower-cases components and classes", () => {
-    expect(groups[0].components).toEqual(["csget", "get", "checkbox"]);
+    expect(groups[0].components).toEqual(["exget", "get", "checkbox"]);
     expect(groups[0].classes).toEqual(["edit", "combobox"]);
   });
 
@@ -74,7 +74,7 @@ describe("idNumbering", () => {
 
 describe("idGroupIndex", () => {
   it("prefers the idGroup of the library component", () => {
-    expect(idGroupIndex(groups, { component: "CSGET", idGroup: "04 buttons", className: "Edit" })).toBe(3);
+    expect(idGroupIndex(groups, { component: "EXGET", idGroup: "04 buttons", className: "Edit" })).toBe(3);
   });
 
   it("then the component listed by name, then the window class", () => {
@@ -89,41 +89,41 @@ describe("idGroupIndex", () => {
   });
 
   it("ignores an idGroup that names no group", () => {
-    expect(idGroupIndex(groups, { component: "CSGET", idGroup: "nope" })).toBe(0);
+    expect(idGroupIndex(groups, { component: "EXGET", idGroup: "nope" })).toBe(0);
   });
 });
 
 describe("nextControlId", () => {
-  const get = (id: string) => ({ id, component: "CSGET", className: "Edit" });
-  const button = (id: string) => ({ id, component: "CSBTNBMP", className: "Button" });
+  const get = (id: string) => ({ id, component: "EXGET", className: "Edit" });
+  const button = (id: string) => ({ id, component: "EXBTNBMP", className: "Button" });
 
   it("starts each group at its own start", () => {
-    expect(nextControlId(groups, { component: "CSGET", className: "Edit" }, [])).toBe("101");
-    expect(nextControlId(groups, { component: "CSBTNBMP", className: "Button" }, [])).toBe("501");
+    expect(nextControlId(groups, { component: "EXGET", className: "Edit" }, [])).toBe("101");
+    expect(nextControlId(groups, { component: "EXBTNBMP", className: "Button" }, [])).toBe("501");
     expect(nextControlId(groups, { component: "GROUP", className: "Button" }, [])).toBe("1001");
     expect(nextControlId(groups, { className: "Static" }, [])).toBe("4001");
   });
 
   it("continues after the highest id of the group, whatever the others", () => {
     const scope = [get("101"), get("129"), button("501"), button("510"), { id: "1001", component: "GROUP", className: "Button" }];
-    expect(nextControlId(groups, { component: "CSGET", className: "Edit" }, scope)).toBe("130");
-    expect(nextControlId(groups, { component: "CSBTNBMP", className: "Button" }, scope)).toBe("511");
-    expect(nextControlId(groups, { component: "CSFOLDER", className: "TFolderex" }, scope)).toBe("1002");
+    expect(nextControlId(groups, { component: "EXGET", className: "Edit" }, scope)).toBe("130");
+    expect(nextControlId(groups, { component: "EXBTNBMP", className: "Button" }, scope)).toBe("511");
+    expect(nextControlId(groups, { component: "EXFOLDER", className: "TFolderex" }, scope)).toBe("1002");
   });
 
   it("shares the sequence of the group it follows", () => {
     const scope = [get("101"), get("102")];
     expect(nextControlId(groups, { component: "XBROWSE", className: "TxBrowse" }, scope)).toBe("103");
-    expect(nextControlId(groups, { component: "CSGET", className: "Edit" }, [...scope, { id: "103", component: "XBROWSE" }])).toBe("104");
+    expect(nextControlId(groups, { component: "EXGET", className: "Edit" }, [...scope, { id: "103", component: "XBROWSE" }])).toBe("104");
   });
 
   it("skips an id used by another group", () => {
     const scope = [get("500"), button("501"), button("502")];
-    expect(nextControlId(groups, { component: "CSGET", className: "Edit" }, scope)).toBe("503");
+    expect(nextControlId(groups, { component: "EXGET", className: "Edit" }, scope)).toBe("503");
   });
 
   it("does not count ids that are not plain numbers", () => {
-    expect(nextControlId(groups, { component: "CSGET", className: "Edit" }, [get("IDOK"), get("-1"), get("0105")])).toBe("101");
+    expect(nextControlId(groups, { component: "EXGET", className: "Edit" }, [get("IDOK"), get("-1"), get("0105")])).toBe("101");
   });
 
   it("keeps the first rule without groups: labels from 4001, the rest from 101", () => {

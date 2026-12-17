@@ -18,7 +18,7 @@ export interface ComponentProperty {
    * value: any text; expression: code (blocks, calls); logical: .T. / .F.;
    * flag: the word alone, on or off; list: values separated by commas;
    * choice: one of `values`, written alone (`LEFT`); raw: the value written
-   * alone, without the clause name (the variable of `REDEFINE CSGET cNome`);
+   * alone, without the clause name (the variable of `REDEFINE EXGET cNome`);
    * text: a string, typed without quotes (`clientes` is written
    * `'clientes'`); textList: strings separated by commas (`id, nome` is
    * written `'id', 'nome'`); textArray: the same in an array
@@ -60,7 +60,7 @@ export interface ComponentProperty {
   notNeededWith?: string[];
   /**
    * the clause is needed while other clauses have these values: `{ "ACTIONS":
-   * "ExecutaAcaoRetornoPesquisaF2" }` (a list clause needs the item in its list).
+   * "fAcaoDaTelaListagem" }` (a list clause needs the item in its list).
    * Marked with `*` and checked as a problem of the screen while empty
    */
   requiredWhen?: Record<string, string>;
@@ -145,7 +145,7 @@ export interface DesignerComponent {
    */
   entryPoint?: EntryPoint;
   /**
-   * the command accepts the control without its variable (`REDEFINE CSBTNBMP
+   * the command accepts the control without its variable (`REDEFINE EXBTNBMP
    * [<oBtn>]`): emptying the Variable field of the panel leaves it out
    */
   varOptional?: boolean;
@@ -226,7 +226,7 @@ export interface DesignerComponent {
   /**
    * with `createIn: "function"`, name of the function that creates the
    * component; `{name}` is the variable without its prefix
-   * (`oDsCliente` → `Cliente`). Default: `Create{name}`
+   * (`oDsCadastro` → `Cliente`). Default: `Create{name}`
    */
   functionName?: string;
   /**
@@ -236,7 +236,7 @@ export interface DesignerComponent {
    */
   image?: string;
   /**
-   * the component is the dialog itself (DEFINE CSDIALOG): it is chosen in the
+   * the component is the dialog itself (DEFINE EXDIALOG): it is chosen in the
    * properties of the dialog, and `define` / `activate` open the screen
    */
   dialog?: boolean;
@@ -257,7 +257,7 @@ export interface DesignerComponent {
   /** values of the properties of a control just dropped on the screen */
   defaults?: Record<string, string>;
   /**
-   * component made of more than one control of the `.rc` (CSPERIODO: the
+   * component made of more than one control of the `.rc` (EXPERIODO: the
    * start and the end dates). Dropping it creates one control per part; the
    * REDEFINE is written once, with `{id1}`, `{id2}`... and `{value1}`,
    * `{value2}`... (the value variable of each part: `valuePrefix` + `name`)
@@ -296,7 +296,7 @@ export interface DesignerLibrary {
   exclude?: string[];
   /**
    * `#include` the `.prg` of a screen needs for these components (e.g.
-   * `cs.ch`); when no library used by the screen has one, `fivewin.ch`
+   * `ex.ch`); when no library used by the screen has one, `fivewin.ch`
    */
   includes?: string[];
   /**
@@ -764,7 +764,7 @@ export function componentOf(
 
 /**
  * Variable name for a control: the prefix of the component plus its text
- * (`&Salvar` → `oBtnSalvar`), or plus its id when it has no text.
+ * (`&Salvar` → `oBtnSave`), or plus its id when it has no text.
  */
 export function variableName(
   control: RcControl,
@@ -805,7 +805,7 @@ export function controlVarName(control: RcControl, component: DesignerComponent 
  * controls of the pages of the folders may repeat ids and texts of other
  * pages (two `GET` with ID 101, two buttons "Salvar"), and a `LOCAL` declared
  * twice does not compile (E0003). The first control keeps the usual name and
- * the next ones get a number (`c101`, `c101_2`; `oBtnSalvar`, `oBtnSalvar2`).
+ * the next ones get a number (`c101`, `c101_2`; `oBtnSave`, `oBtnSave2`).
  * Harbour does not tell upper from lower case, so neither does this.
  */
 export class ScreenNames {
@@ -870,7 +870,7 @@ export interface EntryPoint {
   when: Record<string, string>;
   /** parameters of the function of the screen: `nAcao, hDados` */
   parameters: string;
-  /** line that activates the component when the first parameter is NIL: `ACTIVATE PESQUISAF2 {var}` */
+  /** line that activates the component when the first parameter is NIL: `ACTIVATE TELALISTAGEM {var}` */
   activate: string;
   /** empty clauses of the component filled: `{ "FORM": "{function}( nAcao, hDados )" }` */
   fill?: Record<string, string>;
@@ -1171,7 +1171,7 @@ export function skeletonOf(
   const vars: string[] = [];
   const values: string[] = [];
   const lines: string[] = [];
-  // variables typed in raw clauses (REDEFINE CSGET cNome) are the user's: the
+  // variables typed in raw clauses (REDEFINE EXGET cNome) are the user's: the
   // generated names do not take them
   for (const group of groups)
     for (const control of group.controls) {
@@ -1210,7 +1210,7 @@ export function skeletonOf(
       const usesValue =
         component.redefine?.includes("{value}") || clauseList(control, component).some((v) => v.includes("{value}"));
       if (usesValue) values.push(`LOCAL ${names.valueOf(control, component)}${init}`);
-      // a variable written in a raw clause (REDEFINE CSGET cNome) is declared too
+      // a variable written in a raw clause (REDEFINE EXGET cNome) is declared too
       for (const p of component.properties ?? []) {
         const v = (control.props?.[p.name] ?? "").trim();
         if (p.kind === "raw" && /^[A-Za-z_]\w*$/.test(v)) {
@@ -1234,7 +1234,7 @@ export function skeletonOf(
   return result.concat(lines);
 }
 
-/** Variable without the prefix of the component: `oDsCliente` → `Cliente`. */
+/** Variable without the prefix of the component: `oDsCadastro` → `Cliente`. */
 function nameOf(variable: string, component: DesignerComponent | undefined): string {
   const prefix = component?.varPrefix;
   if (prefix && variable.toLowerCase().startsWith(prefix.toLowerCase()) && variable.length > prefix.length)
@@ -1255,13 +1255,13 @@ export function functionNameOf(
  *
  *     STATIC FUNCTION CriaDataSetCliente()
  *
- *         LOCAL oDsCliente
+ *         LOCAL oDsCadastro
  *
- *         DEFINE CSDATASET oDsCliente ;
+ *         DEFINE EXDATASET oDsCadastro ;
  *             TABLE 'clientes' ;
  *             KEY 'id'
  *
- *     RETURN oDsCliente
+ *     RETURN oDsCadastro
  */
 export function nonVisualFunction(
   item: RcControl,
@@ -1282,7 +1282,7 @@ export function nonVisualFunction(
 /**
  * The command that creates a non-visual component, one clause per line:
  *
- *     DEFINE CSDATASET oDsCliente ;
+ *     DEFINE EXDATASET oDsCadastro ;
  *         TABLE 'clientes' ;
  *         KEY 'id'
  */

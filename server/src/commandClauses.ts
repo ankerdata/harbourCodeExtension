@@ -1,5 +1,5 @@
 // Clauses of the commands of the includes (`#xcommand` / `#command`), for
-// the completion: inside `REDEFINE CSGET ...` the optional clauses of that
+// the completion: inside `REDEFINE EXGET ...` the optional clauses of that
 // command (`MAX_LENGTH`, `VALID`, `READONLY`...) are offered.
 //
 // Works with the rules of any library: the clauses come from the optional
@@ -15,7 +15,7 @@ export interface CommandClause {
 
 /** The clauses of the rules of one command. */
 export interface CommandRule {
-  /** the command as written by the user: `REDEFINE CSGET`, `@ ... CSGET` */
+  /** the command as written by the user: `REDEFINE EXGET`, `@ ... EXGET` */
   name: string;
   /** finds the start of a statement of this command */
   head: RegExp;
@@ -94,7 +94,7 @@ function clauseOf(group: string): CommandClause | undefined {
 
 /**
  * Regular expression of the start of a statement of the command: its first
- * two words, with the values between them (`@ <nRow>, <nCol> CSGET` →
+ * two words, with the values between them (`@ <nRow>, <nCol> EXGET` →
  * `^\s*@.*?\bCSGET\b`).
  */
 function headOf(required: string): { name: string; head: RegExp } | undefined {
