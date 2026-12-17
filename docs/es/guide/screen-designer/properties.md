@@ -19,11 +19,11 @@ qué acepta:
 
 | Se muestra | Cómo rellenarla | Ejemplo escrito | Escrito en el `.prg` |
 | :--------- | :-------------- | :-------------- | :------------------- |
-| *texto* | Escribe el texto **sin comillas** | `unico.cd_cliente` | `TABLE 'unico.cd_cliente'` |
-| *textos, separados por comas* | Textos sin comillas, separados por comas | `agencia, cuenta` | `KEY 'agencia', 'cuenta'` |
+| *texto* | Escribe el texto **sin comillas** | `schema.tabela_cadastro` | `TABLE 'schema.tabela_cadastro'` |
+| *textos, separados por comas* | Textos sin comillas, separados por comas | `empresa, codigo` | `KEY 'empresa', 'codigo'` |
 | *número* | Un número o una constante | `BTN_TYPE_SAVE` | `TYPE BTN_TYPE_SAVE` |
 | *.T. / .F.* | Elige en la lista | `.T.` | `REQUIRED .T.` |
-| *objeto (variable)* | El nombre de una variable | `oDsCliente` | `DATASET oDsCliente` |
+| *objeto (variable)* | El nombre de una variable | `oDsCadastro` | `DATASET oDsCadastro` |
 | *bloque de código o expresión* | Código, como lo escribirías en el comando | `ValidaCuenta()` | `VALID ValidaCuenta()` |
 | una casilla | Márcala para escribir la palabra | ☑ `FLAT` | `FLAT` |
 | una lista de palabras | Elige una | `TOP` | `TOP` |
@@ -42,12 +42,12 @@ usarlo. Al vaciarla:
 
 | Componente | Variable vacía |
 | :--------- | :------------- |
-| El comando lo acepta sin variable (`REDEFINE CSBTNBMP [<oBtn>]`: `varOptional`, leído del `.ch`) | Sin variable: `REDEFINE CSBTNBMP TYPE BTN_TYPE_EXIT ID 510 OF oDlg`. El campo muestra el nombre automático como sugerencia; escríbelo para recuperar la variable |
+| El comando lo acepta sin variable (`REDEFINE EXBTNBMP [<oBtn>]`: `varOptional`, leído del `.ch`) | Sin variable: `REDEFINE EXBTNBMP TYPE BTN_TYPE_EXIT ID 510 OF oDlg`. El campo muestra el nombre automático como sugerencia; escríbelo para recuperar la variable |
 | ... y ligado por las cláusulas de `varNotNeededWith` (un botón con `DATASET`) | Ya sin variable: el campo empieza vacío, y solo un nombre escrito crea una |
 | La variable es obligatoria (una carpeta, cuyas páginas son `oFld1001:Aba( 1 )`) | Vuelve al nombre automático; un nombre escrito se usa en todas partes, páginas incluidas |
 
 Los valores se guardan en el `.rc`, en un comentario después del control
-(`// component: CSGET {"FIELD":"nombre"}`), que el compilador de recursos ignora.
+(`// component: EXGET {"FIELD":"nombre"}`), que el compilador de recursos ignora.
 
 ## Pestañas (carpetas)
 
@@ -78,17 +78,17 @@ reciben el siguiente libre.
 
 Los textos de las pestañas también están en la cláusula `PROMPT`, donde se pueden escribir separados por
 comas. Cada página es un diálogo hijo del mismo `.rc`, con el nombre de `DIALOGS` o, por defecto, el nombre
-del diálogo + A, B, C... (`CRD_0001A`, `CRD_0001B`). En el código, los controles de cada página van en un
+del diálogo + A, B, C... (`TELA_CADASTROA`, `TELA_CADASTROB`). En el código, los controles de cada página van en un
 grupo (`// Tab 2 - Dirección`) con `OF oFld:aDialogs[ 2 ]` (o el `pageExpression` del componente). Una
 carpeta también se puede soltar dentro de una pestaña: sus páginas reciben el nombre de esa página
-(`CRD_0001BA`). Las variables del código son únicas en toda la pantalla (`c101`, `c101_2`).
+(`TELA_CADASTROBA`). Las variables del código son únicas en toda la pantalla (`c101`, `c101_2`).
 
 ## Datasets y otros componentes sin ventana
 
-Los componentes sin ventana (un `CSDATASET`, una ventana de búsqueda) van a la **bandeja** debajo del diálogo:
+Los componentes sin ventana (un `EXDATASET`, una ventana de búsqueda) van a la **bandeja** debajo del diálogo:
 
 1. Arrastra el componente a la bandeja.
-2. Haz clic en él en la bandeja y rellena su nombre (`oDsCliente`) y sus cláusulas (`TABLE`, `KEY`, `FIELDS`...).
+2. Haz clic en él en la bandeja y rellena su nombre (`oDsCadastro`) y sus cláusulas (`TABLE`, `KEY`, `FIELDS`...).
 3. En los controles, escribe su nombre en la cláusula que lo recibe (`DATASET`). Con `clauseSuggestions`,
    ese campo sugiere los componentes de la bandeja, y otra cláusula puede sugerir sus columnas.
 
@@ -98,58 +98,58 @@ El código lo declara con las demás líneas `LOCAL` y lo crea justo después, a
 
 ```harbour
 LOCAL oDlg
-LOCAL oDsCliente
+LOCAL oDsCadastro
 
-DEFINE CSDATASET oDsCliente ;
+DEFINE EXDATASET oDsCadastro ;
     TABLE 'clientes' ;
     KEY 'codigo'
 
-DEFINE DIALOG oDlg RESOURCE "CRD_0771" TITLE "Clientes"
+DEFINE DIALOG oDlg RESOURCE "TELA_CADASTRO" TITLE "Clientes"
 ```
 
-Se guardan en el `.rc` como comentarios dentro del diálogo (`// nonvisual: CSDATASET oDsCliente {...}`).
+Se guardan en el `.rc` como comentarios dentro del diálogo (`// nonvisual: EXDATASET oDsCadastro {...}`).
 
 ## El componente que abre la pantalla
 
 Sin nada seleccionado, las propiedades del diálogo tienen **Screen component**: `DIALOG` de FiveWin, o un
-componente de diálogo de tus bibliotecas (como `CSDIALOG`), con sus cláusulas (`TITLE`, `MODE`...).
+componente de diálogo de tus bibliotecas (como `EXDIALOG`), con sus cláusulas (`TITLE`, `MODE`...).
 **Automatic** usa el componente de diálogo marcado con `"default": true`, o `DIALOG` si no hay ninguno. El
 código usa su `DEFINE` y su `ACTIVATE`:
 
 ```harbour
-DEFINE CSDIALOG oDlg RESOURCE "CRD_0771" TITLE 'Clientes' MODE nAccion
+DEFINE EXDIALOG oDlg RESOURCE "TELA_CADASTRO" TITLE 'Clientes' MODE nAccion
 ...
-ACTIVATE CSDIALOG oDlg CENTERED
+ACTIVATE EXDIALOG oDlg CENTERED
 ```
 
 ## Una búsqueda que abre la pantalla (punto de entrada)
 
 Un componente sin ventana puede ser la **entrada** de la pantalla: una búsqueda cuyos botones (Nuevo,
 Editar, Borrar, Ver) abren el registro en esta misma pantalla. Una biblioteca lo activa con `entryPoint`
-(consulta la [referencia](./libraries#reference-the-library-file)). Con `PESQUISAF2`, por ejemplo:
+(consulta la [referencia](./libraries#reference-the-library-file)). Con `TELALISTAGEM`, por ejemplo:
 
 1. Suelta la búsqueda en la bandeja y rellena `TABLE`, `COLUMNS`, `HEADERS` y `KEY`.
-2. En **ACTIONS**, elige `ExecutaAcaoRetornoPesquisaF2` en **Add...**.
+2. En **ACTIONS**, elige `fAcaoDaTelaListagem` en **Add...**.
 3. Rellena `DATASET` con el dataset de la pantalla. `KEY` y `DATASET` pasan a ser obligatorias (`*`).
 4. **Generate / update .prg**. La función de la pantalla recibe los parámetros del punto de entrada; llamada
    sin ellos, abre la búsqueda:
 
 ```harbour
-FUNCTION CRD_0001( nAcao, hDados )
+FUNCTION TELA_CADASTRO( nAcao, hDados )
     ...
-    DEFINE PESQUISAF2 oPesqAgencia ;
+    DEFINE TELALISTAGEM oTelaListagem ;
         ...
         KEY 'sql_rowid' ;
-        ACTIONS ExecutaAcaoRetornoPesquisaF2 ;
-        DATASET oDsAgencia ;
-        FORM CRD_0001( nAcao, hDados )
+        ACTIONS fAcaoDaTelaListagem ;
+        DATASET oDsCadastro ;
+        FORM TELA_CADASTRO( nAcao, hDados )
 
     IF nAcao == NIL
-        ACTIVATE PESQUISAF2 oPesqAgencia
+        ACTIVATE TELALISTAGEM oTelaListagem
         RETURN NIL
     ENDIF
 
-    DEFINE CSDIALOG oDlg RESOURCE "crd_0001" TITLE 'Agencias' MODE nAcao DATASET oDsAgencia RECORD hDados
+    DEFINE EXDIALOG oDlg RESOURCE "tela_cadastro" TITLE 'Registros' MODE nAcao DATASET oDsCadastro RECORD hDados
     ...
 ```
 
@@ -157,7 +157,7 @@ FUNCTION CRD_0001( nAcao, hDados )
 
 Algunos componentes usan más de un control del `.rc` (un período: fecha inicial y fecha final). Soltar uno
 crea todos sus controles; hacer clic en cualquiera muestra las cláusulas del componente, y el código tiene
-una sola línea: `REDEFINE CSPERIODO oPer101 VAR dInicio, dFin ID 101, 102 OF oDlg`.
+una sola línea: `REDEFINE EXPERIODO oPer101 VAR dInicio, dFin ID 101, 102 OF oDlg`.
 
 ## Etiquetas dibujadas con el control
 

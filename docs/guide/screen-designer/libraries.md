@@ -15,7 +15,7 @@ The easiest way is to let the extension build the library from your `.ch` files:
 
    ```json
    {
-     "harbour.designer.libraries": ["source\\components\\cs-components.harbour-designer.json"]
+     "harbour.designer.libraries": ["source\\components\\ex-components.harbour-designer.json"]
    }
    ```
 
@@ -55,22 +55,22 @@ generated one:
 
 ```json
 {
-  "name": "CS components",
+  "name": "EX components",
   "generateFrom": ["source\\components\\includes\\*.ch"],
   "classPaths": ["source\\components\\classes"],
-  "includes": ["cs.ch"],
-  "exclude": ["CSOLDBUTTON"],
+  "includes": ["ex.ch"],
+  "exclude": ["EXOLDBUTTON"],
   "components": [
     {
-      "name": "CSBUTTON",
-      "label": "Button (CSBUTTON)",
+      "name": "EXBUTTON",
+      "label": "Button (EXBUTTON)",
       "width": 70,
       "height": 20,
       "properties": [
         { "name": "TYPE" },
         { "name": "DATASET", "description": "Dataset saved by the button" },
         { "name": "COLOR", "hidden": true },
-        { "name": "FILTER", "excludeValues": ["CSBROWSE_FILTER_LENGTH"] }
+        { "name": "FILTER", "excludeValues": ["EXBROWSE_FILTER_LENGTH"] }
       ]
     }
   ]
@@ -119,7 +119,7 @@ A library without `generateFrom` lists every component:
 | `generateFrom` | `.ch` files (`*` allowed in the file name) whose rules become components |
 | `classPaths` | Folders with the classes of the components (default: the whole workspace) |
 | `exclude` | Generated components to leave out |
-| `includes` | `#include` lines of the `.prg` of a screen (`["cs.ch"]`); default `fivewin.ch` |
+| `includes` | `#include` lines of the `.prg` of a screen (`["ex.ch"]`); default `fivewin.ch` |
 | `attachedLabel` (in a component) | The label the component creates next to its control, drawn by the designer ([Labels drawn with the control](./properties#labels-drawn-with-the-control)): `text` (required), `position`, `spacing`, `align`, `width`, `hidden` and `required` name the clauses; `positions` and `aligns` map their values to `top`/`left`/`right`/`bottom` and `left`/`center`/`right`; `requiredMark` (default ` *`), `defaultPosition` (default `top`) and `defaultSpacing` (default `{ "vertical": 2, "horizontal": 6 }`, pixels) |
 | `uniqueClauses` | Groups of clauses whose values cannot repeat in two controls of the same screen (the dialog and the pages of its folders): `[["DATASET", "FIELD"]]`. Checked in the drawing, in the Problems of the `.rc` and of the `.prg`, and before generating the `.prg` ([Problems found while you draw](./code#problems-found-while-you-draw)) |
 | `clauseSuggestions` | Values suggested for a clause in every component, by its name: `{ "DATASET": { "nonVisual": true } }` suggests the non-visual components of the tray; `{ "FIELD": { "from": "DATASET", "values": ["KEY", "FIELDS"] } }` suggests the values of `KEY` and `FIELDS` of the component chosen in `DATASET` |
@@ -145,7 +145,7 @@ A library without `generateFrom` lists every component:
 | `skeleton` | `false` leaves the component out of the code (labels, for example) |
 | `includes`, `setup` | `#include` lines the component needs besides those of its library (`["dtpicker.ch"]`, also added to a `.prg` made before), and lines written once before the dialog is created (`["LoadLibrary( \"riched20.dll\" )"]`) |
 | `varOptional`, `varNotNeededWith` | The command accepts the control without its variable (generated from `[<oX>]` alone in the `.ch`): emptying **Variable** leaves it out. With `varNotNeededWith` (`["DATASET"]`) filled, it is out unless a name is typed |
-| `entryPoint` | A non-visual component that opens the screen ([A search that opens the screen](./properties#a-search-that-opens-the-screen-entry-point)): `when` (clause values that turn it on, as in `requiredWhen`), `parameters` of the function of the screen (`nAcao, hDados`; the first one NIL opens the component), `activate` (`ACTIVATE PESQUISAF2 {var}`), `fill` (empty clauses of the component: `{ "FORM": "{function}( nAcao, hDados )" }`) and `dialog` (empty clauses of the dialog: `{ "MODE": "nAcao", "DATASET": "{DATASET}" }`). `{function}` is the function of the screen; `{CLAUSE}` a clause of the component (a value that needs an empty one is left out) |
+| `entryPoint` | A non-visual component that opens the screen ([A search that opens the screen](./properties#a-search-that-opens-the-screen-entry-point)): `when` (clause values that turn it on, as in `requiredWhen`), `parameters` of the function of the screen (`nAcao, hDados`; the first one NIL opens the component), `activate` (`ACTIVATE TELALISTAGEM {var}`), `fill` (empty clauses of the component: `{ "FORM": "{function}( nAcao, hDados )" }`) and `dialog` (empty clauses of the dialog: `{ "MODE": "nAcao", "DATASET": "{DATASET}" }`). `{function}` is the function of the screen; `{CLAUSE}` a clause of the component (a value that needs an empty one is left out) |
 
 | Placeholder | Becomes |
 | :---------- | :------ |
@@ -164,7 +164,7 @@ A library without `generateFrom` lists every component:
 | `values` | Suggested values (any text is still accepted) |
 | `required`, `emptyValue` | Required by the command (`*`); the value written while it is empty |
 | `notNeededWith` | Needed by the command unless all these clauses have a value; left empty, it gets `emptyValue`. For a control bound to a dataset: `VAR` with `"kind": "raw"`, `"emptyValue": "{value}"` and `"notNeededWith": ["DATASET", "FIELD"]` declares a variable only when the control is not bound (and keeps the one typed in `VAR`), so the value is read from the dataset by the name of the column |
-| `requiredWhen` | Required while other clauses have these values (`*` in the panel and a problem of the screen while empty): `{ "ACTIONS": "ExecutaAcaoRetornoPesquisaF2" }`; for a list clause, the item is in the list |
+| `requiredWhen` | Required while other clauses have these values (`*` in the panel and a problem of the screen while empty): `{ "ACTIONS": "fAcaoDaTelaListagem" }`; for a list clause, the item is in the list |
 | `requiredWithout` | Required while all these clauses are empty (`*` and a problem of the screen): `TABLE` of a search with `["DATASET"]` |
 | `ordered` | A `list` clause edited as an ordered list: add from `values` (**Add...**) or typed, move up/down, remove. Written as the items separated by commas, in order |
 | `description` | Help shown over the name of the clause |

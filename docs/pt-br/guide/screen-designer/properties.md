@@ -19,11 +19,11 @@ que ela aceita:
 
 | Aparece | Como preencher | Exemplo digitado | Escrito no `.prg` |
 | :------ | :------------- | :--------------- | :---------------- |
-| *texto* | Digite o texto **sem aspas** | `unico.cd_cliente` | `TABLE 'unico.cd_cliente'` |
-| *textos, separados por vírgula* | Textos sem aspas, separados por vírgula | `agencia, conta` | `KEY 'agencia', 'conta'` |
+| *texto* | Digite o texto **sem aspas** | `schema.tabela_cadastro` | `TABLE 'schema.tabela_cadastro'` |
+| *textos, separados por vírgula* | Textos sem aspas, separados por vírgula | `empresa, codigo` | `KEY 'empresa', 'codigo'` |
 | *número* | Um número ou uma constante | `BTN_TYPE_SAVE` | `TYPE BTN_TYPE_SAVE` |
 | *.T. / .F.* | Escolha na lista | `.T.` | `REQUIRED .T.` |
-| *objeto (variável)* | O nome de uma variável | `oDsCliente` | `DATASET oDsCliente` |
+| *objeto (variável)* | O nome de uma variável | `oDsCadastro` | `DATASET oDsCadastro` |
 | *bloco de código ou expressão* | Código, como você escreveria no comando | `ValidaConta()` | `VALID ValidaConta()` |
 | uma caixa de marcar | Marque para escrever a palavra | ☑ `FLAT` | `FLAT` |
 | uma lista de palavras | Escolha uma | `TOP` | `TOP` |
@@ -37,16 +37,16 @@ que ela aceita:
   bandeja e as colunas deles, quando a biblioteca diz (`clauseSuggestions`). Dá para digitar qualquer valor.
 - Uma cláusula vazia não é escrita.
 
-**Variável** é o nome do controle no código (`oBtnSalvar`, `oFld1001`). Digite outro nome para usá-lo.
+**Variável** é o nome do controle no código (`oBtnSave`, `oFld1001`). Digite outro nome para usá-lo.
 Ao apagá-la:
 
 | Componente | Variável vazia |
 | :--------- | :------------- |
-| O comando aceita sem variável (`REDEFINE CSBTNBMP [<oBtn>]`: `varOptional`, lido do `.ch`) | Sem variável: `REDEFINE CSBTNBMP TYPE BTN_TYPE_EXIT ID 510 OF oDlg`. O campo mostra o nome automático como dica; digite-o para ter a variável de volta |
+| O comando aceita sem variável (`REDEFINE EXBTNBMP [<oBtn>]`: `varOptional`, lido do `.ch`) | Sem variável: `REDEFINE EXBTNBMP TYPE BTN_TYPE_EXIT ID 510 OF oDlg`. O campo mostra o nome automático como dica; digite-o para ter a variável de volta |
 | ... e ligado pelas cláusulas de `varNotNeededWith` (um botão com `DATASET`) | Já sem variável: o campo começa vazio, e só um nome digitado cria uma |
 | A variável é obrigatória (uma pasta, cujas páginas são `oFld1001:Aba( 1 )`) | Volta ao nome automático; um nome digitado é usado em todo lugar, páginas incluídas |
 
-Os valores ficam no `.rc`, num comentário depois do controle (`// component: CSGET {"FIELD":"nome"}`),
+Os valores ficam no `.rc`, num comentário depois do controle (`// component: EXGET {"FIELD":"nome"}`),
 que o compilador de recursos ignora.
 
 ## Abas (pastas)
@@ -82,20 +82,20 @@ o próximo livre.
 
 Os textos das abas também ficam na cláusula `PROMPT`, onde dá para digitá-los separados por vírgula
 (`&1-Dados, &2-Endereço, &3-Contatos`). Cada página é um diálogo filho do mesmo `.rc`, com o nome de
-`DIALOGS` ou, por padrão, o nome do diálogo + A, B, C... (`CRD_0001A`, `CRD_0001B`). No código, os
+`DIALOGS` ou, por padrão, o nome do diálogo + A, B, C... (`TELA_CADASTROA`, `TELA_CADASTROB`). No código, os
 controles de cada página vêm num grupo (`// Tab 2 - Endereço`) com `OF oFld:aDialogs[ 2 ]` (ou o
 `pageExpression` do componente, como `OF oFld:Aba( 2 )`).
 
 Uma pasta também pode ser solta dentro de uma aba: as páginas dela recebem o nome da página
-(`CRD_0001BA`, `CRD_0001BB`). Controles de abas diferentes podem ter o mesmo ID; as variáveis do código
+(`TELA_CADASTROBA`, `TELA_CADASTROBB`). Controles de abas diferentes podem ter o mesmo ID; as variáveis do código
 continuam únicas na tela inteira (`c101`, `c101_2`).
 
 ## Datasets e outros componentes sem janela
 
-Componentes sem janela (um `CSDATASET`, uma janela de pesquisa) vão para a **bandeja** embaixo do diálogo:
+Componentes sem janela (um `EXDATASET`, uma janela de pesquisa) vão para a **bandeja** embaixo do diálogo:
 
 1. Arraste o componente para a bandeja.
-2. Clique nele na bandeja e preencha o nome (`oDsCliente`) e as cláusulas (`TABLE`, `KEY`, `FIELDS`...).
+2. Clique nele na bandeja e preencha o nome (`oDsCadastro`) e as cláusulas (`TABLE`, `KEY`, `FIELDS`...).
 3. Nos controles, digite o nome dele na cláusula que o recebe (`DATASET`, por exemplo). Quando a
    biblioteca tem `clauseSuggestions`, esse campo sugere os componentes da bandeja, e outra cláusula pode
    sugerir as colunas deles (`FIELD` sugere a `KEY` e os `FIELDS` do dataset escolhido).
@@ -106,39 +106,39 @@ O código o declara com as outras linhas `LOCAL` e o cria logo depois delas, ant
 
 ```harbour
 LOCAL oDlg
-LOCAL oDsCliente
+LOCAL oDsCadastro
 
-DEFINE CSDATASET oDsCliente ;
+DEFINE EXDATASET oDsCadastro ;
     TABLE 'clientes' ;
     KEY 'codigo'
 
-DEFINE DIALOG oDlg RESOURCE "CRD_0771" TITLE "Clientes"
+DEFINE DIALOG oDlg RESOURCE "TELA_CADASTRO" TITLE "Clientes"
 ```
 
 Eles ficam no `.rc` como comentários dentro do diálogo
-(`// nonvisual: CSDATASET oDsCliente {"TABLE":"clientes"}`).
+(`// nonvisual: EXDATASET oDsCadastro {"TABLE":"clientes"}`).
 
 ## O componente que abre a tela
 
 Sem nada selecionado, as propriedades do diálogo têm **Screen component**: `DIALOG` do FiveWin, ou um
-componente de diálogo das suas bibliotecas (como `CSDIALOG`), com as cláusulas dele (`TITLE`, `MODE`...).
+componente de diálogo das suas bibliotecas (como `EXDIALOG`), com as cláusulas dele (`TITLE`, `MODE`...).
 **Automatic** usa o componente de diálogo das bibliotecas marcado com `"default": true`, ou `DIALOG`
 quando não há nenhum. O código usa o `DEFINE` e o `ACTIVATE` dele:
 
 ```harbour
-DEFINE CSDIALOG oDlg RESOURCE "CRD_0771" TITLE 'Clientes' MODE nAcao
+DEFINE EXDIALOG oDlg RESOURCE "TELA_CADASTRO" TITLE 'Clientes' MODE nAcao
 ...
-ACTIVATE CSDIALOG oDlg CENTERED
+ACTIVATE EXDIALOG oDlg CENTERED
 ```
 
 ## Uma pesquisa que abre a tela (ponto de entrada)
 
 Um componente sem janela pode ser a **entrada** da tela: uma pesquisa cujos botões (Novo, Editar,
 Excluir, Visualizar) abrem o registro nesta mesma tela. Uma biblioteca liga isso com `entryPoint` no
-componente (veja a [referência](./libraries#reference-the-library-file)). Com o `PESQUISAF2`, por exemplo:
+componente (veja a [referência](./libraries#reference-the-library-file)). Com o `TELALISTAGEM`, por exemplo:
 
 1. Solte a pesquisa na bandeja e preencha `TABLE`, `COLUMNS`, `HEADERS` e `KEY`.
-2. Em **ACTIONS**, escolha `ExecutaAcaoRetornoPesquisaF2` em **Add...**. A lista mantém as ações na ordem
+2. Em **ACTIONS**, escolha `fAcaoDaTelaListagem` em **Add...**. A lista mantém as ações na ordem
    em que rodam: **↑** / **↓** mudam a ordem, **×** tira.
 3. Preencha `DATASET` com o dataset da tela. `KEY` e `DATASET` ganham um `*`: com essa ação elas são
    obrigatórias, e o painel Problemas avisa enquanto estiverem vazias.
@@ -146,28 +146,28 @@ componente (veja a [referência](./libraries#reference-the-library-file)). Com o
    criada e, quando a função é chamada sem eles, aberta:
 
 ```harbour
-FUNCTION CRD_0001( nAcao, hDados )
+FUNCTION TELA_CADASTRO( nAcao, hDados )
 
-    // designer:begin crd_0001
+    // designer:begin tela_cadastro
     ...
-    DEFINE PESQUISAF2 oPesqAgencia ;
-        TITLE 'Agências' ;
+    DEFINE TELALISTAGEM oTelaListagem ;
+        TITLE 'Cadastros' ;
         ...
         KEY 'sql_rowid' ;
-        ACTIONS ExecutaAcaoRetornoPesquisaF2 ;
-        DATASET oDsAgencia ;
-        FORM CRD_0001( nAcao, hDados )
+        ACTIONS fAcaoDaTelaListagem ;
+        DATASET oDsCadastro ;
+        FORM TELA_CADASTRO( nAcao, hDados )
 
     IF nAcao == NIL
-        ACTIVATE PESQUISAF2 oPesqAgencia
+        ACTIVATE TELALISTAGEM oTelaListagem
         RETURN NIL
     ENDIF
 
-    DEFINE CSDIALOG oDlg RESOURCE "crd_0001" TITLE 'Agências' MODE nAcao DATASET oDsAgencia RECORD hDados
+    DEFINE EXDIALOG oDlg RESOURCE "tela_cadastro" TITLE 'Cadastros' MODE nAcao DATASET oDsCadastro RECORD hDados
     ...
 ```
 
-- `CRD_0001()` abre a pesquisa; cada botão chama `CRD_0001( nAcao, hDados )` de novo (o `FORM`), que abre
+- `TELA_CADASTRO()` abre a pesquisa; cada botão chama `TELA_CADASTRO( nAcao, hDados )` de novo (o `FORM`), que abre
   a tela naquele modo.
 - Cláusulas vazias são preenchidas pelo ponto de entrada (aqui o `FORM` com a função da tela e o `MODE`,
   `DATASET`, `RECORD` do diálogo). Um valor que você digitar é mantido.
@@ -176,7 +176,7 @@ FUNCTION CRD_0001( nAcao, hDados )
 
 Alguns componentes usam mais de um controle do `.rc` (um período: data inicial e data final). Soltar um
 cria todos os controles dele; clicar em qualquer um mostra as cláusulas do componente, e o código tem uma
-linha só: `REDEFINE CSPERIODO oPer101 VAR dInicial, dFinal ID 101, 102 OF oDlg`.
+linha só: `REDEFINE EXPERIODO oPer101 VAR dInicial, dFinal ID 101, 102 OF oDlg`.
 
 ## Rótulos desenhados com o controle
 

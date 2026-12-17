@@ -13,7 +13,7 @@ controles en orden de tabulación.
 
 [![El .prg generado: entre // designer:begin y // designer:end, las variables, el DEFINE del dataset y del diálogo, y un REDEFINE por control](/images/designer-prg-code.png)](/images/designer-prg-code.png)
 
-- **Qué `.prg`**: el ligado al diálogo (guardado en el `.rc` como `// designer-prg: crd_0771.prg`). Sin
+- **Qué `.prg`**: el ligado al diálogo (guardado en el `.rc` como `// designer-prg: tela_cadastro.prg`). Sin
   enlace, el diseñador busca el `.prg` que tiene `RESOURCE "NOMBRE"` (y pregunta si hay más de uno), o
   pregunta dónde crear uno nuevo.
 - **Más de un `.prg` para la misma pantalla**: cada uno es una línea `// designer-prg:` en el `.rc`. La
@@ -40,19 +40,19 @@ controles en orden de tabulación.
 ```harbour
 FUNCTION Clientes()
 
-    // designer:begin CRD_0771
+    // designer:begin TELA_CADASTRO
     LOCAL oDlg
-    LOCAL oDsCliente
+    LOCAL oDsCadastro
     LOCAL lActivo := .F.
 
-    DEFINE CSDATASET oDsCliente ;
+    DEFINE EXDATASET oDsCadastro ;
         TABLE 'clientes' ;
         KEY 'codigo'
 
-    DEFINE DIALOG oDlg RESOURCE "CRD_0771" TITLE "Clientes"
+    DEFINE DIALOG oDlg RESOURCE "TELA_CADASTRO" TITLE "Clientes"
 
-    REDEFINE CSGET DATASET oDsCliente FIELD 'nombre' ID 101 OF oDlg
-    REDEFINE CSCHECKBOX VAR lActivo ID 102 OF oDlg
+    REDEFINE EXGET DATASET oDsCadastro FIELD 'nombre' ID 101 OF oDlg
+    REDEFINE EXCHECKBOX VAR lActivo ID 102 OF oDlg
     // designer:end
 
     ACTIVATE DIALOG oDlg CENTERED
@@ -101,10 +101,10 @@ están. Lo que el formato del `.rc` no puede guardar va en comentarios, que el c
 
 | Comentario | Guarda |
 | :--------- | :----- |
-| `// component: CSGET {...}` (después de un control) | El componente del control y los valores de sus cláusulas |
-| `// nonvisual: CSDATASET oDsCliente {...}` | Un componente sin ventana de la bandeja |
-| `// designer-dialog: CSDIALOG {...}` | El componente que abre la pantalla y sus cláusulas |
-| `// designer-prg: crd_0771.prg` | Un `.prg` ligado al diálogo (una línea por cada uno) |
+| `// component: EXGET {...}` (después de un control) | El componente del control y los valores de sus cláusulas |
+| `// nonvisual: EXDATASET oDsCadastro {...}` | Un componente sin ventana de la bandeja |
+| `// designer-dialog: EXDIALOG {...}` | El componente que abre la pantalla y sus cláusulas |
+| `// designer-prg: tela_cadastro.prg` | Un `.prg` ligado al diálogo (una línea por cada uno) |
 
 ## Problemas y soluciones
 
