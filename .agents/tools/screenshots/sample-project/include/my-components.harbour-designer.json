@@ -1,0 +1,31 @@
+{
+  "name": "My components",
+  "generateFrom": [
+    "include\\mylib.ch"
+  ],
+  "components": [
+    {
+      "name": "DATASET",
+      "label": "Dataset (DATASET)",
+      "icon": "database"
+    },
+    {
+      "name": "DBGET",
+      "label": "Field of a column (DBGET)",
+      "className": "Edit",
+      "style": "WS_CHILD | WS_VISIBLE | WS_BORDER | WS_TABSTOP | ES_AUTOHSCROLL",
+      "width": 120,
+      "height": 12,
+      "icon": "symbol-field"
+    },
+    {
+      "name": "SAVEBUTTON",
+      "label": "Save button (SAVEBUTTON)",
+      "className": "Button",
+      "style": "WS_CHILD | WS_VISIBLE | WS_TABSTOP",
+      "width": 50,
+      "height": 14,
+      "icon": "save"
+    }
+  ]
+}
