@@ -1,13 +1,14 @@
 {
-  "name": "harbour-ankerdata",
-  "displayName": "Harbour and xHarbour (Ankerdata)",
+  "name": "harbour-xharbour-community",
+  "displayName": "Harbour & xHarbour (Community)",
   "description": "Harbour and xHarbour languages support for visual studio code",
-  "version": "1.5.44",
-  "publisher": "ankerdata",
+  "version": "1.5.3",
+  "publisher": "bruno-ns",
   "icon": "harbourIcon.png",
   "main": "./dist/extension",
   "repository": {
-    "url": "https://github.com/ankerdata/harbourCodeExtension"
+    "type": "git",
+    "url": "https://github.com/bruno-ns/harbour-xharbour-community"
   },
   "activationEvents": [
     "workspaceContains:**/*.prg",
