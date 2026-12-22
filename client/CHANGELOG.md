@@ -1,3 +1,10 @@
+## [1.6.0](https://github.com/bruno-ns/harbour-xharbour-community/compare/v1.5.4...v1.6.0) (2026-12-22)
+
+
+### Features
+
+* consolidate features from the ankerdata fork ([50fa210](https://github.com/bruno-ns/harbour-xharbour-community/commit/50fa210013cddb2f5979ffe27103b1d3c527c5f0))
+
 # Change Log
 All notable changes to the "Harbour and xHarbour" extension will be documented in this file.
 
