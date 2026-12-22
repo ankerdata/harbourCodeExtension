@@ -1,3 +1,10 @@
+## [1.6.6](https://github.com/bruno-ns/harbour-xharbour-community/compare/v1.6.5...v1.6.6) (2026-12-22)
+
+
+### Documentation
+
+* **README:** illustrate each feature with a short GIF demo ([0c955d7](https://github.com/bruno-ns/harbour-xharbour-community/commit/0c955d78b2bef2d9beffc59acc124d5438a67910))
+
 ## [1.6.5](https://github.com/bruno-ns/harbour-xharbour-community/compare/v1.6.4...v1.6.5) (2026-12-22)
 
 
