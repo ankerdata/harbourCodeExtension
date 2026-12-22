@@ -38,16 +38,49 @@ Three ways, pick one:
 
 ## Features
 
-- **Syntax highlighting and snippets**, with [Edgard Lorraine Messias](https://github.com/edgardmessias) — [Writing code](https://brunons.is-a.dev/harbour-xharbour-community/guide/editing)
-- **Checking the code while you work** (validation with the Harbour compiler) — [Checking the code](https://brunons.is-a.dev/harbour-xharbour-community/guide/validation)
-- **Go to definition, find references, rename, symbols of the file and of the workspace, highlight of occurrences** — [Finding your way in the code](https://brunons.is-a.dev/harbour-xharbour-community/guide/navigation)
-- **Formatter** with the style of your team — [Formatting the code](https://brunons.is-a.dev/harbour-xharbour-community/guide/formatting)
+### Syntax highlighting and snippets
+Colors for `.prg` and `.ch` files, and snippets for the usual blocks (FOR, IF, WHILE, CLASS and more), with [Edgard Lorraine Messias](https://github.com/edgardmessias). — [Writing code](https://brunons.is-a.dev/harbour-xharbour-community/guide/editing)
+
+![Syntax highlighting and snippets](https://brunons.is-a.dev/harbour-xharbour-community/motion/syntax.en.gif)
+
+### Completion of class members
+After `object:` only the members of its class and of its parents, and the clauses of the commands of your includes. — [Completion of class members](https://brunons.is-a.dev/harbour-xharbour-community/guide/completion)
+
+![Completion of class members](https://brunons.is-a.dev/harbour-xharbour-community/motion/completion.en.gif)
+
+### Checking the code while you work
+Validation with the Harbour compiler and a language server, with diagnostics in the editor and in the Problems panel. — [Checking the code](https://brunons.is-a.dev/harbour-xharbour-community/guide/validation)
+
+![Validation diagnostics in the editor](https://brunons.is-a.dev/harbour-xharbour-community/motion/unused-vars.en.gif)
+
+### Unused variables and static routines while you type
+Fades the ones nothing uses, in real time, without a compile pass. — [Unused code while you type](https://brunons.is-a.dev/harbour-xharbour-community/guide/unused-code)
+
+![Unused static routine diagnostic](https://brunons.is-a.dev/harbour-xharbour-community/motion/unused-statics.en.gif)
+
+### Go to definition, find references, rename
+And symbols of the file and of the workspace, and highlight of occurrences. — [Finding your way in the code](https://brunons.is-a.dev/harbour-xharbour-community/guide/navigation)
+
+![Go to definition in action](https://brunons.is-a.dev/harbour-xharbour-community/motion/goto-definition.en.gif)
+
+### Formatter with the style of your team
+Indentation, case preservation and spacing, applied to a document or a selection. — [Formatting the code](https://brunons.is-a.dev/harbour-xharbour-community/guide/formatting)
+
+![Formatter running on a document](https://brunons.is-a.dev/harbour-xharbour-community/motion/formatter.en.gif)
+
+### Explanations and quick fixes of compiler messages
+Click the warning code (for example `W0001`) to open an explanation page, or apply the quick fix the language server offers. — [Explanations of compiler messages](https://brunons.is-a.dev/harbour-xharbour-community/guide/compiler-messages)
+
+![Explanation page opening from the editor](https://brunons.is-a.dev/harbour-xharbour-community/motion/explanation-page.en.gif)
+
+### Screen designer
+Draw the dialogs of `.rc` files with the mouse, with guides and measurements; the designer writes the `.rc` and the `.prg` that opens the screen, and knows your own components through a library. — [Screen designer](https://brunons.is-a.dev/harbour-xharbour-community/guide/screen-designer/)
+
+![Screen designer dropping an EXGET component](https://brunons.is-a.dev/harbour-xharbour-community/motion/designer.en.gif)
+
+### And also
 - **Debugger**: breakpoints, step by step, variables — [Debugging](https://brunons.is-a.dev/harbour-xharbour-community/guide/debugger)
 - **Tasks** to compile with harbour and hbmk2 — [Compiling with tasks](https://brunons.is-a.dev/harbour-xharbour-community/guide/tasks)
-- **Completion of class members**: after `object:` only the members of its class and of its parents, and the clauses of the commands of your includes — [Completion of class members](https://brunons.is-a.dev/harbour-xharbour-community/guide/completion)
-- **Unused variables and static routines while you type** — [Unused code while you type](https://brunons.is-a.dev/harbour-xharbour-community/guide/unused-code)
-- **Explanations and quick fixes of compiler messages** — [Explanations of compiler messages](https://brunons.is-a.dev/harbour-xharbour-community/guide/compiler-messages)
-- **Screen designer**: draw the dialogs of `.rc` files with the mouse, with guides and measurements; it writes the `.rc` and the `.prg` that opens the screen, and knows your own components through a library — [Screen designer](https://brunons.is-a.dev/harbour-xharbour-community/guide/screen-designer/)
 
 ## Requirements
 
