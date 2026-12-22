@@ -1,3 +1,11 @@
+## [1.6.4](https://github.com/bruno-ns/harbour-xharbour-community/compare/v1.6.3...v1.6.4) (2026-12-22)
+
+
+### Documentation
+
+* **README:** add demo video to README and site home pages ([f958ab2](https://github.com/bruno-ns/harbour-xharbour-community/commit/f958ab256e09e0f8fa5981001b744e34954f1cb9))
+* **screen-designer:** translate libraries page to pt-br, es and it ([c5843e2](https://github.com/bruno-ns/harbour-xharbour-community/commit/c5843e2a94052778d5f3b60ce2e6629cfb88e7e8))
+
 ## [1.6.3](https://github.com/bruno-ns/harbour-xharbour-community/compare/v1.6.2...v1.6.3) (2026-12-22)
 
 
