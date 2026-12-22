@@ -1,3 +1,10 @@
+## [1.6.1](https://github.com/bruno-ns/harbour-xharbour-community/compare/v1.6.0...v1.6.1) (2026-12-22)
+
+
+### Documentation
+
+* **README:** rebrand as Harbour & xHarbour (Community) and add your-first-component tutorial ([db0c9c9](https://github.com/bruno-ns/harbour-xharbour-community/commit/db0c9c9efb4e0f8ac4cd173c02bc45351a77b86e))
+
 ## [1.6.0](https://github.com/bruno-ns/harbour-xharbour-community/compare/v1.5.4...v1.6.0) (2026-12-22)
 
 
