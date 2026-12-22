@@ -39,19 +39,14 @@ Three ways, pick one:
 ## Features
 
 ### Syntax highlighting and snippets
-Colors for `.prg` and `.ch` files, and snippets for the usual blocks (FOR, IF, WHILE, CLASS and more), with [Edgard Lorraine Messias](https://github.com/edgardmessias). — [Writing code](https://brunons.is-a.dev/harbour-xharbour-community/guide/editing)
+Colors for `.prg` and `.ch` files, and snippets for the usual blocks (FOR, IF, WHILE, CLASS and more), with [Edgard Lorraine Messias](https://github.com/edgardmessias). After `object:`, completion also lists the members of the class and of its parents — [Writing code](https://brunons.is-a.dev/harbour-xharbour-community/guide/editing)
 
 ![Syntax highlighting and snippets](https://brunons.is-a.dev/harbour-xharbour-community/motion/syntax.en.gif)
 
-### Completion of class members
-After `object:` only the members of its class and of its parents, and the clauses of the commands of your includes. — [Completion of class members](https://brunons.is-a.dev/harbour-xharbour-community/guide/completion)
-
-![Completion of class members](https://brunons.is-a.dev/harbour-xharbour-community/motion/completion.en.gif)
-
 ### Checking the code while you work
-Validation with the Harbour compiler and a language server, with diagnostics in the editor and in the Problems panel. — [Checking the code](https://brunons.is-a.dev/harbour-xharbour-community/guide/validation)
+Validation with the Harbour compiler and a language server. Every warning shows up in the editor as a squiggle and in the Problems panel; click one to jump to the line. — [Checking the code](https://brunons.is-a.dev/harbour-xharbour-community/guide/validation)
 
-![Validation diagnostics in the editor](https://brunons.is-a.dev/harbour-xharbour-community/motion/unused-vars.en.gif)
+![Problems panel with unused-variable warnings](https://brunons.is-a.dev/harbour-xharbour-community/motion/problems.en.gif)
 
 ### Unused variables and static routines while you type
 Fades the ones nothing uses, in real time, without a compile pass. — [Unused code while you type](https://brunons.is-a.dev/harbour-xharbour-community/guide/unused-code)

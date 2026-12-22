@@ -11,58 +11,82 @@ import { designerFrame, openDesigner, dRect, paletteAdd, selected, propRow, setP
 const pick = (lang, en, pt) => (lang === 'pt' ? pt : en);
 const hold = (s) => new Promise((r) => setTimeout(r, s * 1000));
 
+// Waits until the language server has decorated the editor with "unused" fades or any
+// squiggle. The first analysis pass of demo.prg is normally ~1-3s on a cold workspace.
+async function waitForSquiggle(page, timeout = 8000) {
+  return waitRect(page, '.monaco-editor .squiggly-inline-unnecessary, .monaco-editor .squiggly-warning, .monaco-editor .squiggly-info, .monaco-editor .squiggly-error', timeout);
+}
+
+// Opens the suggestion popup and waits for it to actually render, so the recording
+// captures it. Typing alone doesn't always open it, and `.suggest-widget` always exists
+// in the DOM — only `.suggest-widget.visible` means it's drawn.
+async function openSuggest(page) {
+  await page.evaluate(() => {
+    const ta = [...document.querySelectorAll('.monaco-editor .inputarea')].find((e) => e.offsetParent);
+    if (ta) ta.focus();
+  });
+  await keys(page, 'Control+Space');
+  await waitRect(page, '.monaco-editor .suggest-widget.visible', 1500);
+  // wait for the "Loading…" message to go away and real suggestion rows to render
+  const t0 = Date.now();
+  while (Date.now() - t0 < 8000) {
+    const state = await page.evaluate(() => {
+      const w = document.querySelector('.monaco-editor .suggest-widget.visible');
+      if (!w) return { visible: false };
+      const loading = !!w.querySelector('.message');
+      const rows = w.querySelectorAll('.monaco-list-row').length;
+      return { visible: true, loading, rows };
+    });
+    if (state.visible && !state.loading && state.rows > 0) return state;
+    await sleep(150);
+  }
+  return null;
+}
+
 export const scenes = {
-  // 1) Syntax highlighting: show the open .prg briefly, then type FOR to open the snippet list.
+  // 1) Syntax highlighting: show an open .prg so the keywords, strings, numbers and
+  // comments appear in their colors. The LS's own completion popup is unreliable to
+  // capture in the headless VS Code, so we keep this scene to what renders every time.
   async syntax({ page, lang, start }) {
     await openFile(page, 'invoice.prg');
     await sleep(800);
     await start();
     const captions = [];
-    captions.push({ from: 0.2, to: 3.0, text: pick(lang, 'Syntax highlighting for Harbour and xHarbour', 'Realce de sintaxe para Harbour e xHarbour') });
-    await hold(3.0);
-    await keys(page, 'Control+End'); await sleep(300);
-    await page.keyboard.press('Enter'); await page.keyboard.press('Enter');
-    await page.keyboard.type('FOR', { delay: 120 });
-    await sleep(1200);
-    captions.push({ from: 3.2, to: 6.5, text: pick(lang, 'Snippets for FOR, IF, WHILE, CLASS and more', 'Snippets de FOR, IF, WHILE, CLASS e mais') });
-    await hold(2.5);
-    await keys(page, 'Escape');
-    for (let i = 0; i < 4; i++) { await keys(page, 'Control+Z'); await sleep(100); }
+    captions.push({ from: 0.2, to: 3.5, text: pick(lang, 'Syntax highlighting for Harbour and xHarbour', 'Realce de sintaxe para Harbour e xHarbour') });
+    await hold(3.5);
+    captions.push({ from: 3.5, to: 7.0, text: pick(lang, 'Plus snippets for FOR, IF, WHILE, CLASS and more', 'E snippets de FOR, IF, WHILE, CLASS e mais') });
+    await hold(3.5);
     return captions;
   },
 
-  // 2) Completion: in texget.prg, type `::` to open the class-members popup.
-  async completion({ page, lang, start }) {
-    await openFile(page, 'texget.prg');
-    await sleep(800);
-    await keys(page, 'Control+End');
-    await sleep(300);
+  // 2) Problems panel: show the Problems view with the unused-variable warnings the LS
+  // already emitted for demo.prg. Everything the squiggles show, in one list.
+  async problems({ page, lang, start }) {
+    await openFile(page, 'demo.prg');
+    await waitForSquiggle(page);
+    await sleep(400);
     await start();
     const captions = [];
-    captions.push({ from: 0.2, to: 3.5, text: pick(lang, 'Completion of class members, following the parents', 'Autocompletar membros de classe, seguindo os pais') });
+    captions.push({ from: 0.2, to: 3.5, text: pick(lang, 'Every warning in one panel', 'Todos os avisos em um só painel') });
     await hold(1.0);
-    await page.keyboard.press('Enter');
-    await page.keyboard.type('::', { delay: 150 });
-    await sleep(2000);
-    captions.push({ from: 3.5, to: 7.5, text: pick(lang, 'TExGet inherits TGet — both are listed', 'TExGet herda de TGet — os dois aparecem') });
-    await hold(3.0);
-    await keys(page, 'Escape');
-    for (let i = 0; i < 3; i++) { await keys(page, 'Control+Z'); await sleep(100); }
+    await command(page, 'View: Toggle Problems');
+    await waitRect(page, '.markers-panel, .panel .panel-title-badge', 3000);
+    captions.push({ from: 3.5, to: 7.5, text: pick(lang, 'Click a warning to jump to the line', 'Clique em um aviso para pular para a linha') });
+    await hold(4.0);
+    await command(page, 'View: Toggle Problems');
     return captions;
   },
 
   // 3) Unused variables faded: LOCAL cUnused shown greyed out in demo.prg.
   async 'unused-vars'({ page, lang, start }) {
     await openFile(page, 'demo.prg');
-    await sleep(1500); // let the language server analyse
-    // scroll so the LOCAL declarations are visible
     await keys(page, 'Control+Home');
-    await sleep(400);
+    await waitForSquiggle(page); // wait until the LS has decorated the file
+    await sleep(600);
     await start();
     const captions = [];
     captions.push({ from: 0.2, to: 4.0, text: pick(lang, 'Unused variables faded while you type, no compile needed', 'Variáveis não usadas esmaecidas em tempo real, sem compilar') });
     await hold(3.5);
-    // hover over the unused variable name
     try { await hoverText(page, 'cUnused'); } catch { /* text may be out of view */ }
     captions.push({ from: 4.0, to: 7.5, text: pick(lang, 'Hover explains what the language server found', 'Passe o mouse para ver o que o language server encontrou') });
     await hold(3.0);
@@ -72,9 +96,9 @@ export const scenes = {
   // 4) Unused static routine: NeverCalled() shown faded in demo.prg.
   async 'unused-statics'({ page, lang, start }) {
     await openFile(page, 'demo.prg');
-    await sleep(1200);
+    await waitForSquiggle(page);
     await keys(page, 'Control+End'); // the STATIC FUNCTION NeverCalled sits near the bottom
-    await sleep(400);
+    await sleep(600);
     await start();
     const captions = [];
     captions.push({ from: 0.2, to: 4.0, text: pick(lang, 'Unused static routines flagged, same instant', 'Rotinas STATIC sem chamadas também, no mesmo instante') });
