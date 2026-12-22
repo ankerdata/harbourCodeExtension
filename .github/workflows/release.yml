@@ -1,57 +1,105 @@
-name: Build and Release Extension
+name: Release
 
 on:
   push:
     branches:
       - master
+      - staging
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  build-and-release:
+  release:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+    env:
+      HAS_VSCE_PAT: ${{ secrets.VSCE_PAT != '' }}
+      HAS_OVSX_PAT: ${{ secrets.OVSX_PAT != '' }}
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Install dependencies (root + subpackages via postinstall)
+      - name: Install dependencies (root + subpackages)
         run: npm install
 
-      - name: Package extension
-        run: npx vsce package --out ../harbour-extension.vsix
-        working-directory: client
+      - name: Type-check server
+        run: npm --prefix server run typecheck
 
-      - name: Get version from package.json
-        id: get_version
-        run: |
-          VERSION=$(node -p "require('./client/package.json').version")
-          echo "version=$VERSION" >> $GITHUB_OUTPUT
-          echo "tag=v$VERSION" >> $GITHUB_OUTPUT
+      - name: Type-check client
+        run: npm --prefix client run typecheck
 
-      - name: Create or Update Release
-        uses: ncipollo/release-action@v1
-        with:
-          artifacts: harbour-extension.vsix
-          tag: ${{ steps.get_version.outputs.tag }}
-          name: Release ${{ steps.get_version.outputs.tag }}
-          body: |
-            ## Harbour Code Extension ${{ steps.get_version.outputs.version }}
+      - name: Test server
+        run: npm --prefix server test
 
-            Automated release from master branch.
+      - name: Test client
+        run: npm --prefix client test
 
-            ### Installation
-            Download the `.vsix` file and install it using:
-            ```
-            code --install-extension harbour-extension.vsix
-            ```
-          draft: false
-          prerelease: false
-          allowUpdates: true
+      - name: Build
+        run: npm run build
+
+      - name: Run semantic-release
+        id: semantic
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          rm -f harbour-extension.vsix
+          npx semantic-release
+          if [ -f harbour-extension.vsix ]; then
+            VERSION=$(node -p "require('./client/package.json').version")
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set pre-release flag
+        if: steps.semantic.outputs.published == 'true'
+        id: flag
+        run: |
+          if [ "${{ github.ref_name }}" = "staging" ]; then
+            echo "pre_release=--pre-release" >> "$GITHUB_OUTPUT"
+          else
+            echo "pre_release=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish to VS Code Marketplace
+        if: steps.semantic.outputs.published == 'true' && env.HAS_VSCE_PAT == 'true'
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        working-directory: client
+        run: npx --yes @vscode/vsce publish ${{ steps.flag.outputs.pre_release }} --packagePath ../harbour-extension.vsix
+
+      - name: Publish to Open VSX
+        if: steps.semantic.outputs.published == 'true' && env.HAS_OVSX_PAT == 'true'
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        working-directory: client
+        run: npx --yes ovsx publish ${{ steps.flag.outputs.pre_release }} --packagePath ../harbour-extension.vsix
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Release summary"
+            echo ""
+            echo "- Branch: \`${{ github.ref_name }}\`"
+            echo "- Published: \`${{ steps.semantic.outputs.published || 'false' }}\`"
+            echo "- Version: \`${{ steps.semantic.outputs.version || 'n/a' }}\`"
+            echo "- VS Code Marketplace token: \`${{ env.HAS_VSCE_PAT }}\`"
+            echo "- Open VSX token: \`${{ env.HAS_OVSX_PAT }}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
