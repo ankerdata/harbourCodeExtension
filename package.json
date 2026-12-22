@@ -3,7 +3,8 @@
   "private": true,
   "description": "Harbour and xHarbour language support for Visual Studio Code (workspace root).",
   "repository": {
-    "url": "https://github.com/ankerdata/harbourCodeExtension"
+    "type": "git",
+    "url": "https://github.com/bruno-ns/harbour-xharbour-community"
   },
   "engines": {
     "node": ">=16.7"
@@ -16,6 +17,17 @@
     "build:dev": "node scripts/build.js --dev",
     "build:server": "node scripts/build.js --server-only",
     "build:client": "node scripts/build.js --client-only",
-    "package": "cd client && npx --yes @vscode/vsce package --out ../harbour-extension.vsix"
+    "package": "cd client && npx --yes @vscode/vsce package --out ../harbour-extension.vsix",
+    "docs:install": "npm --prefix docs install",
+    "docs:dev": "npm --prefix docs run dev",
+    "docs:build": "npm --prefix docs run build",
+    "docs:preview": "npm --prefix docs run preview"
+  },
+  "devDependencies": {
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/exec": "^6.0.3",
+    "@semantic-release/git": "^10.0.1",
+    "conventional-changelog-conventionalcommits": "^7.0.2",
+    "semantic-release": "^23.1.1"
   }
 }

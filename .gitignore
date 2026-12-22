@@ -42,3 +42,4 @@ appunti_formatter
 .claude
 
 *.code-workspace
+docs/.vitepress/cache

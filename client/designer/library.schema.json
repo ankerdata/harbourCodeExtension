@@ -1,0 +1,449 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Harbour screen designer library",
+  "description": "Components shown in the palette of the screen designer (.rc DIALOG editor).",
+  "type": "object",
+  "required": [
+    "name",
+    "components"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the library, shown as a group in the palette."
+    },
+    "generateFrom": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "`.ch` files (a * is allowed in the file name, e.g. 'source\\\\components\\\\includes\\\\*.ch') whose #xcommand REDEFINE rules generate the components every time the library is read. 'components' then only holds the changes made by hand. Relative to the workspace folder."
+    },
+    "classPaths": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Folders with the .prg of the classes, to find the Windows class of the generated components through CLASS ... FROM. Default: the whole workspace."
+    },
+    "exclude": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Generated components to leave out of the palette."
+    },
+    "includes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "#include lines the .prg of a screen needs for these components (e.g. 'ex.ch'). When no library used by the screen has one, the .prg includes 'fivewin.ch'."
+    },
+    "uniqueClauses": {
+      "type": "array",
+      "description": "Groups of clauses whose values cannot repeat in two controls of the same screen (the dialog and the pages of its folders). Example: [[\"DATASET\", \"FIELD\"]]: two controls cannot use the same column of the same dataset. Checked in the designer (the control is outlined in red), in the Problems of the .rc and of the .prg, and before generating the .prg.",
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "items": { "type": "string" }
+      }
+    },
+    "clauseSuggestions": {
+      "type": "object",
+      "description": "Values suggested for a clause in every component of the library, by the name of the clause. Example: { \"DATASET\": { \"nonVisual\": true }, \"FIELD\": { \"from\": \"DATASET\", \"values\": [\"KEY\", \"FIELDS\"] } }.",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "nonVisual": {
+            "type": "boolean",
+            "description": "Suggest the names of the non-visual components of the tray."
+          },
+          "from": {
+            "type": "string",
+            "description": "Clause of the control that names a non-visual component of the tray (e.g. DATASET)."
+          },
+          "values": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Clauses of that non-visual component whose values are suggested (e.g. KEY, FIELDS)."
+          }
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Unique name. The .rc keeps it in a '// component: NAME' comment after the control."
+          },
+          "varOptional": {
+            "type": "boolean",
+            "description": "The command accepts the control without its variable (REDEFINE X [<oX>]): emptying the Variable field leaves it out. Generated from the .ch."
+          },
+          "varNotNeededWith": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "With an optional variable, these clauses filled leave it out unless a name is typed, e.g. [\"DATASET\"]."
+          },
+          "entryPoint": {
+            "type": "object",
+            "description": "A non-visual component that opens the screen (a search whose buttons open the record). With 'when' matched, the function of the screen gets 'parameters'; called without them, it activates the component and returns.",
+            "required": ["when", "parameters", "activate"],
+            "properties": {
+              "when": {
+                "type": "object",
+                "additionalProperties": { "type": "string" },
+                "description": "Clause values that turn it on, e.g. { \"ACTIONS\": \"fAcaoDaTelaListagem\" }."
+              },
+              "parameters": {
+                "type": "string",
+                "description": "Parameters of the function of the screen, e.g. nAcao, hDados. The first one NIL means: open the component."
+              },
+              "activate": {
+                "type": "string",
+                "description": "Line that opens the component, e.g. ACTIVATE TELALISTAGEM {var}."
+              },
+              "fill": {
+                "type": "object",
+                "additionalProperties": { "type": "string" },
+                "description": "Empty clauses of the component filled, e.g. { \"FORM\": \"{function}( nAcao, hDados )\" }. {function} is the function of the screen; {CLAUSE} a clause of the component."
+              },
+              "dialog": {
+                "type": "object",
+                "additionalProperties": { "type": "string" },
+                "description": "Empty clauses of the dialog filled, e.g. { \"MODE\": \"nAcao\", \"DATASET\": \"{DATASET}\", \"RECORD\": \"hDados\" }."
+              }
+            }
+          },
+          "attachedLabel": {
+            "type": "object",
+            "description": "A label the component creates next to its control from some of its clauses (e.g. LABEL \"Name\"), drawn by the designer with the control so the screen keeps room for it. Each field names the clause that holds the value; only \"text\" is required. Sizes are pixels, as the component uses them at run time. Example: { \"text\": \"LABEL\", \"position\": \"LABEL_POSITION\", \"positions\": { \"GET_LABEL_POSITION_LEFT\": \"left\" } }.",
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string",
+                "description": "Clause with the text of the label (LABEL)."
+              },
+              "position": {
+                "type": "string",
+                "description": "Clause with the side of the label; its values are mapped by \"positions\"."
+              },
+              "spacing": {
+                "type": "string",
+                "description": "Clause with the distance between the label and the control, in pixels."
+              },
+              "align": {
+                "type": "string",
+                "description": "Clause with the alignment of the text of the label (not of the control); values mapped by \"aligns\"."
+              },
+              "width": {
+                "type": "string",
+                "description": "Clause with a fixed width of the label, in pixels."
+              },
+              "hidden": {
+                "type": "string",
+                "description": "Flag clause that hides the label (HIDE_LABEL)."
+              },
+              "required": {
+                "type": "string",
+                "description": "Clause that makes the field required (REQUIRED): .T. adds requiredMark to the text."
+              },
+              "requiredMark": {
+                "type": "string",
+                "description": "Text added to the label of a required field. Default \" *\"."
+              },
+              "positions": {
+                "type": "object",
+                "description": "Values of the position clause and the side each one means.",
+                "additionalProperties": {
+                  "type": "string",
+                  "enum": [
+                    "top",
+                    "left",
+                    "right",
+                    "bottom"
+                  ]
+                }
+              },
+              "aligns": {
+                "type": "object",
+                "description": "Values of the align clause and the alignment each one means.",
+                "additionalProperties": {
+                  "type": "string",
+                  "enum": [
+                    "left",
+                    "center",
+                    "right"
+                  ]
+                }
+              },
+              "defaultPosition": {
+                "type": "string",
+                "enum": [
+                  "top",
+                  "left",
+                  "right",
+                  "bottom"
+                ],
+                "description": "Side without the position clause. Default top."
+              },
+              "defaultSpacing": {
+                "type": "object",
+                "description": "Distance without the spacing clause. Default 2 above/below and 6 at the sides.",
+                "additionalProperties": false,
+                "properties": {
+                  "vertical": {
+                    "type": "number"
+                  },
+                  "horizontal": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          "label": {
+            "type": "string",
+            "description": "Text shown in the palette."
+          },
+          "group": {
+            "type": "string",
+            "description": "Group of the palette. Default: the library name."
+          },
+          "idGroup": {
+            "type": "string",
+            "description": "Group of ids of the component: a name of the harbour.designer.idGroups setting. The ID of a new control continues the sequence of that group. Default: the group that lists the component or its className, or the first group."
+          },
+          "className": {
+            "type": "string",
+            "description": "Windows class written in the .rc: Edit, Button, Static, ComboBox, ListBox, TxBrowse, TFolderex, msctls_progress32..."
+          },
+          "style": {
+            "type": "string",
+            "description": "Style written in the .rc, e.g. 'WS_CHILD | WS_VISIBLE | WS_TABSTOP'."
+          },
+          "exStyle": {
+            "type": "string",
+            "description": "Extended style written in the .rc, e.g. 'WS_EX_CLIENTEDGE'."
+          },
+          "width": {
+            "type": "integer",
+            "description": "Default width in dialog units."
+          },
+          "height": {
+            "type": "integer",
+            "description": "Default height in dialog units."
+          },
+          "text": {
+            "type": "string",
+            "description": "Default text of the control."
+          },
+          "icon": {
+            "type": "string",
+            "description": "Codicon shown in the palette, e.g. 'symbol-field', 'table', 'debug-stop'."
+          },
+          "redefine": {
+            "type": "string",
+            "description": "Line written in the .prg. Placeholders: {var} control variable, {value} variable of the value (declared with valueInit), {id} control id, {dialog} dialog variable, {text} control text, {clauses} the values of the properties (when missing, they go before ' ID {id}')."
+          },
+          "varPrefix": {
+            "type": "string",
+            "description": "Prefix of the control variable, e.g. 'oGet'. The rest comes from the text or the id."
+          },
+          "skeleton": {
+            "type": "boolean",
+            "description": "Write the REDEFINE of this component in the skeleton. Default: true."
+          },
+          "styleMatch": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Controls without '// component:' match this component when the class is the same and the style has all these words."
+          },
+          "properties": {
+            "type": "array",
+            "description": "Clauses of the REDEFINE command shown in the properties panel (TYPE, DATASET, VALID...). Their values are kept in the .rc comment of the control and written in the REDEFINE.",
+            "items": {
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Clause as written in the command: TYPE, ON CHANGE, FLAT."
+                },
+                "kind": {
+                  "enum": [
+                    "value",
+                    "expression",
+                    "logical",
+                    "flag",
+                    "list",
+                    "choice",
+                    "raw",
+                    "text",
+                    "textList",
+                    "textArray"
+                  ],
+                  "description": "value: any text; expression: code; logical: .T. / .F.; flag: the word alone, on or off; list: values separated by commas. choice: one of 'values', written alone (LEFT). raw: the value written alone, without the clause name. text: a string typed without quotes (clientes is written 'clientes'); textList: strings separated by commas (id, nome is written 'id', 'nome'); textArray: the same inside { }. In the text kinds, a value starting with = is code (=cTabela), and so is a value starting with quotes. A value can use {value}, the value variable of the control."
+                },
+                "valueType": {
+                  "enum": ["text", "number", "date", "logical", "object", "array", "block", "any"],
+                  "description": "What the clause accepts, shown in the properties panel. Generated from the prefix of the marker in the .ch (<cTable> text, <nTop> number)."
+                },
+                "values": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Suggested values (the field still accepts any text), e.g. BTN_TYPE_SAVE, BTN_TYPE_EXIT."
+                },
+                "required": {
+                  "type": "boolean",
+                  "description": "The command needs this clause (marked with * in the panel)."
+                },
+                "emptyValue": {
+                  "type": "string",
+                  "description": "Value written for a required clause left empty, so the code still compiles (empty text, {} or NIL)."
+                },
+                "notNeededWith": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "The command needs this clause unless all these clauses have a value; left empty, it gets 'emptyValue'. E.g. VAR with [\"DATASET\", \"FIELD\"] and emptyValue \"{value}\": a variable is declared only for a field not bound to a dataset."
+                },
+                "requiredWhen": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "The clause is required while other clauses have these values (a list clause: has the item). E.g. KEY with { \"ACTIONS\": \"fAcaoDaTelaListagem\" }. Marked with * and reported as a problem of the screen while empty."
+                },
+                "requiredWithout": {
+                  "type": "array",
+                  "items": { "type": "string" },
+                  "description": "The clause is required while all these clauses are empty, e.g. TABLE with [\"DATASET\"]: a search takes the table of its dataset."
+                },
+                "ordered": {
+                  "type": "boolean",
+                  "description": "A 'list' clause edited as an ordered list in the properties panel: add from 'values' or typed, move up/down, remove. Written as the items separated by commas, in order."
+                },
+                "description": {
+                  "type": "string",
+                  "description": "Shown when the mouse is over the clause name."
+                },
+                "hidden": {
+                  "type": "boolean",
+                  "description": "With 'generateFrom': hide this generated clause."
+                },
+                "excludeValues": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "With 'generateFrom': generated values to leave out (the list stays automatic)."
+                }
+              }
+            }
+          },
+          "nonVisual": {
+            "type": "boolean",
+            "description": "Component without a window (a dataset): it goes to the tray under the dialog and its code is a function with 'define'. Generated for the #xcommand DEFINE rules of the .ch."
+          },
+          "define": {
+            "type": "string",
+            "description": "Command of a non-visual component, e.g. 'DEFINE EXDATASET {var} {clauses}' ({clauses}: one clause per line)."
+          },
+          "createIn": {
+            "enum": ["inline", "function"],
+            "default": "inline",
+            "description": "Where the DEFINE of a non-visual component is written: 'inline' (default), in the function that opens the screen, after the LOCAL lines and before the DEFINE of the dialog; 'function', in a STATIC FUNCTION of its own (functionName), called from its LOCAL line."
+          },
+          "functionName": {
+            "type": "string",
+            "description": "With createIn 'function': name of the function that creates the non-visual component; {name} is the variable without its prefix (oDsCadastro -> Cliente). Default: 'Create{name}'."
+          },
+          "image": {
+            "type": "string",
+            "description": "Image of the component (png, svg...), relative to this file. In the .ch: a '// designer-image: file' line just above the #xcommand (relative to the .ch). Without image: 'icon', or the universal image."
+          },
+          "valuePrefix": {
+            "type": "string",
+            "description": "Prefix of the {value} variable (l -> lAtivo); the rest comes from the text or the id. Generated from the marker of VAR <lVar>."
+          },
+          "valueInit": {
+            "type": "string",
+            "description": "Initial value of the {value} variable in its LOCAL, e.g. '.F.', '1', 'Space( 20 )'."
+          },
+          "dialog": {
+            "type": "boolean",
+            "description": "The component is the dialog itself (DEFINE EXDIALOG): chosen in the properties of the dialog. Generated for DEFINE rules whose class comes from TDialog."
+          },
+          "default": {
+            "type": "boolean",
+            "description": "With 'dialog': used by the screens that do not choose a component."
+          },
+          "activate": {
+            "type": "string",
+            "description": "With 'dialog': how the screen is shown, e.g. 'ACTIVATE EXDIALOG {var} CENTERED'."
+          },
+          "pageExpression": {
+            "type": "string",
+            "description": "Folder: expression of a page in the REDEFINE of its controls; {var} is the folder variable, {n} the page number. Default: '{var}:aDialogs[ {n} ]'."
+          },
+          "pagesByName": {
+            "type": "boolean",
+            "description": "Folder: the component finds its pages by the dialog name + A, B, C..., so the code does not need DIALOGS."
+          },
+          "defaults": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Values of the properties of a control just dropped on the screen, e.g. { \"PROMPT\": \"'&1-Data', '&2-Address'\" }."
+          },
+          "parts": {
+            "type": "array",
+            "description": "Component made of more than one control of the .rc (EXPERIODO: start and end dates). Dropping it creates one control per part; the REDEFINE is written once, with {id1}, {id2}... and {value1}, {value2}... (valuePrefix + the name of the part).",
+            "items": {
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Name of the part in the value variable: 'Inicial' -> dInicial."
+                },
+                "label": {
+                  "type": "string"
+                },
+                "width": {
+                  "type": "integer"
+                },
+                "height": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": "Components of the palette. With 'generateFrom': only the changes made by hand to the generated components (by 'name'), plus components that are not generated."
+    }
+  }
+}

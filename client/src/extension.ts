@@ -10,11 +10,13 @@ import {
 } from "vscode-languageclient/node";
 
 import * as validation from "./validation";
+import * as codeActions from "./codeActions";
 import * as decorator from "./decorator";
 import * as docCreator from "./docCreator";
 import * as taskProvider from "./taskProvider";
 import * as formatEditor from "./formatEditor";
 import * as debugProvider from "./debugProvider";
+import * as designer from "./designer/designerEditor";
 
 // On some hosts (notably VS Code on win32-arm64) the default `runtime: node`
 // declared in the `debuggers` contribution silently fails to resolve `node`
@@ -54,6 +56,7 @@ export function activate(context: vscode.ExtensionContext): void {
     },
   });
   validation.activate(context);
+  codeActions.activate(context);
 
   const serverModuleDbg = context.asAbsolutePath(path.join("..", "server"));
   const serverModule = context.asAbsolutePath("server");
@@ -103,6 +106,7 @@ export function activate(context: vscode.ExtensionContext): void {
   vscode.commands.registerCommand("harbour.setupCodeFormat", () => {
     formatEditor.showEditor(context);
   });
+  designer.activate(context);
   decorator.activate(context, cl);
   docCreator.activate(context, cl);
   taskProvider.activate();

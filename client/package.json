@@ -1,16 +1,18 @@
 {
-  "name": "harbour-ankerdata",
-  "displayName": "Harbour and xHarbour (Ankerdata)",
+  "name": "harbour-xharbour-community",
+  "displayName": "Harbour & xHarbour (Community)",
   "description": "Harbour and xHarbour languages support for visual studio code",
   "version": "1.5.3",
-  "publisher": "ankerdata",
+  "publisher": "bruno-ns",
   "icon": "harbourIcon.png",
   "main": "./dist/extension",
   "repository": {
-    "url": "https://github.com/ankerdata/harbourCodeExtension"
+    "type": "git",
+    "url": "https://github.com/bruno-ns/harbour-xharbour-community"
   },
   "activationEvents": [
     "workspaceContains:**/*.prg",
+    "onCustomEditor:harbour.rcDesigner",
     "onDebugResolve:harbour-dbg"
   ],
   "engines": {
@@ -67,6 +69,58 @@
       {
         "command": "harbour.setupCodeFormat",
         "title": "%harbour.formatter.cmd%"
+      },
+      {
+        "command": "harbour.designer.open",
+        "title": "%harbour.designer.openCmd%",
+        "icon": "$(layout)"
+      },
+      {
+        "command": "harbour.designer.newDialog",
+        "title": "%harbour.designer.newDialogCmd%"
+      },
+      {
+        "command": "harbour.designer.generateLibrary",
+        "title": "%harbour.designer.generateLibraryCmd%"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "harbour.rcDesigner",
+        "displayName": "%harbour.designer.editorName%",
+        "selector": [
+          {
+            "filenamePattern": "*.rc"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "harbour.designer.open",
+          "when": "resourceExtname =~ /^\\.rc$/i && activeCustomEditorId != 'harbour.rcDesigner'",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "harbour.designer.newDialog",
+          "when": "explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "harbour.designer.open",
+          "when": "resourceExtname =~ /^\\.rc$/i",
+          "group": "navigation"
+        }
+      ]
+    },
+    "jsonValidation": [
+      {
+        "fileMatch": "*.harbour-designer.json",
+        "url": "./designer/library.schema.json"
       }
     ],
     "configuration": {
@@ -96,12 +150,343 @@
             "default": ""
           }
         },
+        "harbour.libraryPaths": {
+          "type": "array",
+          "markdownDescription": "%harbour.libraryPaths%",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "harbour.designer.libraries": {
+          "type": "array",
+          "markdownDescription": "%harbour.designer.libraries%",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "harbour.designer.openPrgIn": {
+          "type": "string",
+          "enum": [
+            "tab",
+            "beside"
+          ],
+          "enumDescriptions": [
+            "%harbour.designer.openPrgIn.tab%",
+            "%harbour.designer.openPrgIn.beside%"
+          ],
+          "default": "tab",
+          "markdownDescription": "%harbour.designer.openPrgIn%"
+        },
+        "harbour.designer.panelSide": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left"
+          ],
+          "default": "right",
+          "markdownDescription": "%harbour.designer.panelSide%"
+        },
+        "harbour.designer.panelLayout": {
+          "type": "string",
+          "enum": [
+            "stacked",
+            "tabs"
+          ],
+          "enumDescriptions": [
+            "%harbour.designer.panelLayout.stacked%",
+            "%harbour.designer.panelLayout.tabs%"
+          ],
+          "default": "stacked",
+          "markdownDescription": "%harbour.designer.panelLayout%"
+        },
+        "harbour.designer.idNumbering": {
+          "type": "string",
+          "enum": [
+            "screen",
+            "window"
+          ],
+          "enumDescriptions": [
+            "%harbour.designer.idNumbering.screen%",
+            "%harbour.designer.idNumbering.window%"
+          ],
+          "default": "screen",
+          "markdownDescription": "%harbour.designer.idNumbering%"
+        },
+        "harbour.designer.idGroups": {
+          "type": "array",
+          "markdownDescription": "%harbour.designer.idGroups%",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "markdownDescription": "%harbour.designer.idGroups.name%"
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 1,
+                "markdownDescription": "%harbour.designer.idGroups.start%"
+              },
+              "follows": {
+                "type": "string",
+                "markdownDescription": "%harbour.designer.idGroups.follows%"
+              },
+              "components": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "markdownDescription": "%harbour.designer.idGroups.components%"
+              },
+              "classes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "markdownDescription": "%harbour.designer.idGroups.classes%"
+              }
+            }
+          },
+          "default": [
+            {
+              "name": "01 Input fields",
+              "start": 101,
+              "components": [
+                "GET",
+                "MULTIGET",
+                "CHECKBOX",
+                "RADIO",
+                "COMBOBOX",
+                "LISTBOX",
+                "DTPICKER",
+                "RICHEDIT"
+              ],
+              "classes": [
+                "Edit",
+                "ComboBox",
+                "ListBox",
+                "SysDateTimePick32",
+                "RichEdit20A"
+              ]
+            },
+            {
+              "name": "02 Lists and grids",
+              "follows": "01 Input fields",
+              "components": [
+                "XBROWSE",
+                "TREEVIEW"
+              ],
+              "classes": [
+                "TxBrowse",
+                "SysTreeView32",
+                "SysListView32"
+              ]
+            },
+            {
+              "name": "03 Static and containers",
+              "start": 1001,
+              "components": [
+                "GROUP",
+                "FOLDEREX",
+                "IMAGE",
+                "BITMAP",
+                "METER"
+              ],
+              "classes": [
+                "TFolderex",
+                "TFolder",
+                "TImage",
+                "TBitmap",
+                "msctls_progress32"
+              ]
+            },
+            {
+              "name": "04 Buttons",
+              "start": 501,
+              "components": [
+                "BUTTON",
+                "BTNBMP"
+              ],
+              "classes": [
+                "Button",
+                "TBtnBmp"
+              ]
+            },
+            {
+              "name": "05 Labels",
+              "start": 4001,
+              "components": [
+                "SAY"
+              ],
+              "classes": [
+                "Static"
+              ]
+            }
+          ]
+        },
+        "harbour.designer.paletteOrder": {
+          "type": "string",
+          "enum": [
+            "original",
+            "ascending",
+            "descending"
+          ],
+          "enumDescriptions": [
+            "%harbour.designer.order.original%",
+            "%harbour.designer.order.ascending%",
+            "%harbour.designer.order.descending%"
+          ],
+          "default": "original",
+          "markdownDescription": "%harbour.designer.paletteOrder%"
+        },
+        "harbour.designer.measurements": {
+          "type": "string",
+          "enum": [
+            "drag",
+            "selected",
+            "alt",
+            "off"
+          ],
+          "enumDescriptions": [
+            "%harbour.designer.measurements.drag%",
+            "%harbour.designer.measurements.selected%",
+            "%harbour.designer.measurements.alt%",
+            "%harbour.designer.measurements.off%"
+          ],
+          "default": "drag",
+          "markdownDescription": "%harbour.designer.measurements%"
+        },
+        "harbour.designer.measurementUnit": {
+          "type": "string",
+          "enum": [
+            "pixels",
+            "dialog"
+          ],
+          "enumDescriptions": [
+            "%harbour.designer.measurementUnit.pixels%",
+            "%harbour.designer.measurementUnit.dialog%"
+          ],
+          "default": "pixels",
+          "markdownDescription": "%harbour.designer.measurementUnit%"
+        },
+        "harbour.designer.paletteGroups": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "%harbour.designer.paletteGroups%"
+        },
+        "harbour.designer.propertiesOrder": {
+          "type": "string",
+          "enum": [
+            "original",
+            "ascending",
+            "descending"
+          ],
+          "enumDescriptions": [
+            "%harbour.designer.order.original%",
+            "%harbour.designer.order.ascending%",
+            "%harbour.designer.order.descending%"
+          ],
+          "default": "original",
+          "markdownDescription": "%harbour.designer.propertiesOrder%"
+        },
+        "harbour.designer.updateRcOnSave": {
+          "type": "string",
+          "enum": [
+            "ask",
+            "always",
+            "never"
+          ],
+          "enumDescriptions": [
+            "%harbour.designer.updateRcOnSave.ask%",
+            "%harbour.designer.updateRcOnSave.always%",
+            "%harbour.designer.updateRcOnSave.never%"
+          ],
+          "default": "ask",
+          "markdownDescription": "%harbour.designer.updateRcOnSave%"
+        },
+        "harbour.designer.updatePrgOnSave": {
+          "type": "string",
+          "enum": [
+            "ask",
+            "always",
+            "never"
+          ],
+          "enumDescriptions": [
+            "%harbour.designer.updatePrgOnSave.ask%",
+            "%harbour.designer.updatePrgOnSave.always%",
+            "%harbour.designer.updatePrgOnSave.never%"
+          ],
+          "default": "ask",
+          "markdownDescription": "%harbour.designer.updatePrgOnSave%"
+        },
+        "harbour.diagnostics.explanationLanguage": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "en",
+            "pt-br"
+          ],
+          "enumDescriptions": [
+            "%harbour.diagnostics.explanationLanguage.auto%",
+            "%harbour.diagnostics.explanationLanguage.en%",
+            "%harbour.diagnostics.explanationLanguage.pt-br%"
+          ],
+          "default": "auto",
+          "markdownDescription": "%harbour.diagnostics.explanationLanguage%"
+        },
         "harbour.warningLevel": {
           "type": "number",
           "default": 1,
           "maximum": 3,
           "minimum": 0,
           "description": "%harbour.warningLevel%"
+        },
+        "harbour.diagnostics.unusedVariables": {
+          "type": "string",
+          "enum": [
+            "off",
+            "hint",
+            "warning"
+          ],
+          "enumDescriptions": [
+            "%harbour.diagnostics.unusedVariables.off%",
+            "%harbour.diagnostics.unusedVariables.hint%",
+            "%harbour.diagnostics.unusedVariables.warning%"
+          ],
+          "default": "hint",
+          "markdownDescription": "%harbour.diagnostics.unusedVariables%"
+        },
+        "harbour.diagnostics.unusedFunctions": {
+          "type": "string",
+          "enum": [
+            "off",
+            "hint",
+            "warning"
+          ],
+          "enumDescriptions": [
+            "%harbour.diagnostics.unusedFunctions.off%",
+            "%harbour.diagnostics.unusedFunctions.hint%",
+            "%harbour.diagnostics.unusedFunctions.warning%"
+          ],
+          "default": "hint",
+          "markdownDescription": "%harbour.diagnostics.unusedFunctions%"
+        },
+        "harbour.validation.ignoreWarnings": {
+          "type": "array",
+          "default": [],
+          "markdownDescription": "%harbour.validation.ignoreWarnings%",
+          "items": {
+            "type": "string",
+            "pattern": "^\\s*[A-Za-z][0-9]{4}\\s*$",
+            "patternErrorMessage": "%harbour.validation.ignoreWarnings.pattern%"
+          },
+          "uniqueItems": true
         },
         "harbour.decorator": {
           "type": "boolean",
@@ -152,7 +537,7 @@
             "use .not.",
             "use !"
           ],
-          "default": "use !"
+          "default": "ignore"
         },
         "harbour.formatter.replace.asterisk": {
           "type": "string",
@@ -163,7 +548,7 @@
             "use *",
             "use &&"
           ],
-          "default": "use //"
+          "default": "ignore"
         },
         "harbour.formatter.replace.amp": {
           "type": "string",
@@ -173,7 +558,47 @@
             "use //",
             "use &&"
           ],
-          "default": "use //"
+          "default": "ignore"
+        },
+        "harbour.formatter.case.commands": {
+          "type": "string",
+          "description": "%harbour.formatter.case.commands%",
+          "enum": [
+            "ignore",
+            "upperCase",
+            "lowerCase"
+          ],
+          "default": "ignore"
+        },
+        "harbour.formatter.case.directives": {
+          "type": "string",
+          "description": "%harbour.formatter.case.directives%",
+          "enum": [
+            "ignore",
+            "upperCase",
+            "lowerCase"
+          ],
+          "default": "ignore"
+        },
+        "harbour.formatter.spaces.parentheses": {
+          "type": "boolean",
+          "description": "%harbour.formatter.spaces.parentheses%",
+          "default": false
+        },
+        "harbour.formatter.spaces.assignment": {
+          "type": "boolean",
+          "description": "%harbour.formatter.spaces.assignment%",
+          "default": false
+        },
+        "harbour.formatter.spaces.comma": {
+          "type": "boolean",
+          "description": "%harbour.formatter.spaces.comma%",
+          "default": false
+        },
+        "harbour.formatter.blankLine.beforeReturn": {
+          "type": "boolean",
+          "description": "%harbour.formatter.blankLine.beforeReturn%",
+          "default": false
         }
       }
     },

@@ -1,0 +1,375 @@
+{
+  "_comment": "Where each image goes in docs/: page (without .md, from the language root), section = index of its '## ' heading (-1: before the first one), position = start | end | after-block-N (N-th block of the section, 0-based; blocks are separated by blank lines, lists and code fences stay whole). The same place is used in the 4 languages, which keep the same sections in the same order. alt: text of the image in each language (a page that exists only in English gets only 'en').",
+  "images": [
+    {
+      "image": "editing-language-mode.png",
+      "page": "guide/editing",
+      "section": 0,
+      "position": "end",
+      "alt": {
+        "en": "VS Code with a .prg open; the language of the file, Harbour, is marked in the bottom right corner of the window and shown enlarged",
+        "pt-br": "VS Code com um .prg aberto; a linguagem do arquivo, Harbour, está marcada no canto inferior direito da janela e ampliada",
+        "es": "VS Code con un .prg abierto; el lenguaje del archivo, Harbour, está marcado en la esquina inferior derecha de la ventana y ampliado",
+        "it": "VS Code con un .prg aperto; il linguaggio del file, Harbour, è evidenziato nell'angolo in basso a destra della finestra e ingrandito"
+      }
+    },
+    {
+      "image": "editing-snippet.png",
+      "page": "guide/editing",
+      "section": 1,
+      "position": "end",
+      "alt": {
+        "en": "Typing \"for\" opens the list with the snippets FOR and FOR EACH",
+        "pt-br": "Ao digitar \"for\", a lista mostra os snippets FOR e FOR EACH",
+        "es": "Al escribir \"for\", la lista muestra los snippets FOR y FOR EACH",
+        "it": "Scrivendo \"for\", l'elenco mostra gli snippet FOR e FOR EACH"
+      }
+    },
+    {
+      "image": "editing-matching-blocks.png",
+      "page": "guide/editing",
+      "section": 3,
+      "position": "end",
+      "alt": {
+        "en": "With the cursor on IF, the words IF, ELSE and ENDIF of the same block are highlighted",
+        "pt-br": "Com o cursor no IF, as palavras IF, ELSE e ENDIF do mesmo bloco ficam destacadas",
+        "es": "Con el cursor en IF, las palabras IF, ELSE y ENDIF del mismo bloque quedan resaltadas",
+        "it": "Con il cursore su IF, le parole IF, ELSE ed ENDIF dello stesso blocco sono evidenziate"
+      }
+    },
+    {
+      "image": "install-from-vsix.png",
+      "page": "guide/getting-started",
+      "section": 1,
+      "position": "end",
+      "alt": {
+        "en": "Extensions view with the ... menu open and the item Install from VSIX... marked",
+        "pt-br": "Visão Extensões com o menu ... aberto e o item Install from VSIX... marcado",
+        "es": "Vista Extensiones con el menú ... abierto y el elemento Install from VSIX... marcado",
+        "it": "Vista Estensioni con il menu ... aperto e la voce Install from VSIX... evidenziata"
+      }
+    },
+    {
+      "image": "problems-error.png",
+      "page": "guide/getting-started",
+      "section": 4,
+      "position": "end",
+      "alt": {
+        "en": "A line with a mistake gets a red underline, and the Problems panel shows the message of the compiler",
+        "pt-br": "Uma linha com erro ganha um sublinhado vermelho, e o painel Problems mostra a mensagem do compilador",
+        "es": "Una línea con un error recibe un subrayado rojo, y el panel Problems muestra el mensaje del compilador",
+        "it": "Una riga con un errore viene sottolineata in rosso e il pannello Problems mostra il messaggio del compilatore"
+      }
+    },
+    {
+      "image": "validation-warnings.png",
+      "page": "guide/validation",
+      "section": 1,
+      "position": "end",
+      "alt": {
+        "en": "A warning of the compiler underlined in yellow in the editor, and the same warnings in the Problems panel",
+        "pt-br": "Um aviso do compilador sublinhado em amarelo no editor, e os mesmos avisos no painel Problems",
+        "es": "Una advertencia del compilador subrayada en amarillo en el editor, y las mismas advertencias en el panel Problems",
+        "it": "Un avviso del compilatore sottolineato in giallo nell'editor e gli stessi avvisi nel pannello Problems"
+      }
+    },
+    {
+      "image": "validation-settings.png",
+      "page": "guide/validation",
+      "section": 2,
+      "position": "after-block-0",
+      "alt": {
+        "en": "Settings editor on the Workspace tab, searching harbour.compilerExecutable, with the setting marked",
+        "pt-br": "Editor de configurações na aba Workspace, pesquisando harbour.compilerExecutable, com a configuração marcada",
+        "es": "Editor de configuración en la pestaña Workspace, buscando harbour.compilerExecutable, con el ajuste marcado",
+        "it": "Editor delle impostazioni nella scheda Workspace, cercando harbour.compilerExecutable, con l'impostazione evidenziata"
+      }
+    },
+    {
+      "image": "compiler-message-hover.png",
+      "page": "guide/compiler-messages",
+      "section": 1,
+      "position": "end",
+      "alt": {
+        "en": "Mouse over an underlined name: below the message W0001 comes its explanation, with the Language line to switch between English and Portuguese",
+        "pt-br": "Mouse sobre um nome sublinhado: abaixo da mensagem W0001 vem a explicação dela, com a linha Language para trocar entre inglês e português",
+        "es": "Ratón sobre un nombre subrayado: debajo del mensaje W0001 viene su explicación, con la línea Language para cambiar entre inglés y portugués",
+        "it": "Mouse su un nome sottolineato: sotto il messaggio W0001 compare la spiegazione, con la riga Language per passare da inglese a portoghese"
+      }
+    },
+    {
+      "image": "compiler-message-quick-fix.png",
+      "page": "guide/compiler-messages",
+      "section": 2,
+      "position": "after-block-0",
+      "alt": {
+        "en": "Ctrl+. on the warning opens the quick fixes: declare MEMVAR in the routine or in the file, write M->name, or explain W0001",
+        "pt-br": "Ctrl+. no aviso abre as correções rápidas: declarar MEMVAR na rotina ou no arquivo, escrever M->nome, ou explicar o W0001",
+        "es": "Ctrl+. en la advertencia abre las correcciones rápidas: declarar MEMVAR en la rutina o en el archivo, escribir M->nombre o explicar W0001",
+        "it": "Ctrl+. sull'avviso apre le correzioni rapide: dichiarare MEMVAR nella routine o nel file, scrivere M->nome o spiegare W0001"
+      }
+    },
+    {
+      "image": "completion-members.png",
+      "page": "guide/completion",
+      "section": 2,
+      "position": "end",
+      "alt": {
+        "en": "After oInvoice: the list has only the methods and data of the class TInvoice",
+        "pt-br": "Depois de oInvoice: a lista tem só os métodos e dados da classe TInvoice",
+        "es": "Después de oInvoice: la lista tiene solo los métodos y datos de la clase TInvoice",
+        "it": "Dopo oInvoice: l'elenco contiene solo i metodi e i dati della classe TInvoice"
+      }
+    },
+    {
+      "image": "completion-clauses.png",
+      "page": "guide/completion",
+      "section": 5,
+      "position": "end",
+      "alt": {
+        "en": "Inside the command DEFINE INVOICE, Ctrl+Space lists its clauses first: CURRENCY, CUSTOMER, DATE, PAID",
+        "pt-br": "Dentro do comando DEFINE INVOICE, Ctrl+Espaço lista primeiro as cláusulas dele: CURRENCY, CUSTOMER, DATE, PAID",
+        "es": "Dentro del comando DEFINE INVOICE, Ctrl+Espacio lista primero sus cláusulas: CURRENCY, CUSTOMER, DATE, PAID",
+        "it": "Dentro il comando DEFINE INVOICE, Ctrl+Spazio elenca per prime le sue clausole: CURRENCY, CUSTOMER, DATE, PAID"
+      }
+    },
+    {
+      "image": "navigation-references.png",
+      "page": "guide/navigation",
+      "section": -1,
+      "position": "end",
+      "alt": {
+        "en": "Shift+F12 on a function opens the references in place, with the list of files on the right",
+        "pt-br": "Shift+F12 numa função abre as referências no próprio editor, com a lista de arquivos à direita",
+        "es": "Shift+F12 en una función abre las referencias en el propio editor, con la lista de archivos a la derecha",
+        "it": "Shift+F12 su una funzione apre i riferimenti nell'editor, con l'elenco dei file a destra"
+      }
+    },
+    {
+      "image": "navigation-rename.png",
+      "page": "guide/navigation",
+      "section": 0,
+      "position": "end",
+      "alt": {
+        "en": "F2 on the name of a function opens the box to type the new name",
+        "pt-br": "F2 no nome de uma função abre a caixa para digitar o novo nome",
+        "es": "F2 en el nombre de una función abre el cuadro para escribir el nuevo nombre",
+        "it": "F2 sul nome di una funzione apre il riquadro per scrivere il nuovo nome"
+      }
+    },
+    {
+      "image": "formatting-setup-code-style.png",
+      "page": "guide/formatting",
+      "section": 2,
+      "position": "after-block-0",
+      "alt": {
+        "en": "Command Palette with the command Harbour: setup code style",
+        "pt-br": "Paleta de comandos com o comando Harbour: setup code style",
+        "es": "Paleta de comandos con el comando Harbour: setup code style",
+        "it": "Riquadro comandi con il comando Harbour: setup code style"
+      }
+    },
+    {
+      "image": "unused-variable.png",
+      "page": "guide/unused-code",
+      "section": 1,
+      "position": "after-block-1",
+      "alt": {
+        "en": "A LOCAL never used is faded; the mouse over it shows the message",
+        "pt-br": "Um LOCAL nunca usado fica esmaecido; o mouse sobre ele mostra a mensagem",
+        "es": "Un LOCAL nunca usado aparece atenuado; el ratón encima muestra el mensaje",
+        "it": "Un LOCAL mai usato appare sbiadito; il mouse sopra mostra il messaggio"
+      }
+    },
+    {
+      "image": "unused-static-function.png",
+      "page": "guide/unused-code",
+      "section": 2,
+      "position": "end",
+      "alt": {
+        "en": "A STATIC FUNCTION never called is faded, with the message Static function is never called",
+        "pt-br": "Uma STATIC FUNCTION nunca chamada fica esmaecida, com a mensagem Static function is never called",
+        "es": "Una STATIC FUNCTION nunca llamada aparece atenuada, con el mensaje Static function is never called",
+        "it": "Una STATIC FUNCTION mai chiamata appare sbiadita, con il messaggio Static function is never called"
+      }
+    },
+    {
+      "image": "debugger-get-code.png",
+      "page": "guide/debugger",
+      "section": 2,
+      "position": "end",
+      "alt": {
+        "en": "Command Palette with the command Harbour: Get debugger code",
+        "pt-br": "Paleta de comandos com o comando Harbour: Get debugger code",
+        "es": "Paleta de comandos con el comando Harbour: Get debugger code",
+        "it": "Riquadro comandi con il comando Harbour: Get debugger code"
+      }
+    },
+    {
+      "image": "debugger-launch-and-breakpoint.png",
+      "page": "guide/debugger",
+      "section": 2,
+      "position": "end",
+      "alt": {
+        "en": "Run and Debug view with the link create a launch.json file marked, and a breakpoint (red dot) in the margin of a line",
+        "pt-br": "Visão Run and Debug com o link create a launch.json file marcado, e um ponto de parada (bolinha vermelha) na margem de uma linha",
+        "es": "Vista Run and Debug con el enlace create a launch.json file marcado, y un punto de interrupción (punto rojo) en el margen de una línea",
+        "it": "Vista Run and Debug con il link create a launch.json file evidenziato e un punto di interruzione (pallino rosso) nel margine di una riga"
+      }
+    },
+    {
+      "image": "tasks-configure.png",
+      "page": "guide/tasks",
+      "section": 0,
+      "position": "end",
+      "alt": {
+        "en": "Tasks: Configure Task lists the Harbour and HBMK2 tasks of the extension",
+        "pt-br": "Tasks: Configure Task lista as tarefas Harbour e HBMK2 da extensão",
+        "es": "Tasks: Configure Task lista las tareas Harbour y HBMK2 de la extensión",
+        "it": "Tasks: Configure Task elenca i task Harbour e HBMK2 dell'estensione"
+      }
+    },
+    {
+      "image": "designer-new-screen-menu.png",
+      "page": "guide/screen-designer/index",
+      "section": 3,
+      "position": "end",
+      "alt": {
+        "en": "Right-click on a folder of the Explorer with the item Harbour: New screen (.rc) marked",
+        "pt-br": "Clique com o botão direito numa pasta do Explorer, com o item Harbour: New screen (.rc) marcado",
+        "es": "Clic derecho en una carpeta del Explorador, con el elemento Harbour: New screen (.rc) marcado",
+        "it": "Clic destro su una cartella di Esplora risorse, con la voce Harbour: New screen (.rc) evidenziata"
+      }
+    },
+    {
+      "image": "designer-parts.png",
+      "page": "guide/screen-designer/index",
+      "section": 5,
+      "position": "start",
+      "alt": {
+        "en": "The screen designer with its parts marked: Toolbar, Dialog, Components, Properties and Non-visual components",
+        "pt-br": "O editor de telas com as partes marcadas: barra de ferramentas (Toolbar), diálogo (Dialog), Components, Properties e componentes não visuais",
+        "es": "El editor de pantallas con sus partes marcadas: barra de herramientas (Toolbar), diálogo (Dialog), Components, Properties y componentes no visuales",
+        "it": "L'editor delle schermate con le parti evidenziate: barra degli strumenti (Toolbar), dialogo (Dialog), Components, Properties e componenti non visuali"
+      }
+    },
+    {
+      "image": "designer-open-existing-menu.png",
+      "page": "guide/screen-designer/index",
+      "section": 4,
+      "position": "end",
+      "alt": {
+        "en": "Right-click on a .rc file with the item Harbour: Open in screen designer marked",
+        "pt-br": "Clique com o botão direito num arquivo .rc, com o item Harbour: Open in screen designer marcado",
+        "es": "Clic derecho en un archivo .rc, con el elemento Harbour: Open in screen designer marcado",
+        "it": "Clic destro su un file .rc, con la voce Harbour: Open in screen designer evidenziata"
+      }
+    },
+    {
+      "image": "designer-properties.png",
+      "page": "guide/screen-designer/properties",
+      "section": 0,
+      "position": "after-block-0",
+      "alt": {
+        "en": "A field selected in the dialog and its clauses DATASET and FIELD filled in the Properties panel",
+        "pt-br": "Um campo selecionado no diálogo e as cláusulas DATASET e FIELD dele preenchidas no painel Properties",
+        "es": "Un campo seleccionado en el diálogo y sus cláusulas DATASET y FIELD rellenadas en el panel Properties",
+        "it": "Un campo selezionato nel dialogo e le sue clausole DATASET e FIELD compilate nel pannello Properties"
+      }
+    },
+    {
+      "image": "designer-folder-tabs.png",
+      "page": "guide/screen-designer/properties",
+      "section": 1,
+      "position": "after-block-0",
+      "alt": {
+        "en": "A folder with two tabs in the dialog and the Tabs section of the Properties panel",
+        "pt-br": "Uma pasta com duas abas no diálogo e a seção Tabs do painel Properties",
+        "es": "Una carpeta con dos pestañas en el diálogo y la sección Tabs del panel Properties",
+        "it": "Un folder con due schede nel dialogo e la sezione Tabs del pannello Properties"
+      }
+    },
+    {
+      "image": "designer-tray-dataset.png",
+      "page": "guide/screen-designer/properties",
+      "section": 2,
+      "position": "after-block-1",
+      "alt": {
+        "en": "A dataset selected in the tray under the dialog, with its clauses TABLE and KEY in the Properties panel",
+        "pt-br": "Um dataset selecionado na bandeja embaixo do diálogo, com as cláusulas TABLE e KEY no painel Properties",
+        "es": "Un dataset seleccionado en la bandeja debajo del diálogo, con sus cláusulas TABLE y KEY en el panel Properties",
+        "it": "Un dataset selezionato nel vassoio sotto il dialogo, con le sue clausole TABLE e KEY nel pannello Properties"
+      }
+    },
+    {
+      "image": "designer-measurements.png",
+      "page": "guide/screen-designer/drawing",
+      "section": 2,
+      "position": "after-block-0",
+      "alt": {
+        "en": "While a field is dragged, orange lines show its distance to the edges of the dialog and to the other controls",
+        "pt-br": "Enquanto um campo é arrastado, linhas laranja mostram a distância até as bordas do diálogo e até os outros controles",
+        "es": "Mientras se arrastra un campo, líneas naranjas muestran su distancia a los bordes del diálogo y a los otros controles",
+        "it": "Mentre un campo viene trascinato, linee arancioni mostrano la distanza dai bordi del dialogo e dagli altri controlli"
+      }
+    },
+    {
+      "image": "designer-tab-order.png",
+      "page": "guide/screen-designer/drawing",
+      "section": 3,
+      "position": "end",
+      "alt": {
+        "en": "In tab order mode each control shows its number, and the Tab order panel lists them in that order",
+        "pt-br": "No modo de ordem de tabulação cada controle mostra o seu número, e o painel Tab order lista todos nessa ordem",
+        "es": "En el modo de orden de tabulación cada control muestra su número, y el panel Tab order los lista en ese orden",
+        "it": "Nella modalità ordine di tabulazione ogni controllo mostra il suo numero e il pannello Tab order li elenca in quell'ordine"
+      }
+    },
+    {
+      "image": "designer-generate-prg.png",
+      "page": "guide/screen-designer/code",
+      "section": 0,
+      "position": "after-block-0",
+      "alt": {
+        "en": "The button Generate / update the .prg in the toolbar of the designer, shown enlarged",
+        "pt-br": "O botão Generate / update the .prg na barra de ferramentas do editor, ampliado",
+        "es": "El botón Generate / update the .prg en la barra de herramientas del editor, ampliado",
+        "it": "Il pulsante Generate / update the .prg nella barra degli strumenti dell'editor, ingrandito"
+      }
+    },
+    {
+      "image": "designer-prg-code.png",
+      "page": "guide/screen-designer/code",
+      "section": 0,
+      "position": "after-block-0",
+      "alt": {
+        "en": "The generated .prg: between // designer:begin and // designer:end, the variables, the DEFINE of the dataset and of the dialog, and one REDEFINE per control",
+        "pt-br": "O .prg gerado: entre // designer:begin e // designer:end, as variáveis, o DEFINE do dataset e do diálogo, e um REDEFINE por controle",
+        "es": "El .prg generado: entre // designer:begin y // designer:end, las variables, el DEFINE del dataset y del diálogo, y un REDEFINE por control",
+        "it": "Il .prg generato: tra // designer:begin e // designer:end, le variabili, il DEFINE del dataset e del dialogo e un REDEFINE per controllo"
+      }
+    },
+    {
+      "image": "designer-library-command.png",
+      "page": "guide/screen-designer/libraries",
+      "section": -1,
+      "position": "end",
+      "alt": {
+        "en": "Command Palette with the command Harbour: Generate designer library from .ch"
+      }
+    },
+    {
+      "image": "contributing-path-{lang}.svg",
+      "page": "contributing/index",
+      "section": 0,
+      "position": "end",
+      "perLanguage": true,
+      "alt": {
+        "en": "The path of a change: issue, fork, branch, change with tests, documentation, pull request, CI and review, merged",
+        "pt-br": "O caminho de uma mudança: issue, fork, branch, mudança com testes, documentação, pull request, CI e revisão, aceito",
+        "es": "El camino de un cambio: issue, fork, rama, cambio con pruebas, documentación, pull request, CI y revisión, aceptado",
+        "it": "Il percorso di una modifica: issue, fork, branch, modifica con test, documentazione, pull request, CI e revisione, accettata"
+      }
+    }
+  ]
+}

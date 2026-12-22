@@ -1,0 +1,13 @@
+{
+  "name": "harbour-docs-screenshots",
+  "private": true,
+  "description": "Screenshots of the documentation site, taken from an isolated VS Code with the extension.",
+  "type": "module",
+  "scripts": {
+    "all": "node run.mjs all",
+    "list": "node run.mjs list"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}
