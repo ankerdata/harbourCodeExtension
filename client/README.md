@@ -20,6 +20,18 @@ Italiano.
 New to Harbour or VS Code? Start with [Getting started](https://brunons.is-a.dev/harbour-xharbour-community/guide/getting-started)
 and [Words to know](https://brunons.is-a.dev/harbour-xharbour-community/guide/concepts).
 
+## Install
+
+Three ways, pick one:
+
+- **VS Code Marketplace** — open the Extensions view (`Ctrl+Shift+X`), search
+  `Harbour & xHarbour (Community)`, click **Install**. Or [open it in the Marketplace](https://marketplace.visualstudio.com/items?itemName=bruno-ns.harbour-xharbour-community).
+- **Open VSX** (VSCodium, Cursor, Gitpod, Theia) — [open it in Open VSX](https://open-vsx.org/extension/bruno-ns/harbour-xharbour-community)
+  and click **Install**, or search it from the Extensions view of your editor.
+- **VSIX from a GitHub release** — download `harbour-extension.vsix` from
+  [the latest release](https://github.com/bruno-ns/harbour-xharbour-community/releases/latest)
+  and install it with *Extensions: Install from VSIX…* in the Command Palette.
+
 ## Features
 
 - **Syntax highlighting and snippets**, with [Edgard Lorraine Messias](https://github.com/edgardmessias) — [Writing code](https://brunons.is-a.dev/harbour-xharbour-community/guide/editing)
