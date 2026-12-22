@@ -1,5 +1,6 @@
 {
     "harbour.designer.libraries": [
-        "include\\my-components.harbour-designer.json"
+        "include\\my-components.harbour-designer.json",
+        "include\\ex-components.harbour-designer.json"
     ]
 }

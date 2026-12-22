@@ -15,8 +15,9 @@ import { setup, start, stop, connect, reset, shot } from './vscode.mjs';
 import { annotate } from './annotate.mjs';
 import { scenes as editorScenes } from './scenes/editor.mjs';
 import { scenes as designerScenes } from './scenes/designer.mjs';
+import { scenes as firstComponentScenes } from './scenes/first-component.mjs';
 
-const SCENES = { ...editorScenes, ...designerScenes };
+const SCENES = { ...editorScenes, ...designerScenes, ...firstComponentScenes };
 const [cmd = 'help', ...args] = process.argv.slice(2);
 
 async function shots(names) {
@@ -24,7 +25,7 @@ async function shots(names) {
   for (const n of chosen) if (!SCENES[n]) { console.error(`Unknown scene: ${n} (node run.mjs list)`); process.exit(1); }
   // the designer scenes need the screen CLIENTS drawn first
   const screen = path.join(toLocal(cfg.workDir), 'project', 'src', 'CLIENTS.rc');
-  const needsScreen = chosen.some((n) => n.startsWith('designer-') && n !== 'designer-new-screen' && n !== 'designer-build' && n !== 'designer-library-command');
+  const needsScreen = chosen.some((n) => (n.startsWith('designer-') || (n.startsWith('first-component-') && n !== 'first-component-ch')) && n !== 'designer-new-screen' && n !== 'designer-build' && n !== 'designer-library-command');
   if (needsScreen && !fs.existsSync(screen)) for (const pre of ['designer-new-screen', 'designer-build']) if (!chosen.includes(pre)) chosen.unshift(pre);
   if (chosen.includes('designer-build') && chosen.includes('designer-new-screen')) {
     // keep the order: create, then draw

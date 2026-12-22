@@ -1,0 +1,22 @@
+{
+  "name": "EX components",
+  "generateFrom": [
+    "include\\ex.ch"
+  ],
+  "components": [
+    {
+      "name": "EXGET",
+      "label": "Field with label (EXGET)",
+      "className": "Edit",
+      "style": "WS_CHILD | WS_VISIBLE | WS_BORDER | WS_TABSTOP | ES_AUTOHSCROLL",
+      "width": 120,
+      "height": 14,
+      "icon": "symbol-field"
+    },
+    {
+      "name": "EXDATASET",
+      "label": "Dataset (EXDATASET)",
+      "icon": "database"
+    }
+  ]
+}
