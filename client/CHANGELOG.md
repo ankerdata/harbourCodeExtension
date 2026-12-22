@@ -1,3 +1,10 @@
+## [1.6.5](https://github.com/bruno-ns/harbour-xharbour-community/compare/v1.6.4...v1.6.5) (2026-12-22)
+
+
+### Documentation
+
+* **README:** add Portuguese demo video to pt-br home ([aecb32c](https://github.com/bruno-ns/harbour-xharbour-community/commit/aecb32c385911173f47e032a367f38e634393dd9))
+
 ## [1.6.4](https://github.com/bruno-ns/harbour-xharbour-community/compare/v1.6.3...v1.6.4) (2026-12-22)
 
 
