@@ -1,3 +1,10 @@
+## [1.6.7](https://github.com/bruno-ns/harbour-xharbour-community/compare/v1.6.6...v1.6.7) (2026-12-22)
+
+
+### Documentation
+
+* **README:** swap completion scene for Problems panel, fix syntax caption ([6689090](https://github.com/bruno-ns/harbour-xharbour-community/commit/66890907b51af1371eccc32f6259a10266ea0060))
+
 ## [1.6.6](https://github.com/bruno-ns/harbour-xharbour-community/compare/v1.6.5...v1.6.6) (2026-12-22)
 
 
