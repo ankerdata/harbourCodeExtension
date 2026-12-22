@@ -1,3 +1,10 @@
+## [1.6.3](https://github.com/bruno-ns/harbour-xharbour-community/compare/v1.6.2...v1.6.3) (2026-12-22)
+
+
+### Documentation
+
+* **CHANGELOG:** expand v1.6.0 entry with full post-fork summary ([c81ef96](https://github.com/bruno-ns/harbour-xharbour-community/commit/c81ef96a454ef2452f236399f52cefba84acc4e2))
+
 ## [1.6.2](https://github.com/bruno-ns/harbour-xharbour-community/compare/v1.6.1...v1.6.2) (2026-12-22)
 
 
