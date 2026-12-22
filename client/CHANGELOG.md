@@ -14,10 +14,39 @@
 
 ## [1.6.0](https://github.com/bruno-ns/harbour-xharbour-community/compare/v1.5.4...v1.6.0) (2026-12-22)
 
+First release of the community-maintained fork. Credit to [APerricone](https://github.com/APerricone) for the original extension and to the ankerdata fork for the groundwork this release built on.
 
-### Features
+### Fork identity
 
-* consolidate features from the ankerdata fork ([50fa210](https://github.com/bruno-ns/harbour-xharbour-community/commit/50fa210013cddb2f5979ffe27103b1d3c527c5f0))
+* **New Marketplace identifier** `bruno-ns.harbour-xharbour-community` — published on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=bruno-ns.harbour-xharbour-community) and on [Open VSX](https://open-vsx.org/extension/bruno-ns/harbour-xharbour-community). The previous publisher's listing is unchanged; this one carries forward every feature plus the ones listed below.
+* **New icon** the sailboat of the Harbour logo on a rounded dark blue tile, visible on dark and light themes, with a small VS Code badge in the corner. Also at 256×256 for sharp display on high-density screens.
+* **Rebranded as *Harbour & xHarbour (Community)*** so users can tell the community fork apart from the original.
+
+### New documentation site
+
+A full documentation site at **[brunons.is-a.dev/harbour-xharbour-community](https://brunons.is-a.dev/harbour-xharbour-community/)** replaces the README-only reference, in **English, Português, Español and Italiano**. A page per feature (Getting started, Validation, Debugger, Screen designer, Completion, Formatter, Tasks, Unused code), every setting, how to contribute, and a changelog. Live versioned — each release publishes a snapshot — so what the site shows matches what you have installed.
+
+Highlights for the screen designer:
+
+* **Overview, Drawing, Properties, Code and Libraries** — one page per concept, from first screen to writing `.rc` ↔ `.prg` round-trips.
+* **Your first component (tutorial)** — end-to-end: writing the Harbour class, the `#xcommand REDEFINE`, generating the library, drawing with the new component and reading the generated `.rc`/`.prg`.
+
+### Features (merged from PRs pending on the ankerdata fork)
+
+The six technical PRs that had been waiting upstream are in since v1.6.0. The sections below are condensed; the earlier `# 1.5.5` and `# 1.5.4` entries still carry the full commit-level write-up of each one.
+
+* **Unused variables while you type** (language server) — `LOCAL`, `STATIC` and parameters declared but never used, plus `LOCAL`/`STATIC` only ever assigned, faded on the declaration, 300 ms after the last edit, without compiling. New `harbour.diagnostics.unusedVariables`: `off`, `hint` (default), `warning`. Safe defaults for `PRIVATE`/`PUBLIC`/`MEMVAR`, output parameters (`Foo( @x )`) and class declarations. Previously only reported by the compiler on save, with `harbour.validating` and `harbour.warningLevel` 2+.
+* **Unused static routines while you type** (language server) — a `STATIC FUNCTION`/`PROCEDURE` never called in its file is shown faded on its name. New `harbour.diagnostics.unusedFunctions`, same values. The xHarbour compiler does not warn about these at any level; until now they could only be found by hand.
+* **`harbour.validation.ignoreWarnings`** — a list of compiler warning codes (`["W0001"]`) the validator should suppress. Legacy code produces hundreds of `W0001 Ambiguous reference` at `-w1`/`-w2`; before this, the only way out was `warningLevel: 0`, which also silenced the useful `W0003`/`W0032` at `-w2`/`-w3`. Only warnings can be hidden — never errors.
+* **Explanation pages and quick fixes for compiler messages** — `W0001`, `W0002`, `W0003`, `W0004`, `W0032`, `W0033` and `F0029` now link to a short page: what the message really means, why it happens, how to fix it, an example, in **English and Brazilian Portuguese**. The page is visible both in the hover and in *View Problem* (`Alt+F8`). Quick fixes apply the right fix (e.g. `MEMVAR` instead of the obvious-but-wrong `PRIVATE` for `W0001`). The compiler's wording is terse and, in places, misleading — `W0032` is reported for a variable that *is* used later, because it refers to one value being overwritten; the page explains both.
+* **Validator paths resolved from the workspace folder** — `${workspaceFolder}` in `harbour.extraIncludePaths` and `harbour.compilerExecutable` now expands to the workspace folder (not the folder of the file being validated), and relative paths are resolved from there too. Before, both only worked for sources at the top of the workspace. A bare command name (`harbour`) is still looked up on `PATH`, absolute paths unchanged. Compiler messages about an include file reached through a relative `-I` (`..\inc\file.ch(3)`) are now mapped to the real file instead of a broken path, so clicking the problem opens the right include.
+* **Drop unused warnings for preprocessor-expanded identifiers** — `W0003`/`W0004`/`W0032` for an identifier that is not actually in the source (FiveWin's `ON INIT` / `ACTION` expanding to `{|Self| ... }`) is no longer shown. Before, the validator fell back to greying out the whole line as dead code; the code is fine and the programmer cannot change the expansion. Codeblock parameter warnings (`W0004`) now check whether the name belongs to a codeblock *written in the source* before silencing a nearby variable with the same name.
+
+### Release pipeline
+
+* **Automated releases** via [semantic-release](https://github.com/semantic-release/semantic-release) + [Conventional Commits](https://www.conventionalcommits.org/) — every push to `main` with a releasable commit cuts a version, writes this changelog entry, tags the commit, uploads the VSIX to GitHub Releases, and publishes to the VS Code Marketplace and Open VSX.
+* **Pre-release channel** — commits merged to the `staging` branch publish `-rc` builds to the Marketplace's pre-release channel, so volunteers can try a change before it reaches `main`.
+* **Tests and type-checking enforced on every release** — server and client type-check and tests must pass before the VSIX is cut.
 
 # Change Log
 All notable changes to the "Harbour and xHarbour" extension will be documented in this file.
