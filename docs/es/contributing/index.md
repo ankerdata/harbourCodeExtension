@@ -9,13 +9,13 @@ bienvenidas. Esta página explica el camino de una idea hasta un pull request ac
    describiendo el problema o la idea, antes de escribir mucho código. Puede que alguien ya esté en
    ello, o tenga una pista.
 2. Haz un **fork** del repositorio en GitHub y clona tu fork.
-3. **Crea una rama** desde `master`, con el tipo de cambio y la issue en el nombre:
+3. **Crea una rama** desde `main`, con el tipo de cambio y la issue en el nombre:
    `bugfix/80-descripcion-corta` o `feature/40-descripcion-corta`. Una rama por cambio.
 4. **Escribe el cambio**, con pruebas ([Preparar el entorno](./development)).
 5. **Actualiza la documentación**: la página de la función en `docs/` y sus traducciones
    ([Escribir la documentación](./docs)), y una entrada en `client/CHANGELOG.md` con el problema, la
    causa y la solución.
-6. **Abre un pull request** desde tu rama hacia `master` del repositorio original, enlazando la issue
+6. **Abre un pull request** desde tu rama hacia `main` del repositorio original, enlazando la issue
    (`Closes #80`).
 7. El CI ejecuta la comprobación de tipos y las pruebas en Linux, Windows y macOS. Un mantenedor lo
    revisa.
@@ -39,7 +39,7 @@ Cuando mantienes varios pull requests abiertos a la vez, una rama de integració
 juntos antes de que se acepten:
 
 ```
-master ─┬─ bugfix/...  ─┐
+main ─┬─ bugfix/...  ─┐
         ├─ feature/... ─┼─► staging   (todas juntas, para probar la extensión completa)
         └─ docs/...    ─┘
 ```
@@ -47,4 +47,4 @@ master ─┬─ bugfix/...  ─┐
 - Cada pull request se abre desde su propia rama, nunca desde `staging`.
 - `staging` solo recibe merges de esas ramas; `git config rerere.enabled true` hace que git recuerde
   cómo se resolvió cada conflicto, y el siguiente merge es rápido.
-- Cuando un pull request se acepta en el original, actualiza tu `master` y rehaz `staging` encima.
+- Cuando un pull request se acepta en el original, actualiza tu `main` y rehaz `staging` encima.

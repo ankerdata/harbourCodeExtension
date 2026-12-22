@@ -9,13 +9,13 @@ benvenute. Questa pagina spiega il percorso da un'idea a una pull request accett
    descrivendo il problema o l'idea, prima di scrivere molto codice. Qualcuno potrebbe già lavorarci,
    o avere un suggerimento.
 2. Fai un **fork** del repository su GitHub e clona il tuo fork.
-3. **Crea un branch** da `master`, con il tipo di modifica e la issue nel nome:
+3. **Crea un branch** da `main`, con il tipo di modifica e la issue nel nome:
    `bugfix/80-breve-descrizione` o `feature/40-breve-descrizione`. Un branch per modifica.
 4. **Scrivi la modifica**, con i test ([Preparare l'ambiente](./development)).
 5. **Aggiorna la documentazione**: la pagina della funzione in `docs/` e le sue traduzioni
    ([Scrivere la documentazione](./docs)), e una voce in `client/CHANGELOG.md` con il problema, la
    causa e la soluzione.
-6. **Apri una pull request** dal tuo branch verso `master` del repository originale, collegando la
+6. **Apri una pull request** dal tuo branch verso `main` del repository originale, collegando la
    issue (`Closes #80`).
 7. La CI esegue il controllo dei tipi e i test su Linux, Windows e macOS. Un maintainer la revisiona.
 
@@ -38,7 +38,7 @@ Quando tieni aperte più pull request insieme, un branch di integrazione aiuta a
 che vengano accettate:
 
 ```
-master ─┬─ bugfix/...  ─┐
+main ─┬─ bugfix/...  ─┐
         ├─ feature/... ─┼─► staging   (tutte insieme, per provare l'estensione completa)
         └─ docs/...    ─┘
 ```
@@ -46,5 +46,5 @@ master ─┬─ bugfix/...  ─┐
 - Ogni pull request si apre dal proprio branch, mai da `staging`.
 - `staging` riceve solo i merge di quei branch; `git config rerere.enabled true` fa ricordare a git come
   è stato risolto ogni conflitto, così il merge successivo è veloce.
-- Quando una pull request viene accettata nell'originale, aggiorna il tuo `master` e ricostruisci
+- Quando una pull request viene accettata nell'originale, aggiorna il tuo `main` e ricostruisci
   `staging` sopra di esso.

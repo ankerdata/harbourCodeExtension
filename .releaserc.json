@@ -1,6 +1,6 @@
 {
   "branches": [
-    "master",
+    "main",
     { "name": "staging", "prerelease": "rc" }
   ],
   "tagFormat": "v${version}",

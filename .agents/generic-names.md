@@ -32,7 +32,7 @@ Harbour, xHarbour, FiveWin and their public classes and commands (`TDialog`, `RE
 Before pushing, look for leftovers in the lines your branch adds:
 
 ```sh
-git diff origin/master...HEAD | grep '^+' | grep -n -i -E '<names of the real project you know>'
+git diff origin/main...HEAD | grep '^+' | grep -n -i -E '<names of the real project you know>'
 ```
 
 In images, cover a real name with a neutral one on a visible background (a yellow label), so the

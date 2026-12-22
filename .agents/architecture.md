@@ -58,10 +58,10 @@ so a new setting needs its description in the 4 `package.nls*.json`.
 
 ## CI
 
-- `.github/workflows/ci.yml`: on pull requests and pushes to other branches than `master`, on
+- `.github/workflows/ci.yml`: on pull requests and pushes to other branches than `main`, on
   Ubuntu, Windows and macOS, Node 20: install, type-check server and client, test server and
   client, build, package a VSIX and upload it as an artifact (`harbour-extension-<os>`). macOS jobs
   are sometimes cancelled for lack of runners on GitHub; that is not a failure of the code.
-- `.github/workflows/release.yml`: on pushes to `master`, packages the VSIX and attaches it to the
+- `.github/workflows/release.yml`: on pushes to `main`, packages the VSIX and attaches it to the
   GitHub release `v<version>` of `client/package.json`.
 - `.github/workflows/docs.yml`: builds and publishes the site (see [docs-site.md](docs-site.md)).

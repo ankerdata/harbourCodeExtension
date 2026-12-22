@@ -23,6 +23,6 @@ export default {
     } catch {
       version = "";
     }
-    return { version, branch: process.env.DOCS_BRANCH || "master" };
+    return { version, branch: process.env.DOCS_BRANCH || "main" };
   },
 };

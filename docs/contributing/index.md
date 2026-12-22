@@ -9,13 +9,13 @@ welcome. This page explains the path from an idea to a merged pull request.
    describing the problem or the idea, before writing much code. Someone may already be working on
    it, or have a hint.
 2. **Fork** the repository on GitHub and clone your fork.
-3. **Create a branch** from `master`, named after the kind of change and the issue:
+3. **Create a branch** from `main`, named after the kind of change and the issue:
    `bugfix/80-short-description` or `feature/40-short-description`. One branch per change.
 4. **Write the change**, with tests ([Development setup](./development)).
 5. **Update the documentation**: the page of the feature in `docs/` and its translations
    ([Writing the documentation](./docs)), and an entry in `client/CHANGELOG.md` saying the problem,
    the cause and the solution.
-6. **Open a pull request** from your branch to `master` of the original repository, linking the
+6. **Open a pull request** from your branch to `main` of the original repository, linking the
    issue (`Closes #80`).
 7. The CI runs the type checks and the tests on Linux, Windows and macOS. A maintainer reviews it.
 
@@ -38,7 +38,7 @@ When you keep several pull requests open at once, an integration branch helps to
 before they are merged:
 
 ```
-master ─┬─ bugfix/...  ─┐
+main ─┬─ bugfix/...  ─┐
         ├─ feature/... ─┼─► staging   (all of them merged, to try the extension as a whole)
         └─ docs/...    ─┘
 ```
@@ -46,4 +46,4 @@ master ─┬─ bugfix/...  ─┐
 - Each pull request is opened from its own branch, never from `staging`.
 - `staging` only receives merges of those branches; `git config rerere.enabled true` makes git
   remember how each conflict was solved, so merging again is quick.
-- When a pull request is merged upstream, update your `master` and rebuild `staging` on top of it.
+- When a pull request is merged upstream, update your `main` and rebuild `staging` on top of it.

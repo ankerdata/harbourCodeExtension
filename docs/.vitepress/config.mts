@@ -4,7 +4,7 @@ import { defineConfig, type DefaultTheme } from "vitepress";
 // workflow, which sets DOCS_BASE and GITHUB_REPOSITORY. Locally it runs at "/".
 const base = process.env.DOCS_BASE || "/";
 const repository = process.env.GITHUB_REPOSITORY || "ankerdata/harbourCodeExtension";
-const branch = process.env.DOCS_BRANCH || "master";
+const branch = process.env.DOCS_BRANCH || "main";
 
 /** Labels of the menus in each language. */
 type Labels = {

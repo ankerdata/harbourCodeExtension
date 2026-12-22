@@ -2,11 +2,11 @@
 
 This site is built with [VitePress](https://vitepress.dev/) from the Markdown files of the `docs/`
 folder, and published on GitHub Pages by the workflow `.github/workflows/docs.yml` every time a
-page changes in `master`.
+page changes in `main`.
 
 ::: tip Publishing the site of a fork
 In your fork, turn on GitHub Pages with **Settings → Pages → Source: GitHub Actions**. The site is
-published from `master`; to publish another branch (an integration branch such as `staging`), create
+published from `main`; to publish another branch (an integration branch such as `staging`), create
 the variable `DOCS_SOURCE_BRANCH` with its name in **Settings → Secrets and variables → Actions →
 Variables**. The address is `https://<your-user>.github.io/harbourCodeExtension/`.
 :::

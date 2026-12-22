@@ -71,11 +71,11 @@ files from those packages so they ship in the VSIX.
 
 ## CI / Release
 
-- `.github/workflows/ci.yml` runs on pull requests and non-master pushes.
+- `.github/workflows/ci.yml` runs on pull requests and non-main pushes.
   It installs deps (root + subpackages), runs `npm run build`, packages a
   VSIX on both Ubuntu and Windows runners, and uploads each as a build
   artefact.
-- `.github/workflows/release.yml` runs on pushes to master. It builds a
+- `.github/workflows/release.yml` runs on pushes to main. It builds a
   VSIX, attaches it to a GitHub release tagged with the version from
   `client/package.json`, and updates the release if it already exists.
 

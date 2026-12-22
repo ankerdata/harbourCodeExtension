@@ -4,7 +4,7 @@ The work is done in a fork of the original repository, with several pull request
 time. They are tested together in an integration branch before the original project merges them.
 
 ```
-master ─┬─ bugfix/...   ─┐
+main ─┬─ bugfix/...   ─┐
         ├─ feature/...  ─┼─► staging   (all of them merged; builds the test VSIX and the site)
         ├─ docs/...     ─┤
         └─ docs/agents  ─┘
@@ -12,8 +12,8 @@ master ─┬─ bugfix/...   ─┐
 
 ## Rules
 
-- `master` follows the original repository; never commit to it. Each change has its own branch from
-  `master` (`bugfix/<issue>-<short-name>`, `feature/<short-name>`, `docs/<subject>`), and each
+- `main` follows the original repository; never commit to it. Each change has its own branch from
+  `main` (`bugfix/<issue>-<short-name>`, `feature/<short-name>`, `docs/<subject>`), and each
   pull request is opened from that branch. A branch that depends on another starts from it and says
   so in the pull request.
 - `staging` only receives merges of those branches. It never becomes a pull request. Turn on
@@ -21,11 +21,11 @@ master ─┬─ bugfix/...   ─┐
   is quick.
 - A change to an open pull request: commit on its branch, push, then merge the branch into
   `staging` again.
-- When a pull request is merged upstream, update `master` from the original repository and rebuild
+- When a pull request is merged upstream, update `main` from the original repository and rebuild
   `staging` on top of it.
 - One working copy per branch is practical: `git worktree add ../<repo>-<branch> <branch>`.
 - Branches only for the fork (not meant for the original project, such as a new icon of the fork)
-  are merged into `staging` only, and into the fork's `master` only if the original project declines
+  are merged into `staging` only, and into the fork's `main` only if the original project declines
   the related pull requests.
 
 ## Conflicts that come back
@@ -41,7 +41,7 @@ master ─┬─ bugfix/...   ─┐
 
 ## Test VSIX and site
 
-- Every push to a branch other than `master` runs CI, which uploads the VSIX of each OS as an
+- Every push to a branch other than `main` runs CI, which uploads the VSIX of each OS as an
   artifact: that is the test build of `staging` (Actions → run → `harbour-extension-windows-latest`).
 - The site is published from the branch of `DOCS_SOURCE_BRANCH` (in the fork, `staging`), with the
   VSIX of the same code on the download button (see [docs-site.md](docs-site.md)).

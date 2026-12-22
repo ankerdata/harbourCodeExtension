@@ -21,7 +21,7 @@ Commands: `npm run docs:install`, `npm run docs:dev` (preview at `/`),
 
 - Runs on every push (not only `docs/**`, because the site also serves the VSIX built from the same
   code) and by hand. Builds only when the branch is the repository variable `DOCS_SOURCE_BRANCH`
-  (default `master`); other branches are skipped.
+  (default `main`); other branches are skipped.
 - Steps: `npm install` (extension), `vsce package` into `docs/public/downloads/harbour-extension.vsix`
   (ignored by git through `*.vsix`), install VitePress, build with
   `DOCS_BASE=/<repository>/`, upload and deploy to Pages.

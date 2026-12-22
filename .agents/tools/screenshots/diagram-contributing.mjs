@@ -5,13 +5,13 @@ import { cfg } from './config.mjs';
 
 const T = {
   en: ['Open an issue', 'Fork and clone', 'Create a branch', 'Write the change', 'Update the docs', 'Open a pull request', 'CI and review', 'Merged',
-    ['describe the idea', 'on GitHub', 'bugfix/80-...', 'with tests', 'docs/ and CHANGELOG', 'to master', 'Linux, Windows, macOS', 'Closes #80']],
+    ['describe the idea', 'on GitHub', 'bugfix/80-...', 'with tests', 'docs/ and CHANGELOG', 'to main', 'Linux, Windows, macOS', 'Closes #80']],
   'pt-br': ['Abra uma issue', 'Fork e clone', 'Crie uma branch', 'Escreva a mudança', 'Atualize a doc', 'Abra o pull request', 'CI e revisão', 'Aceito',
-    ['descreva a ideia', 'no GitHub', 'bugfix/80-...', 'com testes', 'docs/ e CHANGELOG', 'para a master', 'Linux, Windows, macOS', 'Closes #80']],
+    ['descreva a ideia', 'no GitHub', 'bugfix/80-...', 'com testes', 'docs/ e CHANGELOG', 'para a main', 'Linux, Windows, macOS', 'Closes #80']],
   es: ['Abre un issue', 'Fork y clona', 'Crea una rama', 'Escribe el cambio', 'Actualiza la doc', 'Abre el pull request', 'CI y revisión', 'Aceptado',
-    ['describe la idea', 'en GitHub', 'bugfix/80-...', 'con pruebas', 'docs/ y CHANGELOG', 'hacia master', 'Linux, Windows, macOS', 'Closes #80']],
+    ['describe la idea', 'en GitHub', 'bugfix/80-...', 'con pruebas', 'docs/ y CHANGELOG', 'hacia main', 'Linux, Windows, macOS', 'Closes #80']],
   it: ['Apri una issue', 'Fork e clona', 'Crea un branch', 'Scrivi la modifica', 'Aggiorna la doc', 'Apri la pull request', 'CI e revisione', 'Accettata',
-    ['descrivi l\'idea', 'su GitHub', 'bugfix/80-...', 'con i test', 'docs/ e CHANGELOG', 'verso master', 'Linux, Windows, macOS', 'Closes #80']],
+    ['descrivi l\'idea', 'su GitHub', 'bugfix/80-...', 'con i test', 'docs/ e CHANGELOG', 'verso main', 'Linux, Windows, macOS', 'Closes #80']],
 };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/'/g, '&#39;');
 const W = 1030, BW = 222, BH = 92, GAP = 34, H = 30 + 2 * BH + 70 + 30;

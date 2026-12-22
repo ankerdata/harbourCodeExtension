@@ -22,7 +22,7 @@ is. **Read only the file of the subject of your task**, when you need it; do not
 4. **Before saying a change is done**: `npm --prefix server run typecheck`,
    `npm --prefix client run typecheck`, `npm --prefix server test`, `npm --prefix client test`.
    Say what was and what was not tested (the debugger end-to-end test needs a Harbour toolchain).
-5. **One branch per change**, from `master`; never commit to `master` directly. Commit only when
+5. **One branch per change**, from `main`; never commit to `main` directly. Commit only when
    the person you work with asks. See [.agents/fork-workflow.md](.agents/fork-workflow.md).
 6. **Learned something another session needs?** Write it in the file of the subject below (or a
    new file, with a line in this table). Keep each file about one subject.

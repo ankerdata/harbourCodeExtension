@@ -4,7 +4,7 @@ name: Documentation site
 #
 # It publishes from the branch named by the repository variable
 # DOCS_SOURCE_BRANCH (Settings > Secrets and variables > Actions > Variables),
-# or from master when the variable is not set. A fork that tests many changes
+# or from main when the variable is not set. A fork that tests many changes
 # together can set it to its integration branch (for example "staging").
 #
 # GitHub Pages must use "GitHub Actions" as its source
@@ -28,7 +28,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref_name == (vars.DOCS_SOURCE_BRANCH || 'master')
+    if: github.ref_name == (vars.DOCS_SOURCE_BRANCH || 'main')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout (whole history, for the "last updated" date of each page)
