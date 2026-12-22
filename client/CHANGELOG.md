@@ -1,3 +1,10 @@
+## [1.6.2](https://github.com/bruno-ns/harbour-xharbour-community/compare/v1.6.1...v1.6.2) (2026-12-22)
+
+
+### Documentation
+
+* **README:** add Install section with Marketplace, Open VSX and VSIX ([f7cb9b8](https://github.com/bruno-ns/harbour-xharbour-community/commit/f7cb9b8cf001d26b910dbcdd88d803e8a0db8d65))
+
 ## [1.6.1](https://github.com/bruno-ns/harbour-xharbour-community/compare/v1.6.0...v1.6.1) (2026-12-22)
 
 

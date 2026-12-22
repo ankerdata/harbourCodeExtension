@@ -2,7 +2,7 @@
   "name": "harbour-xharbour-community",
   "displayName": "Harbour & xHarbour (Community)",
   "description": "Harbour and xHarbour languages support for visual studio code",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "publisher": "bruno-ns",
   "icon": "harbourIcon.png",
   "main": "./dist/extension",
