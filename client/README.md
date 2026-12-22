@@ -1,57 +1,92 @@
-# Antonino Perricone's extension for visual studio code about Harbour and xHarbour programming languages
+# Harbour & xHarbour (Community)
 
-[![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=LHCBE7ERSSVDJ&source=url)
-[![Version](https://vsmarketplacebadges.dev/version-short/aperricone.harbour.svg)](https://marketplace.visualstudio.com/items?itemName=aperricone.harbour)
-[![Installs](https://vsmarketplacebadges.dev/installs-short/aperricone.harbour.svg)](https://marketplace.visualstudio.com/items?itemName=aperricone.harbour)
-[![Ratings](https://vsmarketplacebadges.dev/rating-short/aperricone.harbour.svg)](https://marketplace.visualstudio.com/items?itemName=aperricone.harbour)
+A Visual Studio Code extension for the **Harbour** and **xHarbour** programming languages, with a
+compiler-backed validation, a language server, a formatter, a debugger and a visual screen designer
+for FiveWin dialogs.
 
-do you like this extension? Help me to make it better with a donation, click the first button.
+[![Version](https://vsmarketplacebadges.dev/version-short/bruno-ns.harbour-xharbour-community.svg)](https://marketplace.visualstudio.com/items?itemName=bruno-ns.harbour-xharbour-community)
+[![Installs](https://vsmarketplacebadges.dev/installs-short/bruno-ns.harbour-xharbour-community.svg)](https://marketplace.visualstudio.com/items?itemName=bruno-ns.harbour-xharbour-community)
+[![Ratings](https://vsmarketplacebadges.dev/rating-short/bruno-ns.harbour-xharbour-community.svg)](https://marketplace.visualstudio.com/items?itemName=bruno-ns.harbour-xharbour-community)
+[![Open VSX](https://img.shields.io/open-vsx/v/bruno-ns/harbour-xharbour-community?label=Open%20VSX)](https://open-vsx.org/extension/bruno-ns/harbour-xharbour-community)
+[![Release](https://img.shields.io/github/v/release/bruno-ns/harbour-xharbour-community?label=release)](https://github.com/bruno-ns/harbour-xharbour-community/releases)
 
 ## Documentation
 
-**[bruno-ns.github.io/harbourCodeExtension](https://bruno-ns.github.io/harbourCodeExtension/)** has the whole documentation: how to install
-and set up the extension, a page for each feature with examples, every setting, and how to
-contribute. It is available in English, Português, Español and Italiano.
+**[brunons.is-a.dev/harbour-xharbour-community](https://brunons.is-a.dev/harbour-xharbour-community/)** has
+the whole documentation: how to install and set up the extension, a page for each feature with
+examples, every setting, and how to contribute. It is available in English, Português, Español and
+Italiano.
 
-New to Harbour or VS Code? Start with [Getting started](https://bruno-ns.github.io/harbourCodeExtension/guide/getting-started) and
-[Words to know](https://bruno-ns.github.io/harbourCodeExtension/guide/concepts).
+New to Harbour or VS Code? Start with [Getting started](https://brunons.is-a.dev/harbour-xharbour-community/guide/getting-started)
+and [Words to know](https://brunons.is-a.dev/harbour-xharbour-community/guide/concepts).
 
 ## Features
 
-- **Syntax highlighting and snippets**, with [Edgard Lorraine Messias](https://github.com/edgardmessias) — [Writing code](https://bruno-ns.github.io/harbourCodeExtension/guide/editing)
-- **Checking the code while you work** (validation with the Harbour compiler) — [Checking the code](https://bruno-ns.github.io/harbourCodeExtension/guide/validation)
-- **Go to definition, find references, rename, symbols of the file and of the workspace, highlight of occurrences** — [Finding your way in the code](https://bruno-ns.github.io/harbourCodeExtension/guide/navigation)
-- **Formatter** with the style of your team — [Formatting the code](https://bruno-ns.github.io/harbourCodeExtension/guide/formatting)
-- **Debugger**: breakpoints, step by step, variables — [Debugging](https://bruno-ns.github.io/harbourCodeExtension/guide/debugger)
-- **Tasks** to compile with harbour and hbmk2 — [Compiling with tasks](https://bruno-ns.github.io/harbourCodeExtension/guide/tasks)
-- **Completion of class members**: after `object:` only the members of its class and of its parents, and the clauses of the commands of your includes — [Completion of class members](https://bruno-ns.github.io/harbourCodeExtension/guide/completion)
-- **Unused variables and static routines while you type** — [Unused code while you type](https://bruno-ns.github.io/harbourCodeExtension/guide/unused-code)
-- **Explanations and quick fixes of compiler messages** — [Explanations of compiler messages](https://bruno-ns.github.io/harbourCodeExtension/guide/compiler-messages)
-- **Screen designer**: draw the dialogs of `.rc` files with the mouse, with guides and measurements; it writes the `.rc` and the `.prg` that opens the screen — [Screen designer](https://bruno-ns.github.io/harbourCodeExtension/guide/screen-designer/)
+- **Syntax highlighting and snippets**, with [Edgard Lorraine Messias](https://github.com/edgardmessias) — [Writing code](https://brunons.is-a.dev/harbour-xharbour-community/guide/editing)
+- **Checking the code while you work** (validation with the Harbour compiler) — [Checking the code](https://brunons.is-a.dev/harbour-xharbour-community/guide/validation)
+- **Go to definition, find references, rename, symbols of the file and of the workspace, highlight of occurrences** — [Finding your way in the code](https://brunons.is-a.dev/harbour-xharbour-community/guide/navigation)
+- **Formatter** with the style of your team — [Formatting the code](https://brunons.is-a.dev/harbour-xharbour-community/guide/formatting)
+- **Debugger**: breakpoints, step by step, variables — [Debugging](https://brunons.is-a.dev/harbour-xharbour-community/guide/debugger)
+- **Tasks** to compile with harbour and hbmk2 — [Compiling with tasks](https://brunons.is-a.dev/harbour-xharbour-community/guide/tasks)
+- **Completion of class members**: after `object:` only the members of its class and of its parents, and the clauses of the commands of your includes — [Completion of class members](https://brunons.is-a.dev/harbour-xharbour-community/guide/completion)
+- **Unused variables and static routines while you type** — [Unused code while you type](https://brunons.is-a.dev/harbour-xharbour-community/guide/unused-code)
+- **Explanations and quick fixes of compiler messages** — [Explanations of compiler messages](https://brunons.is-a.dev/harbour-xharbour-community/guide/compiler-messages)
+- **Screen designer**: draw the dialogs of `.rc` files with the mouse, with guides and measurements; it writes the `.rc` and the `.prg` that opens the screen, and knows your own components through a library — [Screen designer](https://brunons.is-a.dev/harbour-xharbour-community/guide/screen-designer/)
 
 ## Requirements
 
 A Harbour or xHarbour compiler. When it is not in the `PATH`, set `harbour.compilerExecutable` with
-its full path. See [Getting started](https://bruno-ns.github.io/harbourCodeExtension/guide/getting-started).
+its full path. See [Getting started](https://brunons.is-a.dev/harbour-xharbour-community/guide/getting-started).
 
-## Extension Settings
+## Extension settings
 
-Every setting, with its default and examples: [Settings](https://bruno-ns.github.io/harbourCodeExtension/reference/settings).
+Every setting, with its default and examples: [Settings](https://brunons.is-a.dev/harbour-xharbour-community/reference/settings).
 
-## How to use the debugger<a name="DEBUG"></a>
-Run the command "Harbour: Get debugger code", save the file in your project (for example
-`dbg_lib.prg`) and compile it with your program, or **BETTER** make a library of it to link. Compile
-your program with debug information (***-b***). Step by step: [Debugging](https://bruno-ns.github.io/harbourCodeExtension/guide/debugger).
+## Debugger
 
-### **IT IS STRONGLY RECOMMENDED TO UPDATE THE FILES EVERY EXTENSION VERSION**
+Run the command **Harbour: Get debugger code**, save the file in your project (for example
+`dbg_lib.prg`) and compile it with your program, or better link it as a library. Compile your
+program with debug information (`-b`). Step by step:
+[Debugging](https://brunons.is-a.dev/harbour-xharbour-community/guide/debugger).
+
+> **Update `dbg_lib.prg` on every new version of the extension.** The debug protocol evolves with
+> the language server.
+
+## About this fork
+
+This extension started as **[APerricone/harbourCodeExtension](https://github.com/APerricone/harbourCodeExtension)**,
+built by Antonino Perricone with contributions from the Harbour community. It later lived as
+**[ankerdata/harbourCodeExtension](https://github.com/ankerdata/harbourCodeExtension)**, a fork that
+kept the extension moving while the original project was quiet.
+
+This repository, **[bruno-ns/harbour-xharbour-community](https://github.com/bruno-ns/harbour-xharbour-community)**,
+is the next step: a community-maintained fork published under a new Marketplace identifier
+(`bruno-ns.harbour-xharbour-community`) so that it can be installed next to the upstream extension
+without conflict, released independently through semantic-release, and documented at
+[brunons.is-a.dev/harbour-xharbour-community](https://brunons.is-a.dev/harbour-xharbour-community/).
+
+The fork adds, among other things:
+
+- a visual screen designer for `.rc` files, with libraries of user components;
+- diagnostics for unused local variables and unused static routines, with quick fixes;
+- explanation pages and quick fixes for the compiler messages;
+- a formatter with case preservation and configurable spacing;
+- path resolution fixes for `${workspaceFolder}` and relative paths in validation settings;
+- a documentation site in English, Portuguese, Spanish and Italian.
+
+The pull requests that shipped these changes are open on the ankerdata repository; the development
+continues here.
 
 ## Contributing
 
-Issues and pull requests are welcome: see [How to contribute](https://bruno-ns.github.io/harbourCodeExtension/contributing/).
+Issues and pull requests are welcome: see [How to contribute](https://brunons.is-a.dev/harbour-xharbour-community/contributing/).
 
-## More about Harbour in VS Code
-- [Harbour Wiki - Developing and Debugging Harbour Programs with VSCODE](https://harbour.wiki/index.asp?page=PublicArticles&mode=show&id=190401174818&sig=6893630672) by Eric Lendvai
-- [Harbour magazine - Visual Studio Code for Harbour](https://medium.com/harbour-magazine/visual-studio-code-for-harbour-e148f9c1861a) by José Luis Sánchez ([available in spanish too](https://medium.com/harbour-magazine/visual-studio-code-para-harbour-85b0646ff312))
+## Related reading
+
+- [Harbour Wiki — Developing and Debugging Harbour Programs with VSCODE](https://harbour.wiki/index.asp?page=PublicArticles&mode=show&id=190401174818&sig=6893630672) by Eric Lendvai
+- [Harbour magazine — Visual Studio Code for Harbour](https://medium.com/harbour-magazine/visual-studio-code-for-harbour-e148f9c1861a) by José Luis Sánchez ([Spanish version](https://medium.com/harbour-magazine/visual-studio-code-para-harbour-85b0646ff312))
 - The [wiki](https://github.com/APerricone/harbourCodeExtension/wiki) of the original project
 
-## Known Issues
+## License
+
+GPL (inherited from the original project).
