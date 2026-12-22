@@ -10,6 +10,10 @@ for FiveWin dialogs.
 [![Open VSX](https://img.shields.io/open-vsx/v/bruno-ns/harbour-xharbour-community?label=Open%20VSX)](https://open-vsx.org/extension/bruno-ns/harbour-xharbour-community)
 [![Release](https://img.shields.io/github/v/release/bruno-ns/harbour-xharbour-community?label=release)](https://github.com/bruno-ns/harbour-xharbour-community/releases)
 
+[![Overview — syntax highlighting, completion, validation, screen designer and more](https://brunons.is-a.dev/harbour-xharbour-community/motion/presentation.en.gif)](https://brunons.is-a.dev/harbour-xharbour-community/motion/presentation.en.mp4)
+
+*Click the demo to play the full MP4.*
+
 ## Documentation
 
 **[brunons.is-a.dev/harbour-xharbour-community](https://brunons.is-a.dev/harbour-xharbour-community/)** has
