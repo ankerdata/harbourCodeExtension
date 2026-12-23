@@ -16,6 +16,8 @@ import * as rename from "./rename";
 import * as highlight from "./highlight";
 import * as unused from "./unused";
 import * as formatter from "./formatter";
+import { wordAt } from "./wordAt";
+import type { WordAt } from "./wordAt";
 import { CommandWordsCache } from "./commandWords";
 import type { CommandWords } from "./formatter";
 import {
@@ -824,70 +826,12 @@ connection.onWorkspaceSymbol((param) => {
   return dest;
 });
 
-type GetWordResult = string | [string, string, number] | [];
-
 function GetWord(
   params: server.TextDocumentPositionParams,
   withPrev?: boolean,
-): GetWordResult {
+): WordAt {
   const doc = documents.get(params.textDocument.uri);
-  if (!doc) return [];
-  const pos = doc.offsetAt(params.position);
-  let delta = 20;
-  let word: RegExpExecArray | null = null;
-  let prev: string | undefined;
-  const r = /\b[a-z_][a-z0-9_]*\b/gi;
-  while (true) {
-    r.lastIndex = 0;
-    const text = doc.getText(
-      server.Range.create(
-        doc.positionAt(Math.max(pos - delta, 0)),
-        doc.positionAt(pos + delta),
-      ),
-    );
-    const txtPos = pos < delta ? pos : delta;
-    word = null;
-    let candidate: RegExpExecArray | null;
-    while ((candidate = r.exec(text))) {
-      if (
-        candidate.index <= txtPos &&
-        candidate.index + candidate[0].length >= txtPos
-      ) {
-        word = candidate;
-        break;
-      }
-    }
-    if (!word) return [];
-    if (word.index !== 0 && word.index + word[0].length !== delta + delta) {
-      if (withPrev) {
-        let idx = word.index - 1;
-        prev = text[idx];
-        while (idx >= 0 && (prev === " " || prev === "\t")) {
-          prev = text[--idx];
-        }
-        let canBreak = prev !== " " && prev !== "\t";
-        if (prev === ">") {
-          canBreak = idx > 0;
-          if (canBreak) prev = text[--idx] + prev; //can become ->
-        }
-        if (canBreak) break;
-      } else {
-        break;
-      }
-      // resolve text-edge cases by widening the window
-      delta += 10;
-      continue;
-    }
-    delta += 10;
-  }
-  // The window starts at Math.max(pos - delta, 0); word.index is relative to
-  // it, so the absolute offset must use the same clamped start. Using the raw
-  // `pos - delta` is only correct when pos >= delta and otherwise shifts the
-  // result left near the start of the file (which broke prepareRename ranges
-  // for symbols defined on the first lines).
-  const worldPos = Math.max(pos - delta, 0) + word.index;
-  const wordStr = word[0];
-  return withPrev ? [wordStr, prev ?? "", worldPos] : wordStr;
+  return doc ? wordAt(doc, params.position, withPrev) : [];
 }
 
 connection.onDefinition(
