@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "harbour-dbg",
+      "request": "launch",
+      "name": "Debug my program",
+      "program": "${workspaceFolder}/program.exe",
+      "workingDir": "${workspaceFolder}/",
+      "sourcePaths": ["${workspaceFolder}"],
+      "terminalType": "integrated"
+    }
+  ]
+}

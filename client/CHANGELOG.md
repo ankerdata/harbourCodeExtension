@@ -2,6 +2,9 @@
  - **Language server** fix: the server stopped answering (hover, completion, go to definition and formatting stayed "Loading...") with the cursor on the first word of a file that starts with code, such as `FUNCTION Main()` on line 1. The search for the word under the cursor widened its window while the word touched the edge of it, and the start of the document is an edge that never moves. The start and the end of the document are no longer treated as a cut; the search moved to `server/src/wordAt.ts`, with tests.
  - **Docs** the README shown by the Marketplace starts with a picture of each feature, linked to its video, followed by one demonstration per feature. The videos were recorded again, because several did not show what their caption said, and are now files of the repository instead of pages of the site.
  - **Docs** fix: the site was not being published (the home pages repeated the base path in the video addresses, so the build could not find the files).
+- **Debugger** fix: the debugger code did not compile with xHarbour 1.2.3 (`syntax error at 'STATIC'`, then an unresolved external at link time). It used `THREAD STATIC`, `hbthread.h` and an `HB_FUNC` that xHarbour registers even inside `#ifdef`; these are now left out of xHarbour builds.
+- **Debugger** fix: the program never ended when the editor was closed during a session: with Harbour and xHarbour a closed connection stays "ready" and reads nothing, so the loop that reads commands never reached the disconnect check.
+- **Docs** the debugging page is a step by step guide with ready files to download: build script for xHarbour, `launch.json`, `tasks.json` and a practice program.
 
 ## [1.6.7](https://github.com/bruno-ns/harbour-xharbour-community/compare/v1.6.6...v1.6.7) (2026-12-22)
 

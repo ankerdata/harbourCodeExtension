@@ -88,7 +88,11 @@
    turning it on costs a rebuild of nothing. Writes DBGSOCK_<hb_threadID()>.LOG
    beside the executable: one file per thread, never a shared one, because
    fSeek(FS_END)+fWrite is not atomic and two threads sharing a FO_DENYNONE
-   handle seek to the same offset and one silently overwrites the other. */
+   handle seek to the same offset and one silently overwrites the other.
+   xHarbour builds have no THREAD STATIC: the calls compile to nothing. */
+#ifdef __XHARBOUR__
+#xtranslate SockLog( [<args,...>] ) =>
+#else
 static procedure SockLog( cMsg, lHeartbeat )
    THREAD STATIC t_nBeats := 0
    THREAD STATIC t_hLog := -1
@@ -117,6 +121,7 @@ static procedure SockLog( cMsg, lHeartbeat )
              alltrim(str(procLine(1))) + ") " + cMsg + CRLF)
    endif
 return
+#endif
 
 // returns .T. if need step
 static procedure CheckSocket(lStopSent)
@@ -129,15 +134,19 @@ static procedure CheckSocket(lStopSent)
    LOCAL lJustConnected := .F.
    LOCAL nSockError, nReady, nWaitTries
    LOCAL t_oDebugInfo := __DEBUGITEM()
+#ifndef __XHARBOUR__
    // Heartbeat counter for SockLog: a healthy connected thread is otherwise
    // silent, so "the log stops" would not distinguish a thread that exited
    // from one that is running fine.
    THREAD STATIC t_nTick := 0
+#endif
    lStopSent := iif(empty(lStopSent),.F.,lStopSent)
+#ifndef __XHARBOUR__
    if ++t_nTick % DBG_SOCKLOG_TICK == 0
       SockLog("ALIVE lines=" + alltrim(str(t_nTick)) + ;
               " connected=" + iif(empty(t_oDebugInfo['socket']),"N","Y"), .T.)
    endif
+#endif
    // if no server then search it.
    // 140+130+120+110+100+90+80+70+60+50+40+30+20+10=1050 wait 1sec at start, then 0
    do while (empty(t_oDebugInfo['socket']) .and. t_oDebugInfo['timeCheckForDebug']<=14)
@@ -216,6 +225,11 @@ static procedure CheckSocket(lStopSent)
 
       do while hb_inetDataReady(t_oDebugInfo['socket']) = 1
          tmp := hb_inetRecvLine(t_oDebugInfo['socket'])
+         // A closed connection stays "ready" and reads nothing: leave
+         // this loop so the error check above sees the disconnect.
+         if empty(tmp) .and. hb_inetErrorCode(t_oDebugInfo['socket']) <> HB_INET_ERR_OK
+            exit
+         endif
          if .not. empty(tmp)
                //? "<<", tmp
             if subStr(tmp,4,1)==":"
@@ -1723,7 +1737,9 @@ RETURN
 #include <hbstack.h>
 //#include <hbvmint.h>
 #include <hbapiitm.h>
+#if !defined( __XHARBOUR__ )
 #include <hbthread.h>  /* HB_CRITICAL_NEW, hb_threadEnter/LeaveCriticalSection */
+#endif
 #include <stdio.h>
 
 #if defined( HB_OS_UNIX ) || defined( __DJGPP__ )
@@ -1886,7 +1902,10 @@ HB_FUNC( ISBEGSEQ )
 
 #ifdef INAPACHE
 #include <hbapicls.h>
-HB_FUNC( __DBGSENDMSG )
+/* Written through a macro: xHarbour registers every HB_FUNC it reads inside a
+ * dump block, even one the C preprocessor drops, and the link then fails. */
+#define DBG_APACHE_FUNC HB_FUNC
+DBG_APACHE_FUNC( __DBGSENDMSG )
 {
    hb_dbg_objSendMessage( hb_parnl( 1 ), hb_param( 2, HB_IT_ANY ),
                           hb_param( 3, HB_IT_ANY ), 4 );

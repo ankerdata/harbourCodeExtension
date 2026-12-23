@@ -279,4 +279,16 @@ describeHarbour("dbg_lib call stack against a real Harbour program", () => {
 
     await finish(link, child);
   }, TEST_TIMEOUT);
+
+  it("lets the program finish when the debugger disappears", async () => {
+    const { link, child } = await runToBreakpoint(["baz.prg:4"]);
+
+    const exited = new Promise<void>((resolve) => child.once("exit", () => resolve()));
+    // a closed editor does not answer the program when it tries to connect again
+    const refuse = (socket: net.Socket) => socket.destroy();
+    server.on("connection", refuse);
+    link.socket.destroy(); // no DISCONNECT, as when the editor is closed
+    await exited;
+    server.off("connection", refuse);
+  }, TEST_TIMEOUT);
 });

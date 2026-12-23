@@ -24,12 +24,3 @@ add one when you find a problem you will not fix now.
 - `docs/guide/screen-designer/libraries.md` has no translations yet.
 - Missing images: the debugger stopped on a breakpoint with its variables (needs a program built
   with `dbg_lib.prg` and `hbmk2`), and problems marked in the drawing of the designer.
-
-## `dbg_lib.prg` does not compile with xHarbour 1.2.3 (SimpLex, build 20200226)
-
-`client/extra/dbg_lib.prg` fails with `Syntax error at 'STATIC'` on `THREAD STATIC`, then on the C
-part (`hbthread.h` missing, `HB_DirBase`, `GetThreadID` and `__dbgSendMsg` unresolved). Line-by-line
-debugging does work with this compiler with a port of the library over the `hb_dbg_*` API of
-`debug.lib` (compile it with `-d__XHARBOUR__` and without `-b`, link `debug.lib`), verified with
-breakpoint, step over, into and out. That port is not in this repository yet.
-

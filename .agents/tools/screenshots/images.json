@@ -194,6 +194,18 @@
       }
     },
     {
+      "image": "debugger-stopped.png",
+      "page": "guide/debugger",
+      "section": 4,
+      "position": "start",
+      "alt": {
+        "en": "VS Code stopped on a line, with the values in the Variables view and the Call Stack",
+        "pt-br": "VS Code parado em uma linha, com os valores na visão Variáveis e a Pilha de Chamadas",
+        "es": "VS Code detenido en una línea, con los valores en la vista Variables y la Pila de llamadas",
+        "it": "VS Code fermo su una riga, con i valori nella vista Variabili e lo Stack di chiamate"
+      }
+    },
+    {
       "image": "debugger-get-code.png",
       "page": "guide/debugger",
       "section": 2,
