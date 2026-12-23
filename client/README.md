@@ -10,9 +10,88 @@ for FiveWin dialogs.
 [![Open VSX](https://img.shields.io/open-vsx/v/bruno-ns/harbour-xharbour-community?label=Open%20VSX)](https://open-vsx.org/extension/bruno-ns/harbour-xharbour-community)
 [![Release](https://img.shields.io/github/v/release/bruno-ns/harbour-xharbour-community?label=release)](https://github.com/bruno-ns/harbour-xharbour-community/releases)
 
-[![Overview — syntax highlighting, completion, validation, screen designer and more](https://brunons.is-a.dev/harbour-xharbour-community/motion/presentation.en.gif)](https://brunons.is-a.dev/harbour-xharbour-community/motion/presentation.en.mp4)
+## Features
 
-*Click the demo to play the full MP4.*
+*Click a picture to watch its video.*
+
+| | | |
+| :---: | :---: | :---: |
+| [![Syntax highlighting and snippets](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/syntax.card.jpg)](https://github.com/bruno-ns/harbour-xharbour-community/blob/main/docs/public/motion/syntax.en.mp4) | [![Code completion](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/completion.card.jpg)](https://github.com/bruno-ns/harbour-xharbour-community/blob/main/docs/public/motion/completion.en.mp4) | [![Errors from the compiler](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/validation.card.jpg)](https://github.com/bruno-ns/harbour-xharbour-community/blob/main/docs/public/motion/validation.en.mp4) |
+| [![Explanations and quick fixes](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/compiler-messages.card.jpg)](https://github.com/bruno-ns/harbour-xharbour-community/blob/main/docs/public/motion/compiler-messages.en.mp4) | [![Hide the warnings you choose](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/ignore-warnings.card.jpg)](https://github.com/bruno-ns/harbour-xharbour-community/blob/main/docs/public/motion/ignore-warnings.en.mp4) | [![Unused variables while you type](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/unused-variables.card.jpg)](https://github.com/bruno-ns/harbour-xharbour-community/blob/main/docs/public/motion/unused-variables.en.mp4) |
+| [![Unused STATIC routines](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/unused-statics.card.jpg)](https://github.com/bruno-ns/harbour-xharbour-community/blob/main/docs/public/motion/unused-statics.en.mp4) | [![Go to definition, references, rename](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/navigation.card.jpg)](https://github.com/bruno-ns/harbour-xharbour-community/blob/main/docs/public/motion/navigation.en.mp4) | [![Formatter](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/formatter.card.jpg)](https://github.com/bruno-ns/harbour-xharbour-community/blob/main/docs/public/motion/formatter.en.mp4) |
+| [![Visual screen designer](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/designer.card.jpg)](https://github.com/bruno-ns/harbour-xharbour-community/blob/main/docs/public/motion/designer.en.mp4) | [![Compile with tasks](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/tasks.card.jpg)](https://github.com/bruno-ns/harbour-xharbour-community/blob/main/docs/public/motion/tasks.en.mp4) | [![Debugger](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/debugger.card.jpg)](https://github.com/bruno-ns/harbour-xharbour-community/blob/main/docs/public/motion/debugger.en.mp4) |
+
+### Syntax highlighting and snippets
+
+Colors for `.prg` and `.ch` files, matching `IF` / `ELSE` / `ENDIF` highlighted, and snippets for the usual blocks (FOR, IF, WHILE, CLASS and more), with [Edgard Lorraine Messias](https://github.com/edgardmessias). — [Writing code](https://brunons.is-a.dev/harbour-xharbour-community/guide/editing)
+
+![Syntax highlighting and snippets: demonstration](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/syntax.en.gif)
+
+### Code completion
+
+Members of the class after `object:`, the clauses of your own `#xcommand`, and the parameters and documentation of each function. — [Writing code](https://brunons.is-a.dev/harbour-xharbour-community/guide/editing)
+
+![Code completion: demonstration](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/completion.en.gif)
+
+### Errors from the compiler
+
+Save the file and the Harbour compiler checks it: each message is underlined, explained on hover and listed in the Problems panel. — [Checking the code](https://brunons.is-a.dev/harbour-xharbour-community/guide/validation)
+
+![Errors from the compiler: demonstration](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/validation.en.gif)
+
+### Explanations and quick fixes
+
+Hover a warning to read what it means and why it happens, then apply the fix with `Ctrl+.`. — [Compiler messages](https://brunons.is-a.dev/harbour-xharbour-community/guide/compiler-messages)
+
+![Explanations and quick fixes: demonstration](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/compiler-messages.en.gif)
+
+### Hide the warnings you choose
+
+`harbour.validation.ignoreWarnings` hides the codes you list, such as `W0001` in legacy code. Errors are never hidden. — [Checking the code](https://brunons.is-a.dev/harbour-xharbour-community/guide/validation)
+
+![Hide the warnings you choose: demonstration](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/ignore-warnings.en.gif)
+
+### Unused variables while you type
+
+Fades the variables nothing reads, at once, without compiling. — [Unused code](https://brunons.is-a.dev/harbour-xharbour-community/guide/unused-code)
+
+![Unused variables while you type: demonstration](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/unused-variables.en.gif)
+
+### Unused STATIC routines
+
+Fades the `STATIC FUNCTION` or `PROCEDURE` that nothing in its file calls. — [Unused code](https://brunons.is-a.dev/harbour-xharbour-community/guide/unused-code)
+
+![Unused STATIC routines: demonstration](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/unused-statics.en.gif)
+
+### Go to definition, references, rename
+
+`F12`, `Shift+F12` and `F2`, across the files of the workspace. — [Finding your way in the code](https://brunons.is-a.dev/harbour-xharbour-community/guide/navigation)
+
+![Go to definition, references, rename: demonstration](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/navigation.en.gif)
+
+### Formatter
+
+Indentation, case and spacing with the style of your team, on a document or a selection. — [Formatting the code](https://brunons.is-a.dev/harbour-xharbour-community/guide/formatting)
+
+![Formatter: demonstration](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/formatter.en.gif)
+
+### Visual screen designer
+
+Draw the dialogs of `.rc` files with the mouse; the designer writes the `.rc` and the `.prg`, and knows your own components. — [Screen designer](https://brunons.is-a.dev/harbour-xharbour-community/guide/screen-designer/)
+
+![Visual screen designer: demonstration](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/designer.en.gif)
+
+### Compile with tasks
+
+Ready-to-use tasks for `harbour` and `hbmk2`, with the errors sent to the Problems panel. — [Compiling with tasks](https://brunons.is-a.dev/harbour-xharbour-community/guide/tasks)
+
+![Compile with tasks: demonstration](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/tasks.en.gif)
+
+### Debugger
+
+Breakpoints, line-by-line execution, variables and call stack. — [Debugging](https://brunons.is-a.dev/harbour-xharbour-community/guide/debugger)
+
+![Debugger: demonstration](https://raw.githubusercontent.com/bruno-ns/harbour-xharbour-community/main/docs/public/motion/debugger.en.gif)
 
 ## Documentation
 
@@ -35,47 +114,6 @@ Three ways, pick one:
 - **VSIX from a GitHub release** — download `harbour-extension.vsix` from
   [the latest release](https://github.com/bruno-ns/harbour-xharbour-community/releases/latest)
   and install it with *Extensions: Install from VSIX…* in the Command Palette.
-
-## Features
-
-### Syntax highlighting and snippets
-Colors for `.prg` and `.ch` files, and snippets for the usual blocks (FOR, IF, WHILE, CLASS and more), with [Edgard Lorraine Messias](https://github.com/edgardmessias). After `object:`, completion also lists the members of the class and of its parents — [Writing code](https://brunons.is-a.dev/harbour-xharbour-community/guide/editing)
-
-![Syntax highlighting and snippets](https://brunons.is-a.dev/harbour-xharbour-community/motion/syntax.en.gif)
-
-### Checking the code while you work
-Validation with the Harbour compiler and a language server. Every warning shows up in the editor as a squiggle and in the Problems panel; click one to jump to the line. — [Checking the code](https://brunons.is-a.dev/harbour-xharbour-community/guide/validation)
-
-![Problems panel with unused-variable warnings](https://brunons.is-a.dev/harbour-xharbour-community/motion/problems.en.gif)
-
-### Unused variables and static routines while you type
-Fades the ones nothing uses, in real time, without a compile pass. — [Unused code while you type](https://brunons.is-a.dev/harbour-xharbour-community/guide/unused-code)
-
-![Unused static routine diagnostic](https://brunons.is-a.dev/harbour-xharbour-community/motion/unused-statics.en.gif)
-
-### Go to definition, find references, rename
-And symbols of the file and of the workspace, and highlight of occurrences. — [Finding your way in the code](https://brunons.is-a.dev/harbour-xharbour-community/guide/navigation)
-
-![Go to definition in action](https://brunons.is-a.dev/harbour-xharbour-community/motion/goto-definition.en.gif)
-
-### Formatter with the style of your team
-Indentation, case preservation and spacing, applied to a document or a selection. — [Formatting the code](https://brunons.is-a.dev/harbour-xharbour-community/guide/formatting)
-
-![Formatter running on a document](https://brunons.is-a.dev/harbour-xharbour-community/motion/formatter.en.gif)
-
-### Explanations and quick fixes of compiler messages
-Click the warning code (for example `W0001`) to open an explanation page, or apply the quick fix the language server offers. — [Explanations of compiler messages](https://brunons.is-a.dev/harbour-xharbour-community/guide/compiler-messages)
-
-![Explanation page opening from the editor](https://brunons.is-a.dev/harbour-xharbour-community/motion/explanation-page.en.gif)
-
-### Screen designer
-Draw the dialogs of `.rc` files with the mouse, with guides and measurements; the designer writes the `.rc` and the `.prg` that opens the screen, and knows your own components through a library. — [Screen designer](https://brunons.is-a.dev/harbour-xharbour-community/guide/screen-designer/)
-
-![Screen designer dropping an EXGET component](https://brunons.is-a.dev/harbour-xharbour-community/motion/designer.en.gif)
-
-### And also
-- **Debugger**: breakpoints, step by step, variables — [Debugging](https://brunons.is-a.dev/harbour-xharbour-community/guide/debugger)
-- **Tasks** to compile with harbour and hbmk2 — [Compiling with tasks](https://brunons.is-a.dev/harbour-xharbour-community/guide/tasks)
 
 ## Requirements
 

@@ -50,8 +50,8 @@ features:
 ---
 
 <div style="max-width: 1100px; margin: 3rem auto 0; text-align: center;">
-<video controls muted playsinline preload="metadata" poster="/harbour-xharbour-community/motion/presentation.en.poster.jpg" style="width: 100%; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.3);">
-  <source src="/harbour-xharbour-community/motion/presentation.en.mp4" type="video/mp4">
+<video controls muted playsinline preload="metadata" poster="/motion/presentation.en.poster.jpg" style="width: 100%; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.3);">
+  <source src="/motion/presentation.en.mp4" type="video/mp4">
 </video>
 <p style="margin-top: 0.75rem; font-size: 0.9rem; opacity: 0.75;">
 A one-minute tour of the extension in a test VS Code.

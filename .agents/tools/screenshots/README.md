@@ -59,11 +59,29 @@ node run.mjs stop
 Then look at every image in `out/` before committing: a scene can "succeed" with a mark in the
 wrong place.
 
+## Videos of the features (README and site)
+
+`record.mjs` records one video per feature from the same test VS Code:
+
+```sh
+node run.mjs setup && node record.mjs prepare && node run.mjs start
+node run.mjs shots designer-new-screen designer-build   # the screen of the designer video
+node record.mjs all && node record.mjs publish          # to docs/public/motion
+node run.mjs stop
+```
+
+A new scene goes in `scenes/motion.mjs` (title, captions in English and Portuguese, `poster()`);
+make it fail (`must`) when the feature does not show, then watch the video anyway. The debugger
+scene needs `build/main.exe` in the copy of the sample project: the sources compiled with `-b`,
+linked with a `dbg_lib.prg` that works with your compiler (see
+[known issues](../../known-issues.md)).
+
 ## Files
 
 | File | What |
 | :--- | :--- |
 | `run.mjs` | The command line above |
+| `record.mjs`, `scenes/motion.mjs` | The videos of the features |
 | `config.mjs` | Settings and Windows ↔ WSL paths |
 | `vscode.mjs` | Isolated profile, start/stop/resize of the test VS Code, and the helpers of the scenes (`command`, `openFile`, `textRect`, `hoverText`, `waitRect`, `reset`, `shot`...) |
 | `designer.mjs` | Helpers for the screen designer (its page is a webview frame): `openDesigner`, `paletteAdd`, `setProp`, `dRect`... |

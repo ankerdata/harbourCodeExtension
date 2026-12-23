@@ -1,178 +1,389 @@
-// Motion scenes for the README/site hero video. Each scene receives { page, lang, start }:
-// run any setup (opening files, reaching the designer) first, then call `await start()` to
-// begin screencasting. Caption times are relative to that start() call, so a scene that
-// opens a file does not have 3 seconds of "opening file" at the beginning.
-//
-// Scenes must return the array of captions: [{ from: seconds, to: seconds, text: string }].
-// record.mjs offsets them when concatenating.
-import { openFile, sleep, keys, command, textRect, clickText, hoverText, waitRect, escape } from '../vscode.mjs';
-import { designerFrame, openDesigner, dRect, paletteAdd, selected, propRow, setProp, center } from '../designer.mjs';
+// Videos of the features (record.mjs). Each scene has a title (written on its image) and
+// run({ page, start, say, poster }): prepare the screen, call start() to begin recording,
+// say(en, pt) for each caption, poster() on the frame that best shows the feature.
+// Scenes never save a change in the project, or put the file back before they end.
+import fs from 'fs';
+import path from 'path';
+import { cfg, toLocal } from '../config.mjs';
+import { openFile, sleep, keys, command, rect, textRect, clickText, hoverText, waitRect, escape, hidePanel } from '../vscode.mjs';
+import { openDesigner, paletteAdd, setProp } from '../designer.mjs';
 
-const pick = (lang, en, pt) => (lang === 'pt' ? pt : en);
-const hold = (s) => new Promise((r) => setTimeout(r, s * 1000));
+const project = (...p) => path.join(toLocal(cfg.workDir), 'project', ...p);
+const type = async (page, text) => { await page.keyboard.type(text, { delay: 70 }); await sleep(400); };
+const press = async (page, key, times = 1) => { for (let i = 0; i < times; i++) { await page.keyboard.press(key); await sleep(350); } };
+const save = async (page) => { await keys(page, 'Control+S'); await sleep(3500); };
+const suggest = async (page) => { await keys(page, 'Control+Space'); await waitRect(page, '.suggest-widget.visible'); await sleep(1200); };
+const problems = async (page) => { await keys(page, 'Control+Shift+M'); await sleep(1200); };
+const away = async (page) => { await page.mouse.move(1000, 760); await sleep(300); };
 
-// Waits until the language server has decorated the editor with "unused" fades or any
-// squiggle. The first analysis pass of demo.prg is normally ~1-3s on a cold workspace.
-async function waitForSquiggle(page, timeout = 8000) {
-  return waitRect(page, '.monaco-editor .squiggly-inline-unnecessary, .monaco-editor .squiggly-warning, .monaco-editor .squiggly-info, .monaco-editor .squiggly-error', timeout);
+/** Opens a file at its top and waits for the language server. */
+async function open(page, name) {
+  await openFile(page, name);
+  await keys(page, 'Control+Home');
+  await sleep(2000);
 }
 
-// Opens the suggestion popup and waits for it to actually render, so the recording
-// captures it. Typing alone doesn't always open it, and `.suggest-widget` always exists
-// in the DOM — only `.suggest-widget.visible` means it's drawn.
-async function openSuggest(page) {
-  await page.evaluate(() => {
-    const ta = [...document.querySelectorAll('.monaco-editor .inputarea')].find((e) => e.offsetParent);
-    if (ta) ta.focus();
-  });
-  await keys(page, 'Control+Space');
-  await waitRect(page, '.monaco-editor .suggest-widget.visible', 1500);
-  // wait for the "Loading…" message to go away and real suggestion rows to render
-  const t0 = Date.now();
-  while (Date.now() - t0 < 8000) {
-    const state = await page.evaluate(() => {
-      const w = document.querySelector('.monaco-editor .suggest-widget.visible');
-      if (!w) return { visible: false };
-      const loading = !!w.querySelector('.message');
-      const rows = w.querySelectorAll('.monaco-list-row').length;
-      return { visible: true, loading, rows };
-    });
-    if (state.visible && !state.loading && state.rows > 0) return state;
-    await sleep(150);
-  }
-  return null;
+/** Puts the cursor on a new line after the line that holds the text. */
+async function newLineAfter(page, text) {
+  await clickText(page, text, 0, 1);
+  await press(page, 'End');
+  await press(page, 'Enter');
+}
+
+/** Fails the recording when the feature did not show: a video that "ran" proves nothing by itself. */
+const must = (condition, what) => { if (!condition) throw new Error(`the video would not show ${what}`); };
+const visible = (page, selector) => waitRect(page, selector, 6000);
+
+/** Runs a change of a file and puts the original content back afterwards. */
+async function keeping(relative, run) {
+  const original = fs.readFileSync(project(relative));
+  try { await run(); } finally { fs.writeFileSync(project(relative), original); }
 }
 
 export const scenes = {
-  // 1) Syntax highlighting: show an open .prg so the keywords, strings, numbers and
-  // comments appear in their colors. The LS's own completion popup is unreliable to
-  // capture in the headless VS Code, so we keep this scene to what renders every time.
-  async syntax({ page, lang, start }) {
-    await openFile(page, 'invoice.prg');
-    await sleep(800);
-    await start();
-    const captions = [];
-    captions.push({ from: 0.2, to: 3.5, text: pick(lang, 'Syntax highlighting for Harbour and xHarbour', 'Realce de sintaxe para Harbour e xHarbour') });
-    await hold(3.5);
-    captions.push({ from: 3.5, to: 7.0, text: pick(lang, 'Plus snippets for FOR, IF, WHILE, CLASS and more', 'E snippets de FOR, IF, WHILE, CLASS e mais') });
-    await hold(3.5);
-    return captions;
+  syntax: {
+    title: 'Syntax highlighting and snippets',
+    async run({ page, start, say, poster }) {
+      await open(page, 'main.prg');
+      await start();
+      say('Syntax highlighting for Harbour and xHarbour', 'Realce de sintaxe para Harbour e xHarbour');
+      await sleep(2000);
+      say('Matching IF, ELSE and ENDIF are highlighted', 'IF, ELSE e ENDIF do mesmo bloco ficam realçados');
+      await clickText(page, 'IF nTotal', 0, 0.08);
+      await sleep(2500);
+      await newLineAfter(page, 'nTotal := oInvoice:Total()');
+      say('Snippets write the whole block for you', 'Os snippets escrevem o bloco inteiro');
+      await type(page, 'for');
+      await suggest(page);
+      await press(page, 'ArrowDown');
+      await sleep(1000);
+      await poster();
+      await press(page, 'Enter');
+      await sleep(3500);
+    },
   },
 
-  // 2) Problems panel: show the Problems view with the unused-variable warnings the LS
-  // already emitted for demo.prg. Everything the squiggles show, in one list.
-  async problems({ page, lang, start }) {
-    await openFile(page, 'demo.prg');
-    await waitForSquiggle(page);
-    await sleep(400);
-    await start();
-    const captions = [];
-    captions.push({ from: 0.2, to: 3.5, text: pick(lang, 'Every warning in one panel', 'Todos os avisos em um só painel') });
-    await hold(1.0);
-    await command(page, 'View: Toggle Problems');
-    await waitRect(page, '.markers-panel, .panel .panel-title-badge', 3000);
-    captions.push({ from: 3.5, to: 7.5, text: pick(lang, 'Click a warning to jump to the line', 'Clique em um aviso para pular para a linha') });
-    await hold(4.0);
-    await command(page, 'View: Toggle Problems');
-    return captions;
+  completion: {
+    title: 'Code completion',
+    async run({ page, start, say, poster }) {
+      await open(page, 'main.prg');
+      await start();
+      await newLineAfter(page, 'nTotal := oInvoice:Total()');
+      say('After object: the members of its class', 'Depois de objeto: os membros da classe');
+      await type(page, 'oInvoice:');
+      await suggest(page);
+      await poster();
+      await press(page, 'ArrowDown', 3);
+      await sleep(1200);
+      await press(page, 'Enter');
+      await sleep(800);
+      await press(page, 'Enter');
+      say('And the clauses of your own #xcommand', 'E as cláusulas dos seus #xcommand');
+      await keys(page, 'Control+Shift+K');
+      await newLineAfter(page, 'LOCAL nTotal');
+      await type(page, 'DEFINE INVOICE oCopy ');
+      await suggest(page);
+      await sleep(1500);
+      await press(page, 'Enter');
+      await sleep(1000);
+      await escape(page);
+      await clickText(page, 'oInvoice:Total', 1, 1);
+      await press(page, 'End');
+      await press(page, 'Enter');
+      say('Parameters and documentation of each function', 'Parâmetros e documentação de cada função');
+      await type(page, 'PrintLine( ');
+      await waitRect(page, '.parameter-hints-widget', 4000);
+      await sleep(3500);
+    },
   },
 
-  // 3) Unused variables faded: LOCAL cUnused shown greyed out in demo.prg.
-  async 'unused-vars'({ page, lang, start }) {
-    await openFile(page, 'demo.prg');
-    await keys(page, 'Control+Home');
-    await waitForSquiggle(page); // wait until the LS has decorated the file
-    await sleep(600);
-    await start();
-    const captions = [];
-    captions.push({ from: 0.2, to: 4.0, text: pick(lang, 'Unused variables faded while you type, no compile needed', 'Variáveis não usadas esmaecidas em tempo real, sem compilar') });
-    await hold(3.5);
-    try { await hoverText(page, 'cUnused'); } catch { /* text may be out of view */ }
-    captions.push({ from: 4.0, to: 7.5, text: pick(lang, 'Hover explains what the language server found', 'Passe o mouse para ver o que o language server encontrou') });
-    await hold(3.0);
-    return captions;
+  validation: {
+    title: 'Errors from the compiler',
+    async run({ page, start, say, poster }) {
+      await keeping('src/main.prg', async () => {
+        await open(page, 'main.prg');
+        await start();
+        say('Save the file: the compiler checks it', 'Salve o arquivo: o compilador verifica');
+        await newLineAfter(page, 'LOCAL nTotal');
+        await type(page, 'x := ');
+        await save(page);
+        say('The error is underlined and listed in Problems', 'O erro aparece sublinhado e na aba Problemas');
+        await problems(page);
+        await sleep(2000);
+        say('Hover the underline to read the message', 'Passe o mouse no sublinhado para ler a mensagem');
+        await hoverText(page, 'x :=');
+        await sleep(1500);
+        await poster();
+        await sleep(2000);
+        await away(page);
+        await escape(page);
+        say('Fix it, save, and it is gone', 'Corrija, salve e o erro some');
+        await clickText(page, 'x :=');
+        await keys(page, 'Control+Shift+K');
+        await save(page);
+        await sleep(1000);
+      });
+    },
   },
 
-  // 4) Unused static routine: NeverCalled() shown faded in demo.prg.
-  async 'unused-statics'({ page, lang, start }) {
-    await openFile(page, 'demo.prg');
-    await waitForSquiggle(page);
-    await keys(page, 'Control+End'); // the STATIC FUNCTION NeverCalled sits near the bottom
-    await sleep(600);
-    await start();
-    const captions = [];
-    captions.push({ from: 0.2, to: 4.0, text: pick(lang, 'Unused static routines flagged, same instant', 'Rotinas STATIC sem chamadas também, no mesmo instante') });
-    await hold(3.5);
-    try { await hoverText(page, 'NeverCalled'); } catch { /* ignore */ }
-    captions.push({ from: 4.0, to: 7.5, text: pick(lang, "Static function 'NeverCalled' is never called", "A função STATIC 'NeverCalled' nunca é chamada") });
-    await hold(3.0);
-    return captions;
+  'compiler-messages': {
+    title: 'Explanations and quick fixes',
+    async run({ page, start, say, poster }) {
+      await keeping('src/report.prg', async () => {
+        await open(page, 'report.prg');
+        await save(page);
+        await start();
+        say('Hover a warning: what it means and how to fix it', 'Passe o mouse no aviso: o que significa e como resolver');
+        await hoverText(page, 'cHeader');
+        await sleep(1500);
+        await poster();
+        await sleep(3000);
+        await away(page);
+        await escape(page);
+        say('Ctrl+. applies the quick fix', 'Ctrl+. aplica a correção rápida');
+        await clickText(page, 'cHeader');
+        await keys(page, 'Control+.');
+        await sleep(2500);
+        await press(page, 'Enter');
+        await sleep(1000);
+        await save(page);
+        await sleep(1000);
+      });
+    },
   },
 
-  // 5) Go to definition: in demo.prg, F12 on InvoiceTotal to jump to the function.
-  async 'goto-definition'({ page, lang, start }) {
-    await openFile(page, 'demo.prg');
-    await sleep(1200);
-    // place the cursor on the InvoiceTotal call
-    try { await clickText(page, 'InvoiceTotal', 0); } catch { /* ignore */ }
-    await sleep(400);
-    await start();
-    const captions = [];
-    captions.push({ from: 0.2, to: 3.5, text: pick(lang, 'Go to definition, Find all references, Rename', 'Ir para definição, Encontrar referências, Renomear') });
-    await hold(3.0);
-    await keys(page, 'F12');
-    await sleep(1500);
-    captions.push({ from: 3.5, to: 7.0, text: pick(lang, 'F12 jumps straight to the function', 'F12 pula direto para a função') });
-    await hold(3.0);
-    return captions;
+  'ignore-warnings': {
+    title: 'Hide the warnings you choose',
+    async run({ page, start, say, poster }) {
+      await keeping('.vscode/settings.json', async () => {
+        await open(page, 'report.prg');
+        await save(page);
+        await problems(page);
+        await start();
+        say('Legacy code can bury you in W0001 warnings', 'Código legado pode encher a tela de avisos W0001');
+        await sleep(3000);
+        await open(page, 'settings.json');
+        await clickText(page, ']', 0, 1);
+        await press(page, 'End');
+        say('harbour.validation.ignoreWarnings hides chosen codes', 'harbour.validation.ignoreWarnings esconde os códigos escolhidos');
+        await type(page, ',');
+        await press(page, 'Enter');
+        await type(page, '"harbour.validation.ignoreWarnings": ["W0001"]');
+        await poster();
+        await save(page);
+        await open(page, 'report.prg');
+        await save(page);
+        say('Only warnings can be hidden, never errors', 'Só avisos podem ser ocultados, nunca erros');
+        await sleep(3500);
+      });
+    },
   },
 
-  // 6) Formatter: run Format Document on messy.prg.
-  async formatter({ page, lang, start }) {
-    await openFile(page, 'messy.prg');
-    await sleep(1200);
-    await start();
-    const captions = [];
-    captions.push({ from: 0.2, to: 3.5, text: pick(lang, 'Formatter with the style of your team', 'Formatador com o estilo do seu time') });
-    await hold(2.5);
-    await command(page, 'Format Document');
-    await sleep(1500);
-    captions.push({ from: 3.5, to: 7.0, text: pick(lang, 'One command, every file consistent', 'Um comando, todos os arquivos consistentes') });
-    await hold(3.0);
-    await keys(page, 'Control+Z'); await sleep(300);
-    return captions;
+  'unused-variables': {
+    title: 'Unused variables while you type',
+    async run({ page, start, say, poster }) {
+      await open(page, 'report.prg');
+      await start();
+      say('Declare a variable and do not use it', 'Declare uma variável e não use');
+      await newLineAfter(page, 'LOCAL nPage');
+      await type(page, 'LOCAL cDraft');
+      await escape(page, 1);
+      await sleep(1200);
+      say('It fades at once, no compile needed', 'Ela fica esmaecida na hora, sem compilar');
+      await hoverText(page, 'cDraft');
+      await poster();
+      await sleep(2500);
+      await away(page);
+      await escape(page);
+      say('Use it and it comes back', 'Use a variável e ela volta ao normal');
+      await newLineAfter(page, 'cHeader := cTitle');
+      await type(page, '? cDraft');
+      await escape(page, 1);
+      await sleep(3000);
+    },
   },
 
-  // 7) Compiler-message explanation: hover over the squiggle of a saved file to see the hover.
-  // No validation setup needed on the sample project — we lean on the explanation page itself.
-  async 'explanation-page'({ page, lang, start }) {
-    await openFile(page, 'ex.ch');
-    await sleep(800);
-    await start();
-    const captions = [];
-    captions.push({ from: 0.2, to: 4.0, text: pick(lang, 'Your own commands: #xcommand REDEFINE', 'Seus próprios comandos: #xcommand REDEFINE') });
-    await hold(3.5);
-    captions.push({ from: 4.0, to: 8.0, text: pick(lang, 'The designer reads them and builds a library', 'O designer lê e monta uma biblioteca de componentes') });
-    await hold(4.0);
-    return captions;
+  'unused-statics': {
+    title: 'Unused STATIC routines',
+    async run({ page, start, say, poster }) {
+      await open(page, 'report.prg');
+      await start();
+      say('A STATIC routine nobody calls is faded', 'Rotina STATIC que ninguém chama fica esmaecida');
+      await hoverText(page, 'FormatPage');
+      await sleep(800);
+      await poster();
+      await sleep(2500);
+      await away(page);
+      await escape(page);
+      say('Call it and the mark goes away', 'Chame a rotina e a marca desaparece');
+      await newLineAfter(page, 'cHeader := cTitle');
+      await type(page, '? FormatPage( 1 )');
+      await escape(page, 1);
+      await sleep(3000);
+    },
   },
 
-  // 8) Designer: drop EXGET, see property panel update.
-  async designer({ page, lang, start }) {
-    const F = await openDesigner(page, 'CLIENTS.rc');
-    await sleep(600);
-    await start();
-    const captions = [];
-    captions.push({ from: 0.2, to: 3.5, text: pick(lang, 'Visual screen designer for .rc dialogs', 'Editor visual de telas para diálogos .rc') });
-    await hold(3.2);
-    await paletteAdd(page, F, 'Field with label (EXGET)');
-    await setProp(page, F, 'Left', '20');
-    await setProp(page, F, 'Top', '110');
-    await setProp(page, F, 'LABEL', 'Name:');
-    captions.push({ from: 3.5, to: 8.5, text: pick(lang, 'Drop your own components from the palette', 'Arraste seus próprios componentes da paleta') });
-    await hold(2.5);
-    const ctl = await selected(F);
-    if (ctl) { await page.mouse.click(ctl.x + ctl.w / 2, ctl.y + ctl.h / 2); await sleep(200); await keys(page, 'Control+Z'); await sleep(400); }
-    return captions;
+  navigation: {
+    title: 'Go to definition, references, rename',
+    async run({ page, start, say, poster }) {
+      // the rename writes the files: put both back afterwards
+      await keeping('src/main.prg', () => keeping('src/invoice.prg', async () => {
+        await open(page, 'main.prg');
+        await start();
+        say('F12 goes to the definition, in any file', 'F12 vai para a definição, em qualquer arquivo');
+        await clickText(page, 'PrintLine');
+        await sleep(1200);
+        await press(page, 'F12');
+        await sleep(2500);
+        say('Shift+F12 lists every reference', 'Shift+F12 lista todas as referências');
+        await clickText(page, 'PrintLine');
+        await keys(page, 'Shift+F12');
+        must(await visible(page, '.peekview-widget'), 'the references');
+        await sleep(1500);
+        await poster();
+        await sleep(1500);
+        await escape(page);
+        say('F2 renames it everywhere', 'F2 renomeia em todos os lugares');
+        await clickText(page, 'PrintLine');
+        await press(page, 'F2');
+        must(await visible(page, '.rename-box'), 'the rename box');
+        await sleep(800);
+        await keys(page, 'Control+A');
+        await type(page, 'PrintAmount');
+        await press(page, 'Enter');
+        await sleep(2000);
+        await open(page, 'main.prg');
+        await sleep(1500);
+      }));
+    },
+  },
+
+  formatter: {
+    title: 'Formatter',
+    async run({ page, start, say, poster }) {
+      await open(page, 'messy.prg');
+      await start();
+      say('Code without indentation or spacing', 'Código sem indentação nem espaçamento');
+      await sleep(2500);
+      say('Format Document applies your team style', 'Formatar Documento aplica o estilo do time');
+      await keys(page, 'Shift+Alt+F');
+      await sleep(2500);
+      const line = await textRect(page, 'LOCAL cMessage');
+      const head = await textRect(page, 'FUNCTION Greet');
+      must(line && head && line.x > head.x + 10, 'indented code');
+      await poster();
+      await sleep(2500);
+    },
+  },
+
+  designer: {
+    title: 'Visual screen designer',
+    async run({ page, start, say, poster }) {
+      const F = await openDesigner(page, 'CLIENTS.rc');
+      await sleep(800);
+      await start();
+      say('Draw .rc dialogs with the mouse', 'Desenhe diálogos .rc com o mouse');
+      await sleep(2000);
+      say('Add your own components from the palette', 'Adicione seus componentes pela paleta');
+      await paletteAdd(page, F, 'Field with label (EXGET)');
+      await setProp(page, F, 'Left', '20');
+      await setProp(page, F, 'Top', '110');
+      say('Set the properties and clauses of each one', 'Defina as propriedades e cláusulas de cada um');
+      await setProp(page, F, 'LABEL', 'Name:');
+      await sleep(1500);
+      await poster();
+      await sleep(2000);
+    },
+  },
+
+  tasks: {
+    title: 'Compile with tasks',
+    async run({ page, start, say, poster }) {
+      const pick = async (label) => {
+        const row = await page.evaluate((text) => {
+          const found = [...document.querySelectorAll('.quick-input-list .monaco-list-row')].find((r) => r.textContent.includes(text));
+          if (!found) return null;
+          const box = found.getBoundingClientRect();
+          return { x: box.x + 30, y: box.y + box.height / 2 };
+        }, label);
+        must(row, `the row ${label}`);
+        await page.mouse.click(row.x, row.y);
+        await sleep(2000);
+      };
+      const tasks = project('.vscode', 'tasks.json');
+      try {
+        await open(page, 'invoice.prg');
+        await start();
+        say('Harbour and hbmk2 tasks, ready to use', 'Tarefas do Harbour e do hbmk2 prontas');
+        await command(page, 'Tasks: Run Task');
+        await sleep(2000);
+        await pick('Harbour');
+        await poster();
+        await sleep(1500);
+        await pick('Generate C');
+        say('The compiler runs in the terminal', 'O compilador roda no terminal');
+        must(await visible(page, '.terminal-wrapper, .xterm'), 'the terminal');
+        await sleep(5000);
+      } finally {
+        fs.rmSync(tasks, { force: true });
+        fs.rmSync(project('src', 'invoice.c'), { force: true });
+      }
+    },
+  },
+
+  debugger: {
+    title: 'Debugger',
+    async run({ page, start, say, poster }) {
+      if (!fs.existsSync(project('build', 'main.exe'))) throw new Error('build/main.exe missing: compile the sample project with debug information and dbg_lib.prg first');
+      fs.writeFileSync(project('.vscode', 'launch.json'), JSON.stringify({ version: '0.2.0', configurations: [{
+        type: 'harbour-dbg', request: 'launch', name: 'Launch', program: '${workspaceFolder}/build/main.exe',
+        workingDir: '${workspaceFolder}/build', sourcePaths: ['${workspaceFolder}/src'],
+      }] }, null, 2));
+      /** Writes where the debugger stopped, so a recording also checks the stepping. */
+      const where = async (after) => {
+        await sleep(1800);
+        const at = await page.evaluate(() => ({
+          file: document.querySelector('.tabs-container .tab.active')?.textContent.trim(),
+          line: document.querySelector('.line-numbers.active-line-number')?.textContent,
+          frames: [...document.querySelectorAll('.debug-call-stack .stack-frame')].slice(0, 3).map((e) => e.textContent.trim()),
+        }));
+        console.log(`  debug ${after}: ${JSON.stringify(at)}`);
+      };
+      try {
+        await open(page, 'main.prg');
+        await start();
+        say('F9 sets a breakpoint, F5 starts', 'F9 cria um breakpoint, F5 inicia');
+        await clickText(page, 'oInvoice:AddItem', 0, 0.1);
+        await press(page, 'F9');
+        await sleep(800);
+        await press(page, 'F5');
+        await waitRect(page, '.debug-toolbar', 15000);
+        await keys(page, 'Control+Shift+D');
+        await where('F5');
+        say('Stopped on the line: variables and call stack', 'Parado na linha: variáveis e pilha de chamadas');
+        await sleep(2000);
+        say('F10 runs one line at a time', 'F10 executa uma linha de cada vez');
+        await press(page, 'F10');
+        await where('F10');
+        await press(page, 'F10');
+        await where('F10 again');
+        say('F11 steps into the method', 'F11 entra no método');
+        await press(page, 'F11');
+        await where('F11');
+        await poster();
+        await sleep(1500);
+        say('Shift+F11 returns to the caller', 'Shift+F11 volta para quem chamou');
+        await keys(page, 'Shift+F11');
+        await where('Shift+F11');
+        say('Hover a variable to see its value', 'Passe o mouse na variável para ver o valor');
+        await hoverText(page, 'oInvoice', 1).catch(() => {});
+        await sleep(2000);
+        await away(page);
+      } finally {
+        await command(page, 'Debug: Stop');
+        await sleep(1500);
+        fs.rmSync(project('.vscode', 'launch.json'), { force: true });
+      }
+    },
   },
 };
