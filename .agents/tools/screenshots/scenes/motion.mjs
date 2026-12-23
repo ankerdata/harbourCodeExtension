@@ -1,6 +1,7 @@
 // Videos of the features (record.mjs). Each scene has a title (written on its image) and
-// run({ page, start, say, poster }): prepare the screen, call start() to begin recording,
-// say(en, pt) for each caption, poster() on the frame that best shows the feature.
+// run({ page, start, say, poster, end }): prepare the screen, call start() to begin recording,
+// say(en, pt) for each caption, poster() on the frame that best shows the feature, end() before
+// a cleanup that must not be seen.
 // Scenes never save a change in the project, or put the file back before they end.
 import fs from 'fs';
 import path from 'path';
@@ -73,6 +74,7 @@ export const scenes = {
       await type(page, 'oInvoice:');
       await suggest(page);
       await poster();
+      say('Choose one and press Enter', 'Escolha um e tecle Enter');
       await press(page, 'ArrowDown', 3);
       await sleep(1200);
       await press(page, 'Enter');
@@ -83,6 +85,7 @@ export const scenes = {
       await newLineAfter(page, 'LOCAL nTotal');
       await type(page, 'DEFINE INVOICE oCopy ');
       await suggest(page);
+      say('The list shows the clauses of that command', 'A lista mostra as cláusulas desse comando');
       await sleep(1500);
       await press(page, 'Enter');
       await sleep(1000);
@@ -170,6 +173,7 @@ export const scenes = {
         await press(page, 'Enter');
         await type(page, '"harbour.validation.ignoreWarnings": ["W0001"]');
         await poster();
+        say('Save: the W0001 warnings leave the list', 'Salve: os avisos W0001 saem da lista');
         await save(page);
         await open(page, 'report.prg');
         await save(page);
@@ -248,10 +252,12 @@ export const scenes = {
         await press(page, 'F2');
         must(await visible(page, '.rename-box'), 'the rename box');
         await sleep(800);
+        say('Type the new name and press Enter', 'Digite o novo nome e tecle Enter');
         await keys(page, 'Control+A');
         await type(page, 'PrintAmount');
         await press(page, 'Enter');
         await sleep(2000);
+        say('The calls in main.prg changed too', 'As chamadas em main.prg mudaram junto');
         await open(page, 'main.prg');
         await sleep(1500);
       }));
@@ -317,6 +323,7 @@ export const scenes = {
         say('Harbour and hbmk2 tasks, ready to use', 'Tarefas do Harbour e do hbmk2 prontas');
         await command(page, 'Tasks: Run Task');
         await sleep(2000);
+        say('Choose the group, then the task', 'Escolha o grupo e depois a tarefa');
         await pick('Harbour');
         await poster();
         await sleep(1500);
@@ -333,7 +340,7 @@ export const scenes = {
 
   debugger: {
     title: 'Debugger',
-    async run({ page, start, say, poster }) {
+    async run({ page, start, say, poster, end }) {
       if (!fs.existsSync(project('build', 'main.exe'))) throw new Error('build/main.exe missing: compile the sample project with debug information and dbg_lib.prg first');
       fs.writeFileSync(project('.vscode', 'launch.json'), JSON.stringify({ version: '0.2.0', configurations: [{
         type: 'harbour-dbg', request: 'launch', name: 'Launch', program: '${workspaceFolder}/build/main.exe',
@@ -375,10 +382,12 @@ export const scenes = {
         say('Shift+F11 returns to the caller', 'Shift+F11 volta para quem chamou');
         await keys(page, 'Shift+F11');
         await where('Shift+F11');
-        say('Hover a variable to see its value', 'Passe o mouse na variável para ver o valor');
-        await hoverText(page, 'oInvoice', 1).catch(() => {});
+        say('Each value is in the Variables view', 'O valor de cada variável está na visão Variáveis');
+        await sleep(1000);
+        const values = await page.evaluate(() => document.querySelector('.debug-viewlet, [id="workbench.view.debug"]')?.textContent ?? '');
+        must(/NTOTAL.*\d/i.test(values), 'the value of the variable');
         await sleep(2000);
-        await away(page);
+        end();
       } finally {
         await command(page, 'Debug: Stop');
         await sleep(1500);

@@ -140,3 +140,9 @@ linked with a `dbg_lib.prg` that works with your compiler (see
   library is already complete.
 - **No real names** in images: the sample project uses neutral names. To fix an existing image, use
   `coverNames` from `annotate.mjs` (yellow label with a neutral name over the real one).
+
+Each caption lasts as long as it takes to read it: after recording, `pacing.mjs` cuts the time the
+screen stays still and holds a caption that is too short (`node pacing.check.mjs` checks it). After
+changing those rules, `node record.mjs pace all` applies them to the recordings in `out/motion`,
+then `join` and `publish`. Change the caption with `say()` when what happens on screen changes, and
+call `end()` before a cleanup that must not be seen.

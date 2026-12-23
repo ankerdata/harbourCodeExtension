@@ -10,6 +10,7 @@
 //   node record.mjs scene <name...>         record some scenes
 //   node record.mjs all                     record every scene and join them into presentation
 //   node record.mjs join                    only join the scenes already recorded
+//   node record.mjs pace <name...|all>      fit the timing of recorded scenes again, without recording
 //   node record.mjs publish                 copy the results to docs/public/motion
 //
 import fs from 'fs';
@@ -20,6 +21,7 @@ import puppeteer from 'puppeteer-core';
 import { cfg, REPO, toLocal } from './config.mjs';
 import { connect, reset, shot } from './vscode.mjs';
 import { scenes as motionScenes } from './scenes/motion.mjs';
+import { fit, moved } from './pacing.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const FFMPEG = path.join(HERE, 'node_modules', 'ffmpeg-static', 'ffmpeg');
@@ -165,10 +167,13 @@ async function recordScene(page, sceneName) {
     captions.push({ from: at, to: at, en, pt });
   };
   const poster = () => shot(page, still);
+  /** Stops the recording, so the cleanup of a scene is not part of its video. */
+  let endedAt = null;
+  const end = () => { endedAt = Date.now(); stopped = true; };
   try {
-    await scene.run({ page, start, say, poster });
+    await scene.run({ page, start, say, poster, end });
     if (!t0) throw new Error(`Scene ${sceneName} never called start()`);
-    const duration = (Date.now() - t0) / 1000;
+    const duration = ((endedAt ?? Date.now()) - t0) / 1000;
     if (captions.length) captions.at(-1).to = duration;
     stopped = true;
     // give the in-flight capture time to finish writing
@@ -200,6 +205,48 @@ async function recordScene(page, sceneName) {
   }
 }
 
+/** For each frame of the video, whether the screen moved since the one before. */
+async function movement(webm) {
+  const decoder = spawn(FFMPEG, ['-loglevel', 'error', '-i', webm, '-vf', `fps=${FPS}`, '-f', 'rawvideo', '-pix_fmt', 'gray', '-']);
+  const size = SIZE.width * SIZE.height;
+  const changed = [];
+  let previous = null;
+  let pending = Buffer.alloc(0);
+  for await (const chunk of decoder.stdout) {
+    pending = Buffer.concat([pending, chunk]);
+    while (pending.length >= size) {
+      const frame = pending.subarray(0, size);
+      changed.push(!previous || moved(previous, frame, SIZE.width));
+      previous = Buffer.from(frame);
+      pending = pending.subarray(size);
+    }
+  }
+  if (!changed.length) throw new Error(`no frames in ${webm}`);
+  return changed;
+}
+
+/**
+ * Encodes the videos of a recorded scene with the timing fitted to its captions. The recording
+ * (<name>.webm and <name>.json) is left as it is, so the timing can be fitted again.
+ */
+async function encode(name) {
+  const { captions } = JSON.parse(fs.readFileSync(file(`${name}.json`), 'utf8'));
+  const plan = fit(await movement(file(`${name}.webm`)), captions, FPS);
+  const dir = file(`${name}.frames`);
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  ffmpeg(['-i', file(`${name}.webm`), '-vf', `fps=${FPS}`, '-q:v', '2', path.join(dir, 'in%06d.jpg')]);
+  const pad = (n) => String(n).padStart(6, '0');
+  plan.frames.forEach((source, i) => fs.linkSync(path.join(dir, `in${pad(source + 1)}.jpg`), path.join(dir, `out${pad(i)}.jpg`)));
+  const paced = file(`${name}.paced.mp4`);
+  ffmpeg(['-framerate', String(FPS), '-i', path.join(dir, 'out%06d.jpg'), '-c:v', 'libx264', '-qp', '0', '-pix_fmt', 'yuv420p', paced]);
+  for (const lang of LANGS) toMp4(paced, file(`${name}.${lang}.mp4`), plan.captions, lang);
+  toGif(paced, file(`${name}.en.gif`), plan.captions, 'en');
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.rmSync(paced);
+  return plan.frames.length / FPS;
+}
+
 /** Records scenes one by one, then encodes each. Returns false if one failed. */
 async function record(names) {
   for (const n of names) if (!motionScenes[n]) throw new Error(`Unknown scene: ${n} (node record.mjs list)`);
@@ -207,10 +254,8 @@ async function record(names) {
   for (const name of names) {
     const { browser, page } = await connect();
     try {
-      const duration = await recordScene(page, name);
-      const { captions } = JSON.parse(fs.readFileSync(file(`${name}.json`), 'utf8'));
-      for (const lang of LANGS) toMp4(file(`${name}.webm`), file(`${name}.${lang}.mp4`), captions, lang);
-      toGif(file(`${name}.webm`), file(`${name}.en.gif`), captions, 'en');
+      await recordScene(page, name);
+      const duration = await encode(name);
       await card(file(`${name}.still.png`), file(`${name}.card.jpg`), motionScenes[name].title);
       console.log(`ok     ${name} (${duration.toFixed(1)}s)`);
     } catch (e) {
@@ -269,6 +314,9 @@ switch (cmd) {
   case 'scene': process.exitCode = (await record(rest)) ? 0 : 1; break;
   case 'all': if (await record(Object.keys(motionScenes))) join(); else process.exitCode = 1; break;
   case 'join': join(); break;
+  case 'pace':
+    for (const name of rest[0] === 'all' ? Object.keys(motionScenes) : rest) console.log(`paced  ${name} (${(await encode(name)).toFixed(1)}s)`);
+    break;
   case 'publish': publish(); break;
   default:
     console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n'));
